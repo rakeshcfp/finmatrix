@@ -217,6 +217,323 @@ export const TOOL_BLUEPRINTS = [
   }
 ];
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+const SAFE_DYNAMIC_CATEGORIES = new Set(['loans', 'debt', 'income-tax', 'housing', 'savings-investing']);
+
+const DYNAMIC_FORMULA_TEMPLATES = {
+  retirement_cap_growth: {
+    defaultParams: {
+      label1: 'Annual Gross Salary ($)', val1: 90000, step1: 2500,
+      label2: 'Annual Contribution Amount ($)', val2: 24500, step2: 500,
+      label3: 'Employer Match (%)', val3: 4.0, step3: 0.5,
+      label4: 'Years Until Retirement', val4: 20, step4: 1
+    },
+    buildComputeBody: () => `
+      const salary = Math.max(0, parseFloat(document.getElementById('f1').value) || 0);
+      const contrib = Math.max(0, parseFloat(document.getElementById('f2').value) || 0);
+      const matchPct = Math.max(0, parseFloat(document.getElementById('f3').value) || 0) / 100;
+      const years = Math.max(1, Math.min(50, parseFloat(document.getElementById('f4').value) || 20));
+      const r = 0.07 / 12;
+      const n = Math.round(years * 12);
+      const annualMatch = salary * matchPct;
+      const monthlyTotal = (contrib + annualMatch) / 12;
+      const fv = r === 0 ? monthlyTotal * n : monthlyTotal * ((Math.pow(1 + r, n) - 1) / r);
+      const principalPutIn = (contrib + annualMatch) * years;
+      const taxShield = contrib * 0.22;
+      const growthOnly = Math.max(0, fv - principalPutIn);
+      const sharePct = fv > 0 ? Math.min(100, (growthOnly / fv) * 100) : 0;
+
+      document.getElementById('res-hero-val').textContent = fmtCurrency(fv);
+      document.getElementById('res-hero-sub').textContent = 'Projected Balance in ' + years + ' Yrs (7% Avg Return)';
+      document.getElementById('res-sec-val').textContent = fmtCurrency(annualMatch + taxShield);
+      document.getElementById('res-sec-sub').textContent = 'Annual Free Employer Match (' + fmtCurrency(annualMatch) + ') + ~22% Tax Deferral (' + fmtCurrency(taxShield) + ')';
+      document.getElementById('res-pct').textContent = sharePct.toFixed(0) + '%';
+      document.getElementById('res-fill').style.width = sharePct + '%';
+
+      renderDonutChart('tool-chart', [
+        { label: 'Your Deposits', value: contrib * years, color: '#0098ff' },
+        { label: 'Employer Match', value: annualMatch * years, color: '#00d4aa' },
+        { label: 'Compound Growth', value: growthOnly, color: '#f59e0b' }
+      ], 'Retirement Nest Egg Mix');
+
+      document.getElementById('ai-advice-body').innerHTML =
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Contributing **' + fmtCurrency(contrib / 12) + '/mo** plus **' + fmtCurrency(annualMatch / 12) + '/mo** match builds **' + fmtCurrency(fv) + '** over **' + years + ' years**.</span></div>' +
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Every extra **$100/month** compounded at 7% adds **' + fmtCurrency(100 * ((Math.pow(1 + r, n) - 1) / r)) + '** by retirement.</span></div>';
+    `
+  },
+  tax_bracket_impact: {
+    defaultParams: {
+      label1: 'Annual Gross Household Income ($)', val1: 95000, step1: 1000,
+      label2: 'Standard or Itemized Deduction ($)', val2: 16100, step2: 100,
+      label3: 'Pre-Tax 401(k) / HSA Deposits ($)', val3: 6000, step3: 500,
+      label4: 'Estimated Effective Tax Rate (%)', val4: 18.5, step4: 0.5
+    },
+    buildComputeBody: () => `
+      const gross = Math.max(0, parseFloat(document.getElementById('f1').value) || 0);
+      const ded = Math.max(0, parseFloat(document.getElementById('f2').value) || 0);
+      const pretax = Math.max(0, parseFloat(document.getElementById('f3').value) || 0);
+      const effRate = Math.max(0, Math.min(60, parseFloat(document.getElementById('f4').value) || 0)) / 100;
+      const taxable = Math.max(0, gross - ded - pretax);
+      const estTax = taxable * effRate;
+      const fica = Math.min(gross, 184500) * 0.0765;
+      const totalTax = estTax + fica;
+      const netAnnual = Math.max(0, gross - totalTax - pretax);
+      const takeHomePct = gross > 0 ? Math.min(100, (netAnnual / gross) * 100) : 0;
+
+      document.getElementById('res-hero-val').textContent = fmtCurrency(netAnnual / 12) + '/mo';
+      document.getElementById('res-hero-sub').textContent = 'Estimated Take-Home Pay (' + fmtCurrency(netAnnual) + '/yr)';
+      document.getElementById('res-sec-val').textContent = fmtCurrency(totalTax);
+      document.getElementById('res-sec-sub').textContent = 'Taxable Income: ' + fmtCurrency(taxable) + ' • Pre-Tax Shield: ' + fmtCurrency(pretax * effRate);
+      document.getElementById('res-pct').textContent = takeHomePct.toFixed(1) + '%';
+      document.getElementById('res-fill').style.width = takeHomePct + '%';
+
+      renderDonutChart('tool-chart', [
+        { label: 'Net Take-Home', value: netAnnual, color: '#00d4aa' },
+        { label: 'Income + FICA Tax', value: totalTax, color: '#ff6b35' },
+        { label: 'Pre-Tax Savings', value: pretax, color: '#0098ff' }
+      ], 'Annual Paycheck Split');
+
+      document.getElementById('ai-advice-body').innerHTML =
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Deductions and pre-tax contributions shield **' + fmtCurrency(ded + pretax) + '** from income tax, keeping **' + takeHomePct.toFixed(1) + '%** of gross pay in your pocket + savings.</span></div>';
+    `
+  },
+  loan_amortization_rate: {
+    defaultParams: {
+      label1: 'Loan Principal Amount ($)', val1: 350000, step1: 5000,
+      label2: 'Loan Term (Years)', val2: 30, step2: 5,
+      label3: 'Current Interest Rate (%)', val3: 6.75, step3: 0.125,
+      label4: 'Target / Lower Rate (%)', val4: 6.0, step4: 0.125
+    },
+    buildComputeBody: () => `
+      const P = Math.max(0, parseFloat(document.getElementById('f1').value) || 0);
+      const yrs = Math.max(1, Math.min(40, parseFloat(document.getElementById('f2').value) || 30));
+      const r1 = Math.max(0, parseFloat(document.getElementById('f3').value) || 0) / 100 / 12;
+      const r2 = Math.max(0, parseFloat(document.getElementById('f4').value) || 0) / 100 / 12;
+      const n = Math.round(yrs * 12);
+      const calcPmt = (r) => r === 0 ? P / n : P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const pmt1 = calcPmt(r1);
+      const pmt2 = calcPmt(r2);
+      const totalInt1 = Math.max(0, pmt1 * n - P);
+      const totalInt2 = Math.max(0, pmt2 * n - P);
+      const savingsMonthly = pmt1 - pmt2;
+      const savingsTotal = totalInt1 - totalInt2;
+      const intShare = (P + totalInt1) > 0 ? Math.min(100, (totalInt1 / (P + totalInt1)) * 100) : 0;
+
+      document.getElementById('res-hero-val').textContent = fmtCurrency(pmt1) + '/mo';
+      document.getElementById('res-hero-sub').textContent = 'vs ' + fmtCurrency(pmt2) + '/mo at ' + (r2 * 1200).toFixed(2) + '%';
+      document.getElementById('res-sec-val').textContent = fmtCurrency(Math.abs(savingsTotal));
+      document.getElementById('res-sec-sub').textContent = (savingsTotal >= 0 ? 'Lifetime Savings: ' : 'Extra Cost: ') + fmtCurrency(Math.abs(savingsMonthly)) + '/mo over ' + yrs + ' yrs';
+      document.getElementById('res-pct').textContent = intShare.toFixed(0) + '%';
+      document.getElementById('res-fill').style.width = intShare + '%';
+
+      renderDonutChart('tool-chart', [
+        { label: 'Loan Principal', value: P, color: '#00d4aa' },
+        { label: 'Total Interest Cost', value: totalInt1, color: '#ff6b35' }
+      ], 'Principal vs Interest Ratio');
+
+      document.getElementById('ai-advice-body').innerHTML =
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Lowering your rate to **' + (r2 * 1200).toFixed(2) + '%** changes your payment by **' + fmtCurrency(Math.abs(savingsMonthly)) + '/mo** (**' + fmtCurrency(Math.abs(savingsTotal)) + '** total over **' + yrs + ' years**).</span></div>';
+    `
+  },
+  savings_hysa_cd: {
+    defaultParams: {
+      label1: 'Initial Deposit ($)', val1: 20000, step1: 500,
+      label2: 'Monthly Contribution ($)', val2: 400, step2: 50,
+      label3: 'Annual Yield / APY (%)', val3: 4.5, step3: 0.1,
+      label4: 'Time Horizon (Years)', val4: 5, step4: 1
+    },
+    buildComputeBody: () => `
+      const P = Math.max(0, parseFloat(document.getElementById('f1').value) || 0);
+      const m = Math.max(0, parseFloat(document.getElementById('f2').value) || 0);
+      const apy = Math.max(0, parseFloat(document.getElementById('f3').value) || 0) / 100;
+      const yrs = Math.max(1, Math.min(40, parseFloat(document.getElementById('f4').value) || 5));
+      const r = apy / 12;
+      const n = Math.round(yrs * 12);
+      const fv = r === 0 ? P + m * n : P * Math.pow(1 + r, n) + m * ((Math.pow(1 + r, n) - 1) / r);
+      const cashIn = P + m * n;
+      const earned = Math.max(0, fv - cashIn);
+      const bankCompare = P * Math.pow(1 + 0.0045 / 12, n) + m * ((Math.pow(1 + 0.0045 / 12, n) - 1) / (0.0045 / 12));
+      const extraEarned = Math.max(0, fv - bankCompare);
+      const yieldPct = fv > 0 ? Math.min(100, (earned / fv) * 100) : 0;
+
+      document.getElementById('res-hero-val').textContent = fmtCurrency(fv);
+      document.getElementById('res-hero-sub').textContent = yrs + '-Yr Ending Value at ' + (apy * 100).toFixed(2) + '% APY';
+      document.getElementById('res-sec-val').textContent = fmtCurrency(earned);
+      document.getElementById('res-sec-sub').textContent = 'Extra Interest vs 0.45% Avg Bank: +' + fmtCurrency(extraEarned);
+      document.getElementById('res-pct').textContent = yieldPct.toFixed(1) + '%';
+      document.getElementById('res-fill').style.width = yieldPct + '%';
+
+      renderDonutChart('tool-chart', [
+        { label: 'Cash Deposited', value: cashIn, color: '#0098ff' },
+        { label: 'Interest Earned', value: earned, color: '#00d4aa' }
+      ], 'Savings Balance Breakdown');
+
+      document.getElementById('ai-advice-body').innerHTML =
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>At **' + (apy * 100).toFixed(2) + '% APY**, you earn **' + fmtCurrency(extraEarned) + '** more than a typical 0.45% bank checking/savings account over **' + yrs + ' years**.</span></div>';
+    `
+  },
+  credit_debt_payoff: {
+    defaultParams: {
+      label1: 'Total Debt Balance ($)', val1: 8500, step1: 250,
+      label2: 'Current APR (%)', val2: 22.9, step2: 0.5,
+      label3: 'Monthly Payment ($)', val3: 325, step3: 25,
+      label4: 'Target Lower APR (%)', val4: 11.5, step4: 0.5
+    },
+    buildComputeBody: () => `
+      const bal = Math.max(0, parseFloat(document.getElementById('f1').value) || 0);
+      const apr1 = Math.max(0, parseFloat(document.getElementById('f2').value) || 0) / 100 / 12;
+      const pmt = Math.max(10, parseFloat(document.getElementById('f3').value) || 10);
+      const apr2 = Math.max(0, parseFloat(document.getElementById('f4').value) || 0) / 100 / 12;
+      const sim = (r) => {
+        if (bal <= 0) return { months: 0, interest: 0 };
+        if (r > 0 && pmt <= bal * r) return { months: 999, interest: bal * 2 };
+        let b = bal, m = 0, totInt = 0;
+        while (b > 0.01 && m < 360) {
+          const i = b * r;
+          totInt += i;
+          b = b + i - pmt;
+          m++;
+        }
+        return { months: m, interest: Math.max(0, totInt) };
+      };
+      const cur = sim(apr1);
+      const alt = sim(apr2);
+      const saved = Math.max(0, cur.interest - alt.interest);
+      const sharePct = (bal + cur.interest) > 0 ? Math.min(100, (cur.interest / (bal + cur.interest)) * 100) : 0;
+
+      document.getElementById('res-hero-val').textContent = cur.months >= 360 ? 'Payment Too Low' : cur.months + ' Months';
+      document.getElementById('res-hero-sub').textContent = (cur.months / 12).toFixed(1) + ' Years Until Debt-Free at ' + (apr1 * 1200).toFixed(1) + '% APR';
+      document.getElementById('res-sec-val').textContent = fmtCurrency(cur.interest);
+      document.getElementById('res-sec-sub').textContent = 'Total Interest Paid • Refi to ' + (apr2 * 1200).toFixed(1) + '% Saves ' + fmtCurrency(saved);
+      document.getElementById('res-pct').textContent = sharePct.toFixed(0) + '%';
+      document.getElementById('res-fill').style.width = sharePct + '%';
+
+      renderDonutChart('tool-chart', [
+        { label: 'Principal Debt', value: bal, color: '#0098ff' },
+        { label: 'Interest Cost', value: cur.interest, color: '#ff6b35' }
+      ], 'Debt Payoff Cost Mix');
+
+      document.getElementById('ai-advice-body').innerHTML =
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Paying **' + fmtCurrency(pmt) + '/mo** clears **' + fmtCurrency(bal) + '** in **' + cur.months + ' months**; moving to **' + (apr2 * 1200).toFixed(1) + '% APR** cuts **' + fmtCurrency(saved) + '** in interest charges.</span></div>';
+    `
+  },
+  ratio_threshold_budget: {
+    defaultParams: {
+      label1: 'Annual Household Income ($)', val1: 85000, step1: 1000,
+      label2: 'Monthly Fixed Housing / Obligation ($)', val2: 1950, step2: 50,
+      label3: 'Other Monthly Debt / Bills ($)', val3: 450, step3: 25,
+      label4: 'Monthly Savings Goal ($)', val4: 550, step4: 50
+    },
+    buildComputeBody: () => `
+      const incomeMo = Math.max(1, (parseFloat(document.getElementById('f1').value) || 0) / 12);
+      const housing = Math.max(0, parseFloat(document.getElementById('f2').value) || 0);
+      const debts = Math.max(0, parseFloat(document.getElementById('f3').value) || 0);
+      const save = Math.max(0, parseFloat(document.getElementById('f4').value) || 0);
+      const left = Math.max(0, incomeMo - housing - debts - save);
+      const dti = ((housing + debts) / incomeMo) * 100;
+
+      document.getElementById('res-hero-val').textContent = fmtCurrency(left) + '/mo';
+      document.getElementById('res-hero-sub').textContent = 'Remaining Monthly Living & Flexible Cash';
+      document.getElementById('res-sec-val').textContent = dti.toFixed(1) + '% DTI';
+      document.getElementById('res-sec-sub').textContent = dti <= 36 ? 'Healthy Under 36% Standard Lending Benchmark' : 'Above 36% Benchmark — Trim Obligations';
+      document.getElementById('res-pct').textContent = Math.min(100, dti).toFixed(0) + '%';
+      document.getElementById('res-fill').style.width = Math.min(100, dti) + '%';
+
+      renderDonutChart('tool-chart', [
+        { label: 'Housing / Fixed', value: housing, color: '#ff6b35' },
+        { label: 'Debt & Bills', value: debts, color: '#f59e0b' },
+        { label: 'Savings + Cash Left', value: save + left, color: '#00d4aa' }
+      ], 'Monthly Household Allocation');
+
+      document.getElementById('ai-advice-body').innerHTML =
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Your obligations consume **' + dti.toFixed(1) + '%** of gross monthly income, leaving **' + fmtCurrency(save * 12) + '/yr** in planned savings plus **' + fmtCurrency(left) + '/mo** flexibility.</span></div>';
+    `
+  }
+};
+
+export function buildBlueprintFromSpec(spec = {}) {
+  const templateType = DYNAMIC_FORMULA_TEMPLATES[spec.templateType] ? spec.templateType : 'ratio_threshold_budget';
+  const tpl = DYNAMIC_FORMULA_TEMPLATES[templateType];
+  const merged = { ...tpl.defaultParams, ...(spec.params || {}) };
+
+  const slug = String(spec.id || spec.toolId || spec.name || 'custom-finance-calculator')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-|-$/g, '') || `finance-tool-${Date.now()}`;
+  const category = SAFE_DYNAMIC_CATEGORIES.has(spec.category) ? spec.category : 'loans';
+
+  const cleanText = (v, fb) => escapeHtml(String(v || fb).replace(/'/g, '’'));
+  const fields = [
+    { id: 'f1', label: cleanText(merged.label1, 'Amount ($)'), value: Number(merged.val1) || 0, step: Number(merged.step1) || 100 },
+    { id: 'f2', label: cleanText(merged.label2, 'Term / Limit'), value: Number(merged.val2) || 0, step: Number(merged.step2) || 10 },
+    { id: 'f3', label: cleanText(merged.label3, 'Rate (%)'), value: Number(merged.val3) || 0, step: Number(merged.step3) || 0.25 },
+    { id: 'f4', label: cleanText(merged.label4, 'Target'), value: Number(merged.val4) || 0, step: Number(merged.step4) || 1 }
+  ];
+
+  return {
+    id: slug,
+    name: cleanText(spec.name, 'US Personal Finance Calculator'),
+    shortName: cleanText(spec.shortName || spec.name, 'Finance Calculator'),
+    category,
+    icon: String(spec.icon || '🧮').slice(0, 4),
+    badge: cleanText(spec.badge, 'Breakout Tool'),
+    description: cleanText(spec.description, 'Free interactive personal finance calculator for everyday US households.'),
+    keywords: Array.isArray(spec.keywords) ? spec.keywords.map((k) => cleanText(k, '')).filter(Boolean) : ['personal finance calculator'],
+    summary: cleanText(spec.summary, 'Enter your real household numbers to see an instant financial breakdown.'),
+    fields,
+    faqQ1: cleanText(spec.faqQ1, 'How does this calculator work?'),
+    faqA1: cleanText(spec.faqA1, 'It calculates your personal finance projection locally inside your browser using transparent formulas.'),
+    faqQ2: cleanText(spec.faqQ2, 'Is my data private?'),
+    faqA2: cleanText(spec.faqA2, 'Yes—100% of calculations happen client-side in your browser with zero tracking or sign-up.'),
+    computeBody: tpl.buildComputeBody()
+  };
+}
+
+export function createCalculatorFromBlueprint(spec, {
+  shouldBuild = true,
+  calculatorsDir = null,
+  calculatorsJsonPath = null
+} = {}) {
+  const bp = buildBlueprintFromSpec(spec);
+  const targetDir = calculatorsDir || path.join(ROOT_DIR, 'calculators');
+  const calcsPath = calculatorsJsonPath || path.join(ROOT_DIR, 'config', 'calculators.json');
+  if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
+
+  const calcs = fs.existsSync(calcsPath) ? JSON.parse(fs.readFileSync(calcsPath, 'utf8')) : [];
+  const existingIds = new Set(calcs.map((c) => c.id));
+
+  const outHtmlPath = path.join(targetDir, `${bp.id}.html`);
+  fs.writeFileSync(outHtmlPath, renderCalculatorHtml(bp), 'utf8');
+
+  if (!existingIds.has(bp.id)) {
+    calcs.push({
+      id: bp.id,
+      name: spec.name || bp.name,
+      shortName: spec.shortName || bp.shortName,
+      category: bp.category,
+      url: `/calculators/${bp.id}.html`,
+      icon: bp.icon,
+      badge: spec.badge || bp.badge,
+      popular: true,
+      description: spec.description || bp.description,
+      keywords: Array.isArray(spec.keywords) ? spec.keywords : bp.keywords
+    });
+    fs.writeFileSync(calcsPath, JSON.stringify(calcs, null, 2), 'utf8');
+  }
+
+  if (shouldBuild && !calculatorsDir && !calculatorsJsonPath) {
+    execSync('npm run build', { stdio: 'inherit', cwd: ROOT_DIR });
+  }
+  return { blueprint: bp, filePath: outHtmlPath, url: `/calculators/${bp.id}.html` };
+}
+
 function renderCalculatorHtml(bp) {
   const url = `/calculators/${bp.id}.html`;
   const fullUrl = `https://finmatrix.cloud${url}`;

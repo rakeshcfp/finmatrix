@@ -29,8 +29,13 @@ import {
   listArticlesForSite,
   upsertNewsArticle,
   listPublishingJobsForSite,
-  getAnalyticsDashboardData
+  getAnalyticsDashboardData,
+  listTrendOpportunities,
+  getTrendOpportunityById,
+  updateTrendOpportunityState
 } from './news/db.mjs';
+import { createCalculatorFromBlueprint } from './create-calculator-tool.mjs';
+import { discoverUsFinanceTrends, generateCompanionArticleForTrend } from './news/trends.mjs';
 import { runDiscoveryForSite } from './news/discovery.mjs';
 import { runDuplicateScanForSite, scoreTopicsForSite } from './news/scoring.mjs';
 import { generateDraftFromTopic, sanitizeArticleHtml } from './news/generator.mjs';
@@ -201,6 +206,7 @@ const server = http.createServer(async (req, res) => {
         topics: listTopicsForSite(newsDb, activeId),
         articles: listArticlesForSite(newsDb, activeId),
         publishingJobs: listPublishingJobsForSite(newsDb, activeId),
+        trends: listTrendOpportunities(newsDb, activeId),
         analytics: getAnalyticsDashboardData(newsDb, activeId),
         credentials: getCredentialStatusList(newsDb, activeId),
         gscConnected: getCredentialStatusList(newsDb, activeId).some((c) => c.provider === 'gsc_service_account')
@@ -215,6 +221,16 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         analytics: getAnalyticsDashboardData(newsDb, siteId),
         gscConnected: getCredentialStatusList(newsDb, siteId).some((c) => c.provider === 'gsc_service_account')
+      });
+      return;
+    }
+
+    if (req.method === 'GET' && urlPath === '/api/news/trends') {
+      const sites = listSites(newsDb);
+      const siteId = Number(urlObj.searchParams.get('siteId')) || (sites[0] ? sites[0].id : 1);
+      sendJson(res, 200, {
+        ok: true,
+        trends: listTrendOpportunities(newsDb, siteId)
       });
       return;
     }
@@ -328,6 +344,80 @@ const server = http.createServer(async (req, res) => {
           topics: listTopicsForSite(newsDb, siteId),
           overview: getNewsOverviewStats(newsDb, siteId),
           sources: listSourcesForSite(newsDb, siteId)
+        });
+        return;
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/news/trends/scan') {
+        const body = await readRequestBody(req);
+        const siteId = Number(body.siteId);
+        if (!siteId) throw new Error('siteId required');
+        const scanRes = await discoverUsFinanceTrends({
+          db: newsDb,
+          siteId,
+          customFocus: String(body.customFocus || '').trim()
+        });
+        sendJson(res, 200, {
+          ok: true,
+          ...scanRes,
+          overview: getNewsOverviewStats(newsDb, siteId)
+        });
+        return;
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/news/trends/build-tool') {
+        const body = await readRequestBody(req);
+        const siteId = Number(body.siteId);
+        const trendId = Number(body.trendId);
+        if (!siteId || !trendId) throw new Error('siteId and trendId required');
+        const trend = getTrendOpportunityById(newsDb, siteId, trendId);
+        if (!trend) throw new Error(`Trend ${trendId} not found.`);
+        const spec = { ...(trend.suggestedTool || {}), ...(body.specOverrides || {}) };
+        const built = createCalculatorFromBlueprint(spec, { shouldBuild: true });
+
+        const site = getSiteById(newsDb, siteId);
+        if (site) {
+          const fullUrl = `${site.websiteUrl.replace(/\/$/, '')}${built.url}`;
+          const links = Array.isArray(site.internalLinks) ? [...site.internalLinks] : [];
+          if (!links.some((l) => l.url === fullUrl)) {
+            links.unshift({ label: built.blueprint.shortName, url: fullUrl });
+            upsertSite(newsDb, { ...site, id: siteId, internalLinks: links.slice(0, 16) });
+          }
+        }
+
+        const updatedTrend = updateTrendOpportunityState(newsDb, siteId, trendId, {
+          builtToolId: built.blueprint.id,
+          status: 'tool_built'
+        });
+        sendJson(res, 200, {
+          ok: true,
+          built,
+          trend: updatedTrend,
+          trends: listTrendOpportunities(newsDb, siteId),
+          overview: getNewsOverviewStats(newsDb, siteId)
+        });
+        return;
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/news/trends/generate-article') {
+        const body = await readRequestBody(req);
+        const siteId = Number(body.siteId);
+        const trendId = Number(body.trendId);
+        if (!siteId || !trendId) throw new Error('siteId and trendId required');
+        const genRes = await generateCompanionArticleForTrend({
+          db: newsDb,
+          siteId,
+          trendId,
+          builtToolUrl: body.builtToolUrl || '',
+          builtToolName: body.builtToolName || ''
+        });
+        sendJson(res, 200, {
+          ok: true,
+          ...genRes,
+          articles: listArticlesForSite(newsDb, siteId),
+          topics: listTopicsForSite(newsDb, siteId),
+          trends: listTrendOpportunities(newsDb, siteId),
+          overview: getNewsOverviewStats(newsDb, siteId)
         });
         return;
       }

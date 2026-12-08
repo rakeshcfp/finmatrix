@@ -243,6 +243,39 @@ const MIGRATIONS = [
         UNIQUE(site_id, metric_date, page_url, query)
       );
     `
+  },
+  {
+    version: 5,
+    name: '005_trend_opportunities',
+    sql: `
+      CREATE TABLE IF NOT EXISTS trend_opportunities (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        site_id INTEGER NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
+        signal_source TEXT NOT NULL,
+        topic_query TEXT NOT NULL,
+        headline TEXT NOT NULL,
+        approx_traffic TEXT DEFAULT '',
+        spike_count INTEGER DEFAULT 1,
+        category TEXT DEFAULT 'Personal Finance',
+        source_name TEXT DEFAULT '',
+        source_url TEXT DEFAULT '',
+        published_at TEXT DEFAULT '',
+        autocomplete_queries_json TEXT DEFAULT '[]',
+        opportunity_score INTEGER DEFAULT 0,
+        roi_reason TEXT DEFAULT '',
+        tool_recommended INTEGER NOT NULL DEFAULT 0,
+        existing_tool_url TEXT DEFAULT '',
+        suggested_tool_json TEXT DEFAULT '{}',
+        suggested_article_json TEXT DEFAULT '{}',
+        linked_article_id INTEGER REFERENCES news_articles(id) ON DELETE SET NULL,
+        built_tool_id TEXT DEFAULT '',
+        status TEXT NOT NULL DEFAULT 'new',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(site_id, topic_query)
+      );
+      CREATE INDEX IF NOT EXISTS idx_trends_site_score ON trend_opportunities(site_id, opportunity_score DESC);
+    `
   }
 ];
 
@@ -1409,4 +1442,135 @@ export function listDueScheduledJobs(db, nowIso = new Date().toISOString()) {
       AND pj.scheduled_for IS NOT NULL
       AND pj.scheduled_for <= ?
   `).all(String(nowIso));
+}
+
+function serializeTrendRow(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    siteId: row.site_id,
+    signalSource: row.signal_source,
+    topicQuery: row.topic_query,
+    headline: row.headline,
+    approxTraffic: row.approx_traffic || '',
+    spikeCount: row.spike_count || 1,
+    category: row.category || 'Personal Finance',
+    sourceName: row.source_name || '',
+    sourceUrl: row.source_url || '',
+    publishedAt: row.published_at || '',
+    autocompleteQueries: safeJsonParse(row.autocomplete_queries_json, []),
+    opportunityScore: row.opportunity_score || 0,
+    roiReason: row.roi_reason || '',
+    toolRecommended: Boolean(row.tool_recommended),
+    existingToolUrl: row.existing_tool_url || '',
+    suggestedTool: safeJsonParse(row.suggested_tool_json, {}),
+    suggestedArticle: safeJsonParse(row.suggested_article_json, {}),
+    linkedArticleId: row.linked_article_id || null,
+    builtToolId: row.built_tool_id || '',
+    status: row.status || 'new',
+    createdAt: row.created_at,
+    updatedAt: row.updated_at
+  };
+}
+
+export function upsertTrendOpportunity(db, siteId, item) {
+  const sid = Number(siteId);
+  const now = new Date().toISOString();
+  const topicQuery = String(item.topicQuery || item.headline || '').trim().toLowerCase().slice(0, 180);
+  if (!sid || !topicQuery) throw new Error('siteId and topicQuery are required for trend opportunity.');
+
+  db.prepare(`
+    INSERT INTO trend_opportunities (
+      site_id, signal_source, topic_query, headline, approx_traffic, spike_count,
+      category, source_name, source_url, published_at, autocomplete_queries_json,
+      opportunity_score, roi_reason, tool_recommended, existing_tool_url,
+      suggested_tool_json, suggested_article_json, linked_article_id, built_tool_id,
+      status, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(site_id, topic_query) DO UPDATE SET
+      signal_source = excluded.signal_source,
+      headline = excluded.headline,
+      approx_traffic = excluded.approx_traffic,
+      spike_count = MAX(trend_opportunities.spike_count, excluded.spike_count),
+      category = excluded.category,
+      source_name = excluded.source_name,
+      source_url = excluded.source_url,
+      published_at = COALESCE(NULLIF(excluded.published_at, ''), trend_opportunities.published_at),
+      autocomplete_queries_json = excluded.autocomplete_queries_json,
+      opportunity_score = excluded.opportunity_score,
+      roi_reason = excluded.roi_reason,
+      tool_recommended = excluded.tool_recommended,
+      existing_tool_url = excluded.existing_tool_url,
+      suggested_tool_json = excluded.suggested_tool_json,
+      suggested_article_json = excluded.suggested_article_json,
+      updated_at = excluded.updated_at
+  `).run(
+    sid,
+    String(item.signalSource || 'news_24h_spike'),
+    topicQuery,
+    String(item.headline || topicQuery),
+    String(item.approxTraffic || ''),
+    Math.max(1, Number(item.spikeCount) || 1),
+    String(item.category || 'Personal Finance'),
+    String(item.sourceName || ''),
+    String(item.sourceUrl || ''),
+    String(item.publishedAt || ''),
+    JSON.stringify(Array.isArray(item.autocompleteQueries) ? item.autocompleteQueries : []),
+    Number(item.opportunityScore) || 0,
+    String(item.roiReason || ''),
+    item.toolRecommended ? 1 : 0,
+    String(item.existingToolUrl || ''),
+    JSON.stringify(item.suggestedTool || {}),
+    JSON.stringify(item.suggestedArticle || {}),
+    item.linkedArticleId ? Number(item.linkedArticleId) : null,
+    String(item.builtToolId || ''),
+    String(item.status || 'new'),
+    now,
+    now
+  );
+
+  const row = db.prepare('SELECT * FROM trend_opportunities WHERE site_id = ? AND topic_query = ?').get(sid, topicQuery);
+  return serializeTrendRow(row);
+}
+
+export function listTrendOpportunities(db, siteId, { status = '', limit = 30 } = {}) {
+  const sid = Number(siteId);
+  const args = [sid];
+  let where = 'WHERE site_id = ?';
+  if (status) {
+    where += ' AND status = ?';
+    args.push(String(status));
+  } else {
+    where += " AND status != 'dismissed'";
+  }
+  args.push(Math.max(1, Math.min(100, Number(limit) || 30)));
+  const rows = db.prepare(`SELECT * FROM trend_opportunities ${where} ORDER BY opportunity_score DESC, spike_count DESC, id DESC LIMIT ?`).all(...args);
+  return rows.map(serializeTrendRow);
+}
+
+export function getTrendOpportunityById(db, siteId, trendId) {
+  const row = db.prepare('SELECT * FROM trend_opportunities WHERE id = ? AND site_id = ?').get(Number(trendId), Number(siteId));
+  return serializeTrendRow(row);
+}
+
+export function updateTrendOpportunityState(db, siteId, trendId, patch = {}) {
+  const existing = getTrendOpportunityById(db, siteId, trendId);
+  if (!existing) throw new Error(`Trend opportunity ${trendId} not found.`);
+  const now = new Date().toISOString();
+  db.prepare(`
+    UPDATE trend_opportunities
+    SET status = COALESCE(?, status),
+        linked_article_id = COALESCE(?, linked_article_id),
+        built_tool_id = COALESCE(?, built_tool_id),
+        updated_at = ?
+    WHERE id = ? AND site_id = ?
+  `).run(
+    patch.status ?? null,
+    patch.linkedArticleId ?? null,
+    patch.builtToolId ?? null,
+    now,
+    Number(trendId),
+    Number(siteId)
+  );
+  return getTrendOpportunityById(db, siteId, trendId);
 }
