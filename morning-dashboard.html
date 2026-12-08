@@ -1,0 +1,4020 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Assistant &amp; Daily Growth Command Center | Finmatrix</title>
+<meta name="description" content="Internal Chief of Staff dashboard for Finmatrix Morning Assistant, daily ELI5 execution checklists, 15-day Tool & Template sprints, low-KD keyword queue, and automation links.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b10;
+    --bg2: #0d131b;
+    --bg3: #131c27;
+    --bg4: #1b2736;
+    --surface-hover: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent: #00d4aa;
+    --accent-dim: rgba(0, 212, 170, 0.14);
+    --accent-fg: #041b15;
+    --accent2: #38bdf8;
+    --accent2-dim: rgba(56, 189, 248, 0.14);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.14);
+    --rose: #fb7185;
+    --text: #eef3f8;
+    --text-muted: #93a4ba;
+    --code-bg: #05080c;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-heading: 'Syne', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, monospace;
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --bg2: #ffffff;
+    --bg3: #f8fafc;
+    --bg4: #e2e8f0;
+    --surface-hover: rgba(15, 23, 42, 0.04);
+    --border: rgba(15, 23, 42, 0.10);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --accent: #059669;
+    --accent-dim: rgba(5, 150, 105, 0.11);
+    --accent-fg: #ffffff;
+    --accent2: #0284c7;
+    --accent2-dim: rgba(2, 132, 199, 0.11);
+    --amber: #d97706;
+    --amber-dim: rgba(217, 119, 6, 0.12);
+    --rose: #e11d48;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --code-bg: #0f172a;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-block-size: 100dvb;
+    line-height: 1.55;
+    background-image:
+      linear-gradient(rgba(0, 212, 170, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 170, 0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+  /* Sticky Command Header */
+  .dash-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg2) 88%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-block-end: 1px solid var(--border);
+    padding-block: 12px;
+    padding-inline: clamp(16px, 3vw, 36px);
+  }
+
+  .dash-header-inner {
+    max-inline-size: 1360px;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+
+  .brand-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    gap: 10px 12px;
+    min-inline-size: 0;
+  }
+
+  .brand-mark {
+    inline-size: 38px;
+    block-size: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #061310;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .brand-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    align-items: safe center;
+    gap: 8px;
+  }
+
+  .pill-btn {
+    min-block-size: 36px;
+    padding: 6px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .pill-btn:hover { background: var(--bg4); border-color: var(--accent); }
+  .pill-btn.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Page Shell */
+  .dash-shell {
+    inline-size: 100%;
+    max-inline-size: 1360px;
+    margin-inline: auto;
+    padding: clamp(18px, 3vw, 32px) clamp(14px, 3vw, 36px) 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  /* Top KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+  }
+
+  .kpi-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow);
+    min-inline-size: 0;
+  }
+
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .kpi-val.accent { color: var(--accent); }
+  .kpi-val.blue { color: var(--accent2); }
+  .kpi-val.amber { color: var(--amber); }
+
+  .kpi-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meter-track {
+    inline-size: 100%;
+    block-size: 7px;
+    background: var(--bg4);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    block-size: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: inline-size 0.25s ease;
+  }
+
+  /* Day Selector Strip */
+  .day-strip-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .day-pills {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 8px;
+  }
+
+  .day-pill {
+    min-block-size: 36px;
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .day-pill:hover { border-color: var(--accent2); color: var(--text); }
+  .day-pill[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+
+  /* Primary Mission Split Grid */
+  .mission-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 20px;
+    align-items: start;
+    min-inline-size: 0;
+  }
+
+  @media (max-width: 980px) {
+    .mission-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .dash-shell > *, .mission-layout > *, .kpi-grid > * { min-inline-size: 0; }
+  .step-body { overflow-wrap: anywhere; }
+
+  .panel-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 2.5vw, 26px);
+    box-shadow: var(--shadow);
+    min-inline-size: 0;
+  }
+
+  .mission-hero {
+    border-inline-start: 4px solid var(--accent);
+    background: linear-gradient(135deg, var(--accent-dim), var(--bg3) 60%);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    margin-block-end: 20px;
+  }
+
+  .mission-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-block-end: 8px;
+  }
+
+  .theme-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    text-transform: uppercase;
+  }
+
+  .time-chip {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .mission-title {
+    font-family: var(--font-body);
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+    margin: 6px 0 10px;
+  }
+
+  .mission-summary {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
+  /* Checklist Steps */
+  .checklist-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-block-end: 14px;
+  }
+
+  .checklist-header h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .steps-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .step-card {
+    inline-size: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color 0.15s ease, opacity 0.15s ease;
+    min-inline-size: 0;
+  }
+
+  .step-card.is-done {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    opacity: 0.82;
+  }
+
+  .step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-block-end: 8px;
+  }
+
+  .step-check {
+    inline-size: 22px;
+    block-size: 22px;
+    accent-color: var(--accent);
+    margin-block-start: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .step-num-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--accent);
+    color: var(--accent-fg);
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    margin-block-start: 2px;
+  }
+
+  .step-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .step-card.is-done .step-title { text-decoration: line-through; }
+
+  .step-body {
+    padding-inline-start: 34px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    min-inline-size: 0;
+  }
+
+  /* Copyable Command Block (Modern Web Guidance --copy pattern) */
+  .cmd-block {
+    margin-block: 10px;
+    background: var(--code-bg);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-inline-size: 0;
+  }
+
+  .cmd-code {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #38bdf8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .cmd-code.green { color: #34d399; }
+
+  .copy {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .copy-button {
+    min-inline-size: 32px;
+    min-block-size: 32px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .copy-button:hover { background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; }
+  .copy-button[data-copied] { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #34d399; }
+  .copy-button[data-failed] { background: rgba(244, 63, 94, 0.22); border-color: #fb7185; color: #fda4af; }
+
+  .copy-tip {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-end: 0;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 10;
+  }
+
+  .copy-button[data-copied] + .copy-tip,
+  .copy-button[data-failed] + .copy-tip { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copy-button, .copy-tip, .meter-fill { transition: none; }
+  }
+
+  .growth-tip-box {
+    margin-block-start: 18px;
+    background: var(--amber-dim);
+    border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.88rem;
+  }
+
+  .growth-tip-box strong {
+    display: block;
+    color: var(--amber);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    margin-block-end: 4px;
+  }
+
+  /* Right Sidebar: Weekly Cadence & Quick Links */
+  .sidebar-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-inline-size: 0;
+  }
+
+  .cadence-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-block-start: 12px;
+  }
+
+  .cadence-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .cadence-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .cadence-item input[type="checkbox"] {
+    inline-size: 18px;
+    block-size: 18px;
+    accent-color: var(--accent);
+  }
+
+  .cadence-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg4);
+    color: var(--text-muted);
+  }
+
+  .quick-links-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    margin-block-start: 12px;
+  }
+
+  .quick-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .quick-link-btn:hover {
+    border-color: var(--accent2);
+    background: var(--surface-hover);
+    text-decoration: none;
+  }
+
+  .quick-link-btn span.arrow { color: var(--accent2); font-family: var(--font-mono); }
+
+  /* Accessible Tabbed Operations Hub */
+  .tabs-section {
+    inline-size: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .tablist-bar {
+    display: flex;
+    overflow-x: auto;
+    border-block-end: 1px solid var(--border);
+    background: var(--bg3);
+    padding-inline: 16px;
+    gap: 6px;
+    scroll-snap-type: inline proximity;
+  }
+
+  .tablist-bar [role="tab"] {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    background: transparent;
+    border: 0;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .tablist-bar [role="tab"]:hover { color: var(--text); }
+
+  .tablist-bar [role="tab"][aria-selected="true"] {
+    color: var(--accent);
+  }
+
+  .tablist-bar [role="tab"][aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-block-end: 3px solid var(--accent);
+  }
+
+  /* No padding/borders on role="tabpanel" itself per Modern Web Guidance */
+  .tab-panel-inner {
+    padding: clamp(18px, 2.5vw, 26px);
+  }
+
+  /* Responsive Tables & Inventory Grids */
+  .table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-block-end: 16px;
+  }
+
+  .search-input {
+    min-inline-size: min(100%, 280px);
+    min-block-size: 38px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 0.88rem;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    text-align: left;
+  }
+
+  table.data-table th {
+    background: var(--bg3);
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 14px;
+    border-block-end: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  table.data-table td {
+    padding: 11px 14px;
+    border-block-end: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  table.data-table tr:last-child td { border-block-end: none; }
+  table.data-table tr:hover td { background: var(--surface-hover); }
+
+  .kd-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
+  }
+
+  .week-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .week-card.is-today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 12px;
+  }
+
+  .asset-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-inline-size: 0;
+  }
+
+  .asset-item:hover { border-color: var(--accent2); }
+  .asset-item .cat { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); text-transform: uppercase; }
+  .asset-item .name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+
+  /* 1-Click Action Launchpad & Console */
+  .launchpad-card {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--bg2)), var(--bg2) 65%);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 14px;
+    min-inline-size: 0;
+  }
+  .launchpad-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .launchpad-actions {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 10px;
+  }
+  .action-btn {
+    min-block-size: 40px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+  }
+  .action-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .action-btn.primary { background: var(--accent); color: var(--accent-fg); }
+  .action-btn.blue { background: var(--accent2); color: #051624; }
+  .action-btn.amber { background: var(--amber); color: #1f1202; }
+  .action-btn.secondary { background: var(--bg3); color: var(--text); border-color: var(--border-strong); }
+  .status-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg3);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+  .status-pill.online { background: var(--accent-dim); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .console-drawer {
+    background: var(--code-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    max-block-size: 240px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .console-drawer[hidden] { display: none; }
+
+  /* Native Modal Dialogs (Modern Web Guidance) */
+  dialog.fm-dialog {
+    margin: auto;
+    inline-size: min(92vw, 580px);
+    background: var(--bg2);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+  dialog.fm-dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog.fm-dialog::backdrop {
+    background: rgba(4, 8, 14, 0.72);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-block-end: 14px;
+  }
+  .dialog-head h1 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-block-start: 18px;
+  }
+  .tool-option-list {
+    display: grid;
+    gap: 10px;
+    max-block-size: 320px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .tool-option-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .git-files-box {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    max-block-size: 160px;
+    overflow-y: auto;
+    color: #93c5fd;
+    margin-block: 10px;
+    white-space: pre-wrap;
+  }
+
+  /* AI News Intelligence Module (Phase 2) */
+  .dash-shell[hidden], [hidden=""] { display: none !important; }
+  .mode-switcher {
+    display: inline-flex;
+    background: var(--bg3);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 4px;
+  }
+  .mode-btn {
+    min-block-size: 32px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .mode-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .news-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
+  }
+  .fm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-inline-size: 0;
+  }
+  .fm-field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .fm-input, .fm-textarea, .fm-select {
+    inline-size: 100%;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg3);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.86rem;
+  }
+  .fm-textarea { min-block-size: 74px; resize: vertical; }
+  .vault-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+    background: var(--amber-dim);
+    font-size: 0.88rem;
+  }
+  .vault-banner.ready {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--accent-dim);
+  }
+  .studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 960px) {
+    .studio-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="dash-header">
+  <div class="dash-header-inner">
+    <div class="brand-group">
+      <a href="/" class="brand-mark" aria-label="Finmatrix Home">F</a>
+      <div>
+        <div class="brand-title">Finmatrix Morning Assistant</div>
+        <div style="font-size: 0.76rem; color: var(--text-muted);" id="headerDateSub">Loading Chief of Staff briefing...</div>
+      </div>
+      <span class="brand-badge" id="sprintPhaseBadge">Sprint Phase</span>
+    </div>
+
+    <div class="header-controls">
+      <div class="mode-switcher" role="group" aria-label="Workspace Module">
+        <button type="button" class="mode-btn" id="modeMorningBtn" aria-pressed="true">☀️ Morning Briefing</button>
+        <button type="button" class="mode-btn" id="modeNewsBtn" aria-pressed="false">📰 AI News Intelligence</button>
+      </div>
+      <button type="button" class="pill-btn" id="toggleCycleBtn" title="Preview alternate 15-day Wednesday sprint phase">🔄 Toggle 15-Day Phase</button>
+      <button type="button" class="pill-btn" id="resetTodayBtn">↺ Reset Today's Ticks</button>
+      <button type="button" class="pill-btn" id="themeToggleBtn">☀️ Light Mode</button>
+      <a href="/metrics-tracker.html" class="pill-btn">📊 Metrics Tracker</a>
+    </div>
+  </div>
+</header>
+
+<main class="dash-shell" id="morningModuleShell">
+  <!-- KPI & Cadence Row -->
+  <section class="kpi-grid" aria-label="Live Portfolio & Cadence Metrics">
+    <div class="kpi-card">
+      <div class="kpi-top"><span>Interactive Calculators</span><span>1 / 15 Days</span></div>
+      <div class="kpi-val accent" id="kpiCalcs">—</div>
+      <div class="kpi-sub"><span>Days 1–15: Tool Sprint</span><a href="/calculators/">Directory →</a></div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-top"><span>SEO Articles Live</span><span>2 / Week Target</span></div>
+      <div class="kpi-val blue" id="kpiArticles">—</div>
+      <div class="kpi-sub"><span>Mon &amp; Thu Publish Cadence</span><a href="/articles/">Articles →</a></div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-top"><span>Excel &amp; PDF Toolkits</span><span>1 / 15 Days</span></div>
+      <div class="kpi-val amber" id="kpiToolkits">—</div>
+      <div class="kpi-sub"><span id="kpiDownloadFiles">Days 16–31: Template Sprint</span><a href="/downloads/">Downloads →</a></div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-top"><span>Low-KD Keyword Pool</span><span>data/*.csv</span></div>
+      <div class="kpi-val" id="kpiKeywords">—</div>
+      <div class="kpi-sub"><span id="kpiNextKeyword">Next queued: Loading...</span></div>
+    </div>
+  </section>
+
+  <!-- 1-Click Local Automation Launchpad -->
+  <section class="launchpad-card" aria-label="1-Click Local Growth Actions">
+    <div class="launchpad-top">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong style="font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">⚡ 1-Click Execution Engine (Private Localhost)</strong>
+        <span class="status-pill" id="localServerBadge">Checking local mode...</span>
+        <span class="status-pill" id="gitPendingBadge">Git: Checking...</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="pill-btn" id="toggleConsoleBtn">🖥️ Console Log</button>
+      </div>
+    </div>
+
+    <div class="launchpad-actions">
+      <button type="button" class="action-btn primary" id="btnOneClickArticle">📝 1-Click Publish Next Low-KD Article</button>
+      <button type="button" class="action-btn blue" id="btnOneClickTool" command="show-modal" commandfor="toolDialog">🛠️ 1-Click Build Calculator Tool</button>
+      <button type="button" class="action-btn secondary" id="btnOneClickTemplates">📊 Rebuild Excel/PDF &amp; Site</button>
+      <button type="button" class="action-btn amber" id="btnOneClickDeploy" command="show-modal" commandfor="deployDialog">☁️ 1-Click Push &amp; Deploy</button>
+    </div>
+
+    <div class="console-drawer" id="consoleOutput" role="status" aria-live="polite" hidden>Ready.</div>
+  </section>
+
+  <!-- Interactive Day Simulator Strip -->
+  <section class="day-strip-card" aria-label="Day Briefing Selector">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <strong style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">📅 Briefing Day:</strong>
+      <div class="day-pills" id="dayPillsContainer"></div>
+    </div>
+    <div style="font-size: 0.82rem; color: var(--text-muted);">
+      Step Completion: <strong style="color: var(--accent); font-family: var(--font-mono);" id="stepProgressLabel">0 / 0</strong>
+    </div>
+  </section>
+
+  <!-- Primary Mission & Checklist Split -->
+  <section class="mission-layout" aria-label="Daily Briefing Execution">
+    <div class="panel-card">
+      <div class="mission-hero">
+        <div class="mission-meta">
+          <span class="theme-chip" id="missionBadge">TODAY'S MISSION</span>
+          <span class="time-chip">⏱️ Est. <strong id="missionEstTime">15 min</strong> &bull; ⚡ GitHub → Hostinger CI/CD</span>
+        </div>
+        <div style="font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em;" id="missionFocus"></div>
+        <h1 class="mission-title" id="missionHeadline">Loading Daily Mission...</h1>
+        <p class="mission-summary" id="missionSummary"></p>
+      </div>
+
+      <div class="checklist-header">
+        <h2>📋 Step-by-Step ELI5 Execution Checklist</h2>
+        <div style="inline-size: 160px;">
+          <div class="meter-track"><div class="meter-fill" id="stepMeterFill" style="inline-size: 0%;"></div></div>
+        </div>
+      </div>
+
+      <div class="steps-list" id="stepsContainer"></div>
+
+      <div class="growth-tip-box">
+        <strong>💡 Chief of Staff Growth Nugget</strong>
+        <span id="missionTip"></span>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar-stack">
+      <div class="panel-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 style="margin: 0; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">🎯 Weekly Growth Scorecard</h2>
+          <span id="weeklyScoreVal" style="font-family: var(--font-mono); font-weight: 700; color: var(--accent); font-size: 0.85rem;">0 / 6</span>
+        </div>
+        <div class="meter-track" style="margin-block-start: 10px;">
+          <div class="meter-fill" id="weeklyScoreFill" style="inline-size: 0%;"></div>
+        </div>
+        <div class="cadence-list" id="weeklyScorecardList"></div>
+      </div>
+
+      <div class="panel-card">
+        <h2 style="margin: 0; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">⚡ 1-Click Fast Navigation</h2>
+        <div class="quick-links-grid" id="quickLinksContainer"></div>
+      </div>
+
+      <div class="panel-card" id="morningCliShortcutsCard">
+        <h2 style="margin: 0 0 10px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">🖥️ Morning CLI Shortcuts</h2>
+        <div style="font-size: 0.8rem; color: var(--text-muted); margin-block-end: 6px;">Refresh Dashboard Metrics + Sitemap:</div>
+        <div class="cmd-block">
+          <pre class="cmd-code" id="cmd-refresh-dash">npm run dashboard</pre>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-refresh-dash" aria-label="Copy dashboard refresh command">Copy</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-muted); margin-block: 10px 6px;">Deploy Changes (PowerShell 5.1 safe):</div>
+        <div class="cmd-block">
+          <pre class="cmd-code green" id="cmd-git-push">git add -A ; git commit -m "chore: growth update" ; git push origin main</pre>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-git-push" aria-label="Copy git deploy command">Copy</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Accessible Tabbed Operations Hub -->
+  <section class="tabs-section" aria-label="Growth Operations Hub">
+    <div class="tablist-bar" role="tablist" focusgroup="tablist nomemory" aria-label="Dashboard operations views">
+      <button type="button" role="tab" id="tab-schedule" aria-selected="true" focusgroupstart>🗓️ 7-Day Schedule</button>
+      <button type="button" role="tab" id="tab-keywords" aria-selected="false">🔍 Low-KD Keyword Queue</button>
+      <button type="button" role="tab" id="tab-inventory" aria-selected="false">🧮 Live Site Inventory</button>
+      <button type="button" role="tab" id="tab-automation" aria-selected="false">🤖 Automation &amp; n8n Hub</button>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
+      <div class="tab-panel-inner">
+        <div class="table-toolbar">
+          <div>
+            <h2 style="margin: 0; font-size: 1.05rem;">Weekly Operating Rhythm (Automated Daily 8:00 AM Briefing)</h2>
+            <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted);">Click any day card to load its step-by-step ELI5 checklist above.</p>
+          </div>
+        </div>
+        <div class="week-grid" id="weekScheduleGrid"></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-keywords" hidden="until-found">
+      <div class="tab-panel-inner">
+        <div class="table-toolbar">
+          <div>
+            <h2 style="margin: 0; font-size: 1.05rem;">Top Unpublished Low-KD Keywords (Sorted by Lowest KD, Highest Volume)</h2>
+            <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted);" id="kwSnapshotMeta">Sourced directly from CSV exports in data/.</p>
+          </div>
+          <input type="search" id="kwSearchInput" class="search-input" placeholder="Filter keywords or topic..." aria-label="Filter keyword queue">
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Keyword</th>
+                <th>KD %</th>
+                <th>Monthly Vol</th>
+                <th>Intent</th>
+                <th>Topic / Source</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="kwTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-inventory" hidden="until-found">
+      <div class="tab-panel-inner">
+        <div class="table-toolbar">
+          <div>
+            <h2 style="margin: 0; font-size: 1.05rem;">Live Published Assets across Calculators, Articles &amp; Toolkits</h2>
+            <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted);">Automatically scanned by scripts/build-morning-dashboard.mjs</p>
+          </div>
+          <input type="search" id="assetSearchInput" class="search-input" placeholder="Filter calculators or articles..." aria-label="Filter published assets">
+        </div>
+        <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 0 0 10px;">🧮 Interactive Calculators (<span id="calcCountLabel">0</span>)</h3>
+        <div class="asset-grid" id="calcAssetGrid" style="margin-block-end: 24px;"></div>
+
+        <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent2); margin: 0 0 10px;">📖 Educational SEO Articles (<span id="articleCountLabel">0</span>)</h3>
+        <div class="asset-grid" id="articleAssetGrid" style="margin-block-end: 24px;"></div>
+
+        <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--amber); margin: 0 0 10px;">📥 Downloadable Excel &amp; PDF Toolkits (<span id="toolkitCountLabel">0</span>)</h3>
+        <div class="asset-grid" id="toolkitAssetGrid"></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-automation" hidden="until-found">
+      <div class="tab-panel-inner">
+        <h2 style="margin: 0 0 14px; font-size: 1.05rem;">Connected Finmatrix Automation &amp; Operations Stack</h2>
+        <div class="week-grid">
+          <div class="week-card">
+            <span class="theme-chip">n8n Cloud Engine</span>
+            <h3 style="margin: 4px 0; font-size: 1rem;">Morning Assistant (8:00 AM)</h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">Sends daily briefing emails matching this dashboard's 7-day cadence &amp; 15-day sprint phases.</p>
+            <a href="https://automation.novamatrixin.cloud" target="_blank" rel="noopener" class="quick-link-btn">Open n8n Canvas <span class="arrow">↗</span></a>
+          </div>
+          <div class="week-card">
+            <span class="theme-chip">Social Growth v3</span>
+            <h3 style="margin: 4px 0; font-size: 1rem;">Pinterest &amp; Facebook Engine</h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">Generates 1000×1500 full-bleed infographics at 11 AM &amp; 5 PM EST with self-healing Gemini 3 Flash fallback.</p>
+            <a href="https://docs.google.com/spreadsheets/d/1sPshk7V0i767_HhxnBQoCbomr3g0VevbeffA3gKhU4k/edit?gid=0#gid=0" target="_blank" rel="noopener" class="quick-link-btn">Open Sheets Queue &amp; CRM <span class="arrow">↗</span></a>
+          </div>
+          <div class="week-card">
+            <span class="theme-chip">CI/CD Pipeline</span>
+            <h3 style="margin: 4px 0; font-size: 1rem;">GitHub Actions → Hostinger</h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">Every push to main automatically syncs production HTML, calculators, articles &amp; dashboard to finmatrix.cloud.</p>
+            <a href="https://github.com/rakeshcfp/finmatrix/actions" target="_blank" rel="noopener" class="quick-link-btn">Check GitHub Actions <span class="arrow">↗</span></a>
+          </div>
+          <div class="week-card">
+            <span class="theme-chip">SEO &amp; Search</span>
+            <h3 style="margin: 4px 0; font-size: 1rem;">Google Search Console &amp; Sitemap</h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">Request instant indexing after Monday &amp; Thursday article drops and monitor Page 2 keyword opportunities.</p>
+            <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="quick-link-btn">Open Search Console <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- AI NEWS INTELLIGENCE MODULE (PHASE 2 SHELL) -->
+<main class="dash-shell" id="newsModuleShell" hidden>
+  <!-- Top Site / Brand Isolation Bar -->
+  <section class="day-strip-card" aria-label="Configured Website & Brand Selector">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <strong style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">🌐 Active Brand / Site:</strong>
+      <select id="newsSiteSelect" class="fm-select" style="inline-size:auto;min-inline-size:240px;" aria-label="Select website profile"></select>
+      <button type="button" class="pill-btn" id="btnAddBrandModal" command="show-modal" commandfor="newSiteDialog">+ Add Website / Client</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="status-pill" id="newsDbBadge">SQLite DB: Loading...</span>
+      <span class="status-pill" id="newsGeminiBadge">Gemini Key: Checking...</span>
+    </div>
+  </section>
+
+  <div class="vault-banner" id="newsVaultBanner">
+    <div>
+      <strong id="newsVaultBannerTitle">🔐 Configure Encrypted GEMINI_API_KEY</strong>
+      <div style="font-size:0.82rem;color:var(--text-muted);" id="newsVaultBannerDesc">
+        Your Gemini API key is encrypted locally via AES-256-GCM inside SQLite and never stored in source code.
+      </div>
+    </div>
+    <button type="button" class="action-btn amber" id="btnJumpToVault">Open Vault Settings →</button>
+  </div>
+
+  <!-- Newsroom Overview KPI Strip -->
+  <section class="kpi-grid" aria-label="Newsroom Overview Metrics">
+    <div class="kpi-card">
+      <div class="kpi-top"><span>Topics Discovered</span><span>Research</span></div>
+      <div class="kpi-val accent" id="newsKpiDiscovered">0</div>
+      <div class="kpi-sub"><span>Verified public RSS &amp; feeds</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span>Topics Approved</span><span>Queue</span></div>
+      <div class="kpi-val blue" id="newsKpiApproved">0</div>
+      <div class="kpi-sub"><span>Ready for AI journalism</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span>Articles Generated</span><span>Studio</span></div>
+      <div class="kpi-val" id="newsKpiGenerated">0</div>
+      <div class="kpi-sub"><span id="newsKpiReviewSub">0 awaiting review</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span>Articles Published</span><span>Live CMS</span></div>
+      <div class="kpi-val amber" id="newsKpiPublished">0</div>
+      <div class="kpi-sub"><span>Draft-first safety active</span></div>
+    </div>
+  </section>
+
+  <!-- Newsroom Tabs Hub -->
+  <section class="tabs-section" aria-label="AI Newsroom Workspace">
+    <div class="tablist-bar" role="tablist" id="newsTablist" focusgroup="tablist nomemory" aria-label="AI News Intelligence sections">
+      <button type="button" role="tab" id="ntab-overview" aria-selected="true" focusgroupstart>📊 Overview</button>
+      <button type="button" role="tab" id="ntab-discovery" aria-selected="false">🔍 News Discovery</button>
+      <button type="button" role="tab" id="ntab-studio" aria-selected="false">✍️ Article Studio</button>
+      <button type="button" role="tab" id="ntab-queue" aria-selected="false">🚀 Publishing Queue</button>
+      <button type="button" role="tab" id="ntab-analytics" aria-selected="false">📈 Analytics</button>
+      <button type="button" role="tab" id="ntab-settings" aria-selected="false">⚙️ Settings &amp; Vault</button>
+    </div>
+
+    <!-- A. Overview -->
+    <div role="tabpanel" aria-labelledby="ntab-overview" tabindex="0">
+      <div class="tab-panel-inner">
+        <div class="table-toolbar" style="flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.05rem;">Newsroom Research Activity &amp; Automation Controls</h2>
+            <p style="margin:4px 0 0;font-size:0.85rem;color:var(--text-muted);" id="newsSiteSummaryLine">Active brand profile overview.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="status-pill" id="newsSchedulerStatus">Scheduler: OFF</span>
+            <span class="status-pill" id="newsAutoPublishStatus">Auto-Publish: OFF (Draft First)</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-block-end:14px;">
+          <button type="button" class="action-btn primary" id="btnRunWf1">⚡ Run Workflow 1: Discovery &amp; Score</button>
+          <button type="button" class="action-btn blue" id="btnRunWf2">✍️ Run Workflow 2: Draft Approved</button>
+          <button type="button" class="pill-btn" id="btnRunWf3">🚀 Run Workflow 3: Publish Queued</button>
+        </div>
+        <div id="newsWorkflowStatus" hidden style="margin-block-end:14px;padding:10px 14px;border-radius:10px;background:var(--bg3);border:1px solid var(--border-strong);font-size:0.84rem;"></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Workflow</th><th>Trigger</th><th>Status</th><th>Items Processed</th><th>Timestamp</th></tr>
+            </thead>
+            <tbody id="newsRunsBody">
+              <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No automated news runs yet. Discovery &amp; Automation workflows wire up in Phases 3 &amp; 8.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. News Discovery -->
+    <div role="tabpanel" aria-labelledby="ntab-discovery" hidden="until-found">
+      <div class="tab-panel-inner">
+        <div class="table-toolbar" style="flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.05rem;">News Discovery &amp; Opportunity Scoring Table</h2>
+            <p style="margin:4px 0 0;font-size:0.85rem;color:var(--text-muted);">Fetches Google News RSS, regulatory notices &amp; industry feeds. SEO Volume/KD stay <code>Unknown</code> unless supplied by an SEO integration.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="newsCustomQuery" class="fm-input" style="inline-size:210px;" placeholder="Optional extra query..." aria-label="Optional extra Google News query">
+            <select id="newsPeriodSelect" class="fm-select" style="inline-size:auto;" aria-label="Research timeframe">
+              <option value="24h">Last 24 hours</option>
+              <option value="7d" selected>Last 7 days</option>
+              <option value="30d">Last 30 days</option>
+              <option value="custom">Custom range</option>
+            </select>
+            <div id="newsCustomDates" hidden style="display:flex;gap:6px;align-items:center;">
+              <input type="date" id="newsDateFrom" class="fm-input" style="inline-size:auto;" aria-label="From date">
+              <input type="date" id="newsDateTo" class="fm-input" style="inline-size:auto;" aria-label="To date">
+            </div>
+            <button type="button" class="action-btn primary" id="btnRunDiscovery">🔎 Run Discovery</button>
+            <button type="button" class="action-btn blue" id="btnScoreTopics">🤖 AI Score &amp; Dedupe</button>
+            <button type="button" class="pill-btn" id="btnDedupeTopics" title="Check overlap against published &amp; drafted articles without using AI tokens">♻️ Check Overlap</button>
+          </div>
+        </div>
+        <div id="newsDiscoveryStatus" hidden style="margin-block-end:12px;padding:10px 14px;border-radius:10px;background:var(--bg3);border:1px solid var(--border-strong);font-size:0.84rem;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-block-end:14px;">
+          <input id="newsFilterSearch" class="fm-input" style="flex:1 1 220px;" placeholder="Filter discovered headlines, sources, keywords..." aria-label="Filter discovered topics">
+          <select id="newsFilterStatus" class="fm-select" style="inline-size:auto;" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="new">New</option>
+            <option value="approved">Approved</option>
+            <option value="saved">Saved</option>
+            <option value="update_suggested">Update Suggested</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <select id="newsFilterCategory" class="fm-select" style="inline-size:auto;" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Topic</th><th>Source</th><th>Date</th><th>Category</th><th>Opportunity Score</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="newsDiscoveryBody">
+              <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">Click &ldquo;Run Discovery&rdquo; to fetch &amp; normalize public news sources for the active website.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- C. Article Studio -->
+    <div role="tabpanel" aria-labelledby="ntab-studio" hidden="until-found">
+      <div class="tab-panel-inner">
+        <div class="table-toolbar" style="flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.05rem;">AI Newsroom Article Studio</h2>
+            <p style="margin:4px 0 0;font-size:0.85rem;color:var(--text-muted);">Original journalism editor with verified source citations, internal tool links, sensitivity flags &amp; SEO metadata.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="studioArticleSelect" class="fm-select" style="inline-size:240px;" aria-label="Select generated article draft">
+              <option value="">No article drafts yet</option>
+            </select>
+            <span class="status-pill" id="studioStatusBadge">No Draft Loaded</span>
+            <button type="button" class="action-btn primary" id="btnGenerateFromApproved">⚡ Generate From Approved Topic</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-block-end:12px;">
+          <button type="button" class="pill-btn" id="btnStudioPreview" disabled>👁️ Preview Mode</button>
+          <button type="button" class="pill-btn" id="btnStudioSave" disabled>💾 Save Draft</button>
+          <button type="button" class="pill-btn" id="btnStudioRegen" disabled>🔄 Regenerate</button>
+          <button type="button" class="pill-btn" id="btnStudioValidate" disabled>🧪 Quality Check</button>
+          <button type="button" class="action-btn blue" id="btnStudioApprove" disabled>✅ Approve for Publishing</button>
+        </div>
+        <div class="fm-field" style="margin-block-end:12px;">
+          <label for="studioCustomInstructions" style="font-size:0.78rem;color:var(--text-muted);">🎯 Optional Editorial / GSC CTR Rewrite Instructions (used by Regenerate &amp; Auto-Optimize)</label>
+          <input type="text" id="studioCustomInstructions" class="fm-input" placeholder="e.g., Sharpen headline &amp; intro for query 'mortgage rates today' (Pos #11) in plain everyday English...">
+        </div>
+        <div id="studioStatusBanner" hidden style="margin-block-end:12px;padding:10px 14px;border-radius:10px;background:var(--bg3);border:1px solid var(--border-strong);font-size:0.84rem;"></div>
+        <div id="studioSensitivityAlert" hidden class="vault-banner" style="margin-block-end:14px;">
+          <div style="display:grid;gap:8px;">
+            <strong id="studioSensitivityTitle">⚠️ Sensitive Topic Requires Editorial Review</strong>
+            <div id="studioSensitivityNotes" style="font-size:0.82rem;color:var(--text-muted);"></div>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.84rem;font-weight:600;color:var(--text);">
+              <input type="checkbox" id="chkSensitiveConfirmed"> I have reviewed facts, publication dates, and primary citations for this sensitive topic.
+            </label>
+          </div>
+        </div>
+        <div id="studioQualityCard" hidden class="step-card" style="margin-block-end:14px;padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-block-end:10px;">
+            <strong style="font-size:0.9rem;">🧪 Editorial Quality &amp; Factual Validation Scorecard</strong>
+            <span class="status-pill" id="studioQualityScoreBadge">Score: —</span>
+          </div>
+          <div id="studioQualityChecksList" style="display:grid;gap:6px;font-size:0.82rem;"></div>
+        </div>
+        <div id="studioPreviewPane" hidden style="padding:20px;border-radius:12px;border:1px solid var(--border-strong);background:var(--bg2);margin-block-end:16px;line-height:1.65;">
+          <h1 id="studioPreviewTitle" style="margin-block:0 8px;font-size:1.35rem;"></h1>
+          <div id="studioPreviewMeta" style="font-size:0.8rem;color:var(--text-muted);margin-block-end:14px;"></div>
+          <div id="studioPreviewBody"></div>
+        </div>
+        <div class="studio-grid" id="studioEditorPane">
+          <div style="display:grid;gap:12px;">
+            <div class="fm-field"><label for="studioHeadline">SEO Headline</label><input id="studioHeadline" class="fm-input" placeholder="Select or generate an article from an approved topic..."></div>
+            <div class="fm-field"><label for="studioAltHeadline">Alternative Headline</label><input id="studioAltHeadline" class="fm-input" placeholder="Optional A/B or social headline"></div>
+            <div class="fm-field"><label for="studioShortDesc">Short Description</label><textarea id="studioShortDesc" class="fm-textarea" placeholder="2-sentence news summary"></textarea></div>
+            <div class="fm-field"><label for="studioIntro">Lead Introduction</label><textarea id="studioIntro" class="fm-textarea" placeholder="Opening news lead paragraph"></textarea></div>
+            <div class="fm-field"><label for="studioBody">Article HTML Coverage</label><textarea id="studioBody" class="fm-textarea" style="min-block-size:220px;font-family:monospace;font-size:0.82rem;" placeholder="Structured coverage, confirmed facts vs analysis, background context, takeaways, and citations..."></textarea></div>
+            <div class="fm-field"><label for="studioBackground">Background &amp; Context</label><textarea id="studioBackground" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="studioWhyItMatters">Why This Development Matters</label><textarea id="studioWhyItMatters" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="studioAudienceImpact">Impact on Target Audience</label><textarea id="studioAudienceImpact" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="studioTakeaways">Key Takeaways (one per line)</label><textarea id="studioTakeaways" class="fm-textarea"></textarea></div>
+          </div>
+          <div style="display:grid;gap:12px;align-content:start;">
+            <div class="fm-field"><label for="studioSlug">URL Slug</label><input id="studioSlug" class="fm-input" placeholder="news-article-slug"></div>
+            <div class="fm-field"><label for="studioSeoTitle">SEO Title</label><input id="studioSeoTitle" class="fm-input" placeholder="SEO Title"></div>
+            <div class="fm-field"><label for="studioMetaDesc">Meta Description</label><textarea id="studioMetaDesc" class="fm-textarea" placeholder="140-160 char meta description"></textarea></div>
+            <div class="fm-field"><label for="studioFocusKw">Focus Keyword</label><input id="studioFocusKw" class="fm-input" placeholder="Primary topic phrase"></div>
+            <div class="fm-field"><label for="studioRelatedKws">Related Keywords (comma-separated)</label><textarea id="studioRelatedKws" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="studioImagePrompt">Suggested Featured Image</label><textarea id="studioImagePrompt" class="fm-textarea" placeholder="Editorial illustration or photo direction"></textarea></div>
+            <div class="fm-field"><label for="studioInternalLinks">Verified Internal Website Links</label><textarea id="studioInternalLinks" class="fm-textarea" readonly></textarea></div>
+            <div class="fm-field"><label for="studioCitations">Verified Source Citations &amp; Dates (Locked)</label><textarea id="studioCitations" class="fm-textarea" readonly placeholder="Original publication URLs &amp; dates"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D. Publishing Queue -->
+    <div role="tabpanel" aria-labelledby="ntab-queue" hidden="until-found">
+      <div class="tab-panel-inner">
+        <div class="table-toolbar" style="flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.05rem;">CMS Publishing Queue</h2>
+            <p style="margin:4px 0 0;font-size:0.85rem;color:var(--text-muted);">Supports WordPress REST API, Finmatrix Static Blog, and Generic Authenticated REST APIs. Draft-first safety enforced by default.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="queueFilterStatus" class="fm-select" style="inline-size:auto;" aria-label="Filter queue status">
+              <option value="all">All Queue Items</option>
+              <option value="approved">Approved (Ready)</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="published">Published Live</option>
+              <option value="failed">Failed (Retry)</option>
+            </select>
+            <select id="queueAdapterSelect" class="fm-select" style="inline-size:auto;" aria-label="Target publishing adapter">
+              <option value="">Use Website Default Adapter</option>
+              <option value="finmatrix_static">Finmatrix Static Blog (articles/)</option>
+              <option value="wordpress">WordPress REST API</option>
+              <option value="generic_rest">Generic Authenticated REST</option>
+            </select>
+            <button type="button" class="action-btn amber" id="btnNewsOneClickDeploy">☁️ 1-Click Push &amp; Deploy</button>
+          </div>
+        </div>
+        <div id="queueStatusBanner" hidden style="margin-block-end:12px;padding:10px 14px;border-radius:10px;background:var(--bg3);border:1px solid var(--border-strong);font-size:0.84rem;"></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Article</th><th>Target CMS</th><th>Job Status &amp; Attempts</th><th>Article Status</th><th>Output / URL</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="newsQueueBody">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">Approve drafts in Article Studio to populate the Publishing Queue. Unapproved content is strictly blocked.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- E. Analytics -->
+    <div role="tabpanel" aria-labelledby="ntab-analytics" hidden="until-found">
+      <div class="tab-panel-inner" style="display:grid;gap:18px;">
+        <div class="vault-banner" id="gscNoticeBanner">
+          <div>
+            <strong>📊 Google Search Console Status: <span id="gscConnState">Not Connected</span></strong>
+            <div style="font-size:0.82rem;color:var(--text-muted);">Syncs real GSC telemetry, pings <code>sitemap.xml</code> automatically on 1-Click Deploy, inspects indexing &amp; <code>NewsArticle</code> schema, and flags positions 5–20 quick wins.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="action-btn blue" id="btnSyncGsc">🔄 Sync GSC Telemetry</button>
+            <button type="button" class="action-btn green" id="btnPingGscSitemap">🗺️ Ping Sitemap</button>
+            <button type="button" class="pill-btn" id="btnInspectGsc">🔍 Inspect Indexing &amp; Schema</button>
+          </div>
+        </div>
+        <div id="analyticsStatusBanner" hidden style="padding:10px 14px;border-radius:10px;background:var(--bg3);border:1px solid var(--border-strong);font-size:0.84rem;"></div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top"><span>Articles Published</span></div><div class="kpi-val" id="anPublished">0</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Organic Clicks</span></div><div class="kpi-val" id="anClicks">Unknown</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Impressions</span></div><div class="kpi-val" id="anImpr">Unknown</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Avg Position / CTR</span></div><div class="kpi-val" id="anPos">—</div></div>
+        </div>
+        <div class="step-card">
+          <h3 style="margin:0 0 10px;font-size:0.96rem;">🎯 SEO Quick Wins (Page 1–2 Positions 5–20 • Low CTR)</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Search Query</th><th>Page URL</th><th>Pos</th><th>Impr</th><th>Clicks</th><th>CTR</th><th>Action</th></tr></thead>
+              <tbody id="anQuickWinsBody"><tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:16px;">Sync GSC telemetry to spot high-impression ranking opportunities in positions 5–20.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="step-card">
+          <h3 style="margin:0 0 10px;font-size:0.96rem;">🩺 Indexing, Canonical &amp; NewsArticle Schema Health</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Page URL</th><th>Verdict</th><th>Coverage State</th><th>Canonical Match</th><th>Rich Schema</th><th>Issues</th></tr></thead>
+              <tbody id="anInspectionsBody"><tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">Click &ldquo;Inspect Indexing &amp; Schema&rdquo; to verify Google coverage &amp; canonicals for published pages.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="step-card">
+          <h3 style="margin:0 0 10px;font-size:0.96rem;">🏆 Top-Performing Articles &amp; Pages</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Page URL</th><th>Topic</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg Pos</th></tr></thead>
+              <tbody id="anTopArticlesBody"><tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">No GSC page telemetry synced yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="news-form-grid">
+          <div class="step-card">
+            <h3 style="margin:0 0 10px;font-size:0.96rem;">🌎 Traffic by Country</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Country</th><th>Clicks</th><th>Impressions</th></tr></thead>
+                <tbody id="anCountryBody"><tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:16px;">No country telemetry synced yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="step-card">
+            <h3 style="margin:0 0 10px;font-size:0.96rem;">🏷️ Traffic by Topic</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Topic</th><th>Clicks</th><th>Impressions</th></tr></thead>
+                <tbody id="anTopicBody"><tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:16px;">No topic telemetry synced yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F. Research Settings & Encrypted Vault -->
+    <div role="tabpanel" aria-labelledby="ntab-settings" hidden="until-found">
+      <div class="tab-panel-inner" style="display:grid;gap:24px;">
+        <!-- Encrypted Vault Card -->
+        <div class="step-card">
+          <h2 style="margin:0 0 6px;font-size:1rem;">🔐 Encrypted Credentials Vault (AES-256-GCM Local Only)</h2>
+          <p style="margin:0 0 14px;font-size:0.84rem;color:var(--text-muted);">
+            Secrets are encrypted server-side with a local 256-bit key (<code>config/.vault-key</code>) inside SQLite. Plaintext keys are never exposed in Git or returned to the UI.
+          </p>
+          <form id="vaultForm" class="news-form-grid">
+            <div class="fm-field">
+              <label for="vaultProvider">Provider</label>
+              <select id="vaultProvider" class="fm-select">
+                <option value="gemini_api_key">Gemini API Key (Global AI Provider)</option>
+                <option value="wordpress_credentials">WordPress User:AppPassword (Per-Site)</option>
+                <option value="generic_cms_token">Generic CMS Bearer Token (Per-Site)</option>
+                <option value="gsc_service_account">Google Search Console JSON Key (Per-Site)</option>
+              </select>
+            </div>
+            <div class="fm-field">
+              <label for="vaultSecret">API Key / Secret</label>
+              <input type="password" id="vaultSecret" class="fm-input" placeholder="Paste key or secret..." autocomplete="off" required>
+            </div>
+            <div class="fm-field" style="justify-content:flex-end;">
+              <button type="submit" class="action-btn primary">🔒 Encrypt &amp; Save Secret</button>
+            </div>
+          </form>
+          <div id="vaultStatusBanner" hidden style="margin-block-start:12px;padding:10px 14px;border-radius:10px;background:var(--bg3);border:1px solid var(--border-strong);font-size:0.84rem;"></div>
+          <div class="table-scroll" style="margin-block-start:14px;">
+            <table class="data-table">
+              <thead><tr><th>Provider</th><th>Scope</th><th>Masked Preview</th><th>Updated</th><th>Action</th></tr></thead>
+              <tbody id="vaultCredsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Website / Brand Profile Configuration -->
+        <div class="step-card">
+          <h2 style="margin:0 0 14px;font-size:1rem;">🌐 Website / Brand Profile Configuration</h2>
+          <form id="siteProfileForm" class="news-form-grid">
+            <input type="hidden" id="siteIdField">
+            <div class="fm-field"><label for="siteBrandName">Brand Name</label><input id="siteBrandName" class="fm-input" required></div>
+            <div class="fm-field"><label for="siteUrl">Website URL</label><input id="siteUrl" class="fm-input" type="url" required></div>
+            <div class="fm-field"><label for="siteNiche">Industry &amp; Niche</label><input id="siteNiche" class="fm-input"></div>
+            <div class="fm-field"><label for="siteCountry">Target Country</label><input id="siteCountry" class="fm-input" value="US"></div>
+            <div class="fm-field"><label for="siteLanguage">Preferred Language</label><input id="siteLanguage" class="fm-input" value="en"></div>
+            <div class="fm-field"><label for="siteFreqHours">Research Frequency (Hours)</label><input id="siteFreqHours" class="fm-input" type="number" min="1" max="168" value="24"></div>
+            <div class="fm-field" style="grid-column:1/-1;"><label for="siteDesc">Business Description</label><textarea id="siteDesc" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="siteIcp">Ideal Customer Profile (ICP)</label><textarea id="siteIcp" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="siteAudience">Target Audience</label><textarea id="siteAudience" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="siteProducts">Products &amp; Services (comma/line separated)</label><textarea id="siteProducts" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="siteKeywords">Relevant Keywords</label><textarea id="siteKeywords" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="siteExclTopics">Excluded Topics</label><textarea id="siteExclTopics" class="fm-textarea"></textarea></div>
+            <div class="fm-field"><label for="siteExclSources">Excluded Sources / Domains</label><textarea id="siteExclSources" class="fm-textarea"></textarea></div>
+            <div class="fm-field">
+              <label for="siteAdapter">Publishing Adapter</label>
+              <select id="siteAdapter" class="fm-select">
+                <option value="finmatrix_static">Finmatrix Static Blog (articles/ + sitemap)</option>
+                <option value="wordpress">WordPress REST API (Draft First)</option>
+                <option value="generic_rest">Generic Authenticated REST API</option>
+              </select>
+            </div>
+            <div class="fm-field" style="justify-content:center;gap:8px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:0.86rem;color:var(--text);">
+                <input type="checkbox" id="siteAutomationEnabled"> Enable Background Discovery Schedule
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:0.86rem;color:var(--text);">
+                <input type="checkbox" id="siteAutoPublish"> Enable Automatic Public Publishing (disabled by default)
+              </label>
+            </div>
+            <div class="fm-field" style="grid-column:1/-1;flex-direction:row;justify-content:flex-end;gap:10px;">
+              <button type="submit" class="action-btn primary">💾 Save Website Configuration</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Per-Site News Sources Manager -->
+        <div class="step-card">
+          <h2 style="margin:0 0 12px;font-size:1rem;">📡 Configured News Sources (Per Active Website)</h2>
+          <form id="addSourceForm" class="news-form-grid" style="margin-block-end:14px;">
+            <div class="fm-field"><label for="srcName">Source Name</label><input id="srcName" class="fm-input" placeholder="e.g. IRS Newsroom" required></div>
+            <div class="fm-field">
+              <label for="srcType">Source Type</label>
+              <select id="srcType" class="fm-select">
+                <option value="google_news_rss">Google News RSS</option>
+                <option value="rss_feed">Industry Publication RSS</option>
+                <option value="gov_regulatory">Government / Regulatory</option>
+                <option value="company_pr">Company Announcements</option>
+              </select>
+            </div>
+            <div class="fm-field"><label for="srcUrl">RSS / Feed URL</label><input id="srcUrl" class="fm-input" type="url" placeholder="https://..." required></div>
+            <div class="fm-field" style="justify-content:flex-end;"><button type="submit" class="action-btn blue">+ Add Source</button></div>
+          </form>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Type</th><th>Feed URL</th><th>Country/Lang</th><th>Action</th></tr></thead>
+              <tbody id="newsSourcesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Add Website / Client Modal Dialog -->
+<dialog id="newSiteDialog" class="fm-dialog" aria-labelledby="new-site-title">
+  <div class="dialog-head">
+    <h1 id="new-site-title">🌐 Add Brand / Website Profile</h1>
+    <form method="dialog"><button class="pill-btn" value="cancel" autofocus>Close</button></form>
+  </div>
+  <form id="newSiteForm" style="display:grid;gap:12px;">
+    <div class="fm-field"><label for="nsBrand">Brand Name</label><input id="nsBrand" class="fm-input" placeholder="e.g. NovaMatrix AI" required></div>
+    <div class="fm-field"><label for="nsUrl">Website URL</label><input id="nsUrl" class="fm-input" type="url" placeholder="https://example.com" required></div>
+    <div class="fm-field"><label for="nsNiche">Industry &amp; Niche</label><input id="nsNiche" class="fm-input" placeholder="e.g. B2B SaaS & AI Workflows" required></div>
+    <div class="fm-field"><label for="nsKeywords">Seed Keywords (comma-separated)</label><input id="nsKeywords" class="fm-input" placeholder="ai agents, workflow automation"></div>
+    <div class="dialog-actions">
+      <button type="button" class="pill-btn" id="cancelNewSiteBtn">Cancel</button>
+      <button type="submit" class="action-btn primary">Create Site Profile</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="toolDialog" class="fm-dialog" aria-labelledby="tool-dialog-title">
+  <div class="dialog-head">
+    <h1 id="tool-dialog-title">🛠️ 1-Click Interactive Calculator Builder</h1>
+    <form method="dialog"><button class="pill-btn" value="cancel" autofocus>Close</button></form>
+  </div>
+  <p style="margin:0 0 14px;font-size:0.86rem;color:var(--text-muted);">
+    Pick a curated high-intent financial tool blueprint. Generates the interactive HTML calculator, registers it in <code>config/calculators.json</code>, and runs <code>npm run build</code>.
+  </p>
+  <div class="tool-option-list" id="toolBlueprintList"></div>
+  <div class="dialog-actions">
+    <form method="dialog"><button class="pill-btn" value="cancel">Cancel</button></form>
+  </div>
+</dialog>
+
+<dialog id="deployDialog" class="fm-dialog" aria-labelledby="deploy-dialog-title">
+  <div class="dialog-head">
+    <h1 id="deploy-dialog-title">☁️ Confirm Push &amp; Automated Hostinger Deploy</h1>
+    <form method="dialog"><button class="pill-btn" value="cancel" autofocus>Cancel</button></form>
+  </div>
+  <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">
+    Stages changes, commits to <code>main</code>, and pushes to GitHub (triggering Hostinger FTP deployment). Private dashboard &amp; CSVs stay excluded automatically.
+  </p>
+  <div class="git-files-box" id="deployGitFiles">Checking git status...</div>
+  <label for="deployCommitInput" style="display:block;font-size:0.8rem;font-weight:700;margin-block-end:6px;">Commit Message:</label>
+  <input type="text" id="deployCommitInput" class="search-input" style="inline-size:100%;" value="feat: publish Finmatrix daily growth update">
+  <div class="dialog-actions">
+    <form method="dialog"><button class="pill-btn" value="cancel">Cancel</button></form>
+    <button type="button" class="action-btn amber" id="confirmDeployBtn">🚀 Commit &amp; Push Now</button>
+  </div>
+</dialog>
+
+<script type="application/json" id="finmatrix-live-data">
+{"generatedAt":"2026-12-08T20:19:02.707Z","metrics":{"calculatorsCount":24,"articlesCount":6,"toolkitsCount":4,"downloadFilesCount":8,"totalCsvRows":1866,"uniqueKeywords":1860,"csvFilesCount":5},"calculators":[{"id":"payment-calculator","name":"Payment Calculator","category":"loans","badge":"🔥 74K Search Winner","url":"/calculators/payment-calculator.html"},{"id":"debt-elimination-planner","name":"Debt Avalanche vs Snowball","category":"debt","badge":"🔥 Flagship Tool","url":"/calculators/debt-elimination-planner.html"},{"id":"paycheck-calculator","name":"Paycheck Take-Home Pay","category":"income-tax","badge":"2026 Tax Rules","url":"/calculators/paycheck-calculator.html"},{"id":"mortgage-calculator","name":"Mortgage Payment","category":"housing","badge":"PITI & Amortization","url":"/calculators/mortgage-calculator.html"},{"id":"compound-interest-calculator","name":"Compound Interest","category":"savings-investing","badge":"Wealth Multiplier","url":"/calculators/compound-interest-calculator.html"},{"id":"credit-card-payoff-calculator","name":"Credit Card Payoff","category":"debt","badge":"Interest Buster","url":"/calculators/credit-card-payoff-calculator.html"},{"id":"refinance-break-even-calculator","name":"Refinance Break-Even","category":"housing","badge":"Break-Even Math","url":"/calculators/refinance-break-even-calculator.html"},{"id":"rent-vs-buy-calculator","name":"Rent vs Buy","category":"housing","badge":"Opportunity Cost","url":"/calculators/rent-vs-buy-calculator.html"},{"id":"roth-vs-traditional-ira-calculator","name":"Roth vs Traditional IRA","category":"savings-investing","badge":"2026 Limits ($7,500)","url":"/calculators/roth-vs-traditional-ira-calculator.html"},{"id":"401k-calculator","name":"401(k) Growth & Match","category":"savings-investing","badge":"2026 Limits ($24,500)","url":"/calculators/401k-calculator.html"},{"id":"hysa-vs-cd-calculator","name":"HYSA vs CD","category":"savings-investing","badge":"Cash Allocation","url":"/calculators/hysa-vs-cd-calculator.html"},{"id":"self-employed-tax-calculator","name":"1099 Self-Employed Tax","category":"income-tax","badge":"1099 vs W-2","url":"/calculators/self-employed-tax-calculator.html"},{"id":"bonus-tax-calculator","name":"Bonus & Overtime Tax","category":"income-tax","badge":"Supplemental Pay","url":"/calculators/bonus-tax-calculator.html"},{"id":"hourly-to-salary-calculator","name":"Hourly to Salary","category":"income-tax","badge":"Wage Converter","url":"/calculators/hourly-to-salary-calculator.html"},{"id":"home-affordability-calculator","name":"Home Affordability","category":"housing","badge":"28/36 Rule","url":"/calculators/home-affordability-calculator.html"},{"id":"debt-to-income-calculator","name":"Debt-to-Income (DTI)","category":"loans","badge":"Lending Benchmark","url":"/calculators/debt-to-income-calculator.html"},{"id":"auto-loan-calculator","name":"Auto Loan & Trade-In","category":"loans","badge":"Sales Tax & Equity","url":"/calculators/auto-loan-calculator.html"},{"id":"student-loan-calculator","name":"Student Loan Payoff","category":"loans","badge":"Interest Accelerator","url":"/calculators/student-loan-calculator.html"},{"id":"loan-calculator","name":"Personal Loan Payment","category":"loans","badge":"Fixed Rate","url":"/calculators/loan-calculator.html"},{"id":"fire-calculator","name":"FIRE Early Retirement","category":"savings-investing","badge":"Rule of 25","url":"/calculators/fire-calculator.html"},{"id":"retirement-calculator","name":"Retirement Nest Egg","category":"savings-investing","badge":"4% Trinity Rule","url":"/calculators/retirement-calculator.html"},{"id":"emergency-fund-calculator","name":"Emergency Fund","category":"savings-investing","badge":"Safety Net","url":"/calculators/emergency-fund-calculator.html"},{"id":"college-savings-calculator","name":"529 College Savings","category":"savings-investing","badge":"529 Growth","url":"/calculators/college-savings-calculator.html"},{"id":"time-value-of-money-calculator","name":"Time Value of Money","category":"savings-investing","badge":"FV / PV Engine","url":"/calculators/time-value-of-money-calculator.html"}],"articles":[{"slug":"amortization-schedule.html","title":"Amortization Schedule: Step-by-Step Guide &amp; Calculator (2026)","url":"/articles/amortization-schedule.html","isRedirect":false},{"slug":"debt-snowball-vs-avalanche-calculator.html","title":"Debt Snowball vs Avalanche Calculator &amp; Payoff Guide (2026)","url":"/articles/debt-snowball-vs-avalanche-calculator.html","isRedirect":false},{"slug":"figure-compound-interest-calculator.html","title":"Figure Compound Interest Calculator (2026 Guide &amp; Calculator)","url":"/articles/figure-compound-interest-calculator.html","isRedirect":false},{"slug":"mortgage-rates-remain-high-homebuying-guide.html","title":"High Mortgage Rates: Is Now a Good Time to Buy a House?","url":"/articles/mortgage-rates-remain-high-homebuying-guide.html","isRedirect":false},{"slug":"payment-calculator-with-interest.html","title":"Payment Calculator With Interest (2026 Guide &amp; Calculator)","url":"/articles/payment-calculator-with-interest.html","isRedirect":false},{"slug":"payment-calculator.html","title":"Payment Calculator: Monthly Loan, Car &amp; Mortgage Estimator (2026)","url":"/articles/payment-calculator.html","isRedirect":false}],"toolkits":[{"id":"debt-snowball-avalanche-toolkit","title":"Debt Snowball vs. Avalanche Payoff Toolkit & Automated Spreadsheet","badge":"FREE SPREADSHEET & WORKBOOK","category":"Snowball & Avalanche","pdfUrl":"/downloads/Debt-Snowball-vs-Avalanche-Payoff-Toolkit.pdf","excelUrl":"/downloads/Debt-Snowball-vs-Avalanche-Payoff-Tracker.xlsx"},{"id":"emergency-fund-cushion-blueprint","title":"The 3-to-6 Month Liquid Emergency Cushion Blueprint","badge":"FREE LIQUIDITY BLUEPRINT","category":"Savings & Investing","pdfUrl":"/downloads/Emergency-Fund-Blueprint-2026.pdf","excelUrl":"/downloads/Emergency-Fund-Blueprint-2026.xlsx"},{"id":"retirement-longevity-matrix","title":"The 4% Rule & Retirement Longevity Distribution Matrix","badge":"FREE RETIREMENT TOOLKIT","category":"Retirement & Drawdown","pdfUrl":"/downloads/Retirement-Longevity-Matrix-2026.pdf","excelUrl":"/downloads/Retirement-Longevity-Matrix-2026.xlsx"},{"id":"mortgage-amortization-accelerator","title":"Mortgage Amortization & Early Payoff Accelerator Guide","badge":"FREE MORTGAGE GUIDE","category":"Mortgage & Refinancing","pdfUrl":"/downloads/Mortgage-Amortization-Accelerator-2026.pdf","excelUrl":"/downloads/Mortgage-Amortization-Accelerator-2026.xlsx"}],"keywordQueue":[{"keyword":"how long will my money last","kd":0,"volume":12100,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"how long will my money last calculator","kd":0,"volume":6600,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"401k early withdrawal calculator","kd":0,"volume":2900,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"required minimum distribution calculator finra","kd":0,"volume":2400,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"early withdrawal penalty calculator","kd":0,"volume":1900,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"harland clarke chk orders","kd":0,"volume":1900,"intent":"Informational","topic":"Personal Finance","source":"CERTIFICATE-OD-DEPOSITS-CD_saved-keywords_2026-11-08.csv"},{"keyword":"what is 401 k plans","kd":0,"volume":880,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"4 percent rule calculator","kd":0,"volume":590,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"how long will my savings last calculator","kd":1,"volume":3600,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"difference between roth ira and 401k","kd":1,"volume":2900,"intent":"Commercial,Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"fv annuity calculator","kd":1,"volume":590,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"insurance car calculator","kd":1,"volume":590,"intent":"Commercial","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"chase cd account rates","kd":2,"volume":5400,"intent":"Informational,Navigational","topic":"Personal Finance","source":"CERTIFICATE-OD-DEPOSITS-CD_saved-keywords_2026-11-08.csv"},{"keyword":"free loan calculator","kd":2,"volume":3600,"intent":"Informational","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"monthly loan payment calculator","kd":2,"volume":3600,"intent":"Commercial","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"$300 credit card limit no deposit","kd":2,"volume":2900,"intent":"Informational","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"max 401 k contribution 2026","kd":2,"volume":1300,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"contribution limits 2026","kd":2,"volume":720,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"}]}
+</script>
+
+<script>
+(() => {
+  // 1. Theme Toggle
+  const savedTheme = localStorage.getItem('finmatrix_theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }
+  const themeBtn = document.getElementById('themeToggleBtn');
+  function syncThemeLabel() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    themeBtn.textContent = isLight ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+  syncThemeLabel();
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('finmatrix_theme', next);
+    syncThemeLabel();
+  });
+
+  // 2. Load Live Workspace Snapshot
+  let liveData = {};
+  try {
+    liveData = JSON.parse(document.getElementById('finmatrix-live-data').textContent || '{}');
+  } catch (e) {}
+
+  // 3. Morning Assistant 7-Day Engine (Synced with Finmatrix_Morning_Assistant_&_Daily_Growth_Briefing)
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const SHORT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  const now = new Date();
+  const realDayIdx = now.getDay();
+  const dayOfMonth = now.getDate();
+  let selectedDayIdx = realDayIdx;
+  let forceToolSprint = (dayOfMonth <= 15);
+
+  function getPlanForDay(dayIndex, isToolSprintCycle) {
+    const nextKw = (liveData.keywordQueue && liveData.keywordQueue[0]) ? liveData.keywordQueue[0].keyword : 'lowest-KD keyword';
+    if (dayIndex === 1) {
+      return {
+        focusTitle: 'Article 1 of 2: Publish & Auto-Deploy',
+        estTime: '10–15 Minutes',
+        themeBadge: '🚀 ARTICLE 1 PUBLISH DAY',
+        headline: "Publish This Week's 1st Low-KD Article to Google",
+        eli5Summary: `Today is Monday! We publish our first article of the week (next queued: "${nextKw}"). Run the 1-line generator, push to GitHub, and CI/CD updates Hostinger automatically in ~20 seconds.`,
+        steps: [
+          { stepNum: '1', title: 'Open Your Terminal in VS Code / Antigravity', instruction: 'Ensure your working directory is <code>c:\\Antigravity\\finmatrix</code>.' },
+          { stepNum: '2', title: 'Run the 1-Line Article Generator', instruction: 'Run this command to grab the lowest-KD keyword and build the article:', cmd: 'npm run ingest -- data/ --sort-kd --top 1 --build', cmdClass: '' },
+          { stepNum: '3', title: 'Push to GitHub (Automated Hostinger Deployment)', instruction: 'Commit and push using PowerShell-compatible command chaining:', cmd: 'git add -A ; git commit -m "feat: publish Monday article" ; git push origin main', cmdClass: 'green' },
+          { stepNum: '4', title: 'Submit URL to Google Search Console', instruction: 'Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>, paste your new article URL, and click <strong>Request Indexing</strong>.' }
+        ],
+        growthTip: "By publishing on Monday morning, Google's crawler indexes your page before mid-week search volume peaks.",
+        quickLinks: [
+          { text: 'Live Deployment Status (GitHub Actions)', url: 'https://github.com/rakeshcfp/finmatrix/actions' },
+          { text: 'Google Search Console', url: 'https://search.google.com/search-console' },
+          { text: 'View Live Articles', url: 'https://finmatrix.cloud/articles/' }
+        ]
+      };
+    }
+    if (dayIndex === 2) {
+      return {
+        focusTitle: 'Social Traffic Jumpstart (Pinterest & Reddit)',
+        estTime: '15–20 Minutes',
+        themeBadge: '📢 TRAFFIC AMPLIFICATION',
+        headline: "Send Real Human Signals to Monday's Article",
+        eli5Summary: 'Google rewards newly published articles that receive real human visits. Spend 15 minutes checking your automated Pinterest/Facebook infographics and answering 1 question on Reddit.',
+        steps: [
+          { stepNum: '1', title: 'Check Automated Finmatrix Social Growth Engine Email', instruction: 'Open your latest <code>[Finmatrix Action Kit]</code> email, download the 1000×1500 infographic, and publish to Pinterest + Facebook with the generated caption & hashtags.' },
+          { stepNum: '2', title: 'Answer 1 Question on Reddit Finance', instruction: 'Visit <a href="https://www.reddit.com/r/personalfinance" target="_blank" rel="noopener">r/personalfinance</a> or <a href="https://www.reddit.com/r/debtfree" target="_blank" rel="noopener">r/debtfree</a> and share a helpful 3-sentence answer linking a Finmatrix calculator.' },
+          { stepNum: '3', title: 'Verify Realtime Visitors', instruction: 'Check Google Analytics Realtime to confirm incoming referrals from Pinterest and Reddit.' }
+        ],
+        growthTip: 'Pinterest pins in personal finance compound for 4–6+ months, sending consistent US traffic on autopilot.',
+        quickLinks: [
+          { text: 'r/personalfinance', url: 'https://www.reddit.com/r/personalfinance' },
+          { text: 'r/debtfree', url: 'https://www.reddit.com/r/debtfree' },
+          { text: 'Pinterest Business', url: 'https://www.pinterest.com' }
+        ]
+      };
+    }
+    if (dayIndex === 3) {
+      if (isToolSprintCycle) {
+        return {
+          focusTitle: '15-Day Cadence: Add 1 New In-Demand Tool',
+          estTime: '15–20 Minutes',
+          themeBadge: '🛠️ 15-DAY TOOL SPRINT',
+          headline: 'Deploy 1 New Interactive Web Calculator',
+          eli5Summary: 'Phase 1 (Days 1–15): Expand our 24-tool directory with 1 high-demand interactive calculator from keyword research (e.g. Real Estate Seller Net Sheet Calculator, KD 28).',
+          steps: [
+            { stepNum: '1', title: 'Prompt Antigravity to Build the Tool', instruction: 'Copy and paste this prompt into Antigravity:', cmd: "Build a new interactive 'Real Estate Seller Net Sheet Calculator' in calculators/seller-net-sheet-calculator.html with inputs for Sale Price, Remaining Mortgage, Commission %, and Closing Costs. Register it in config/calculators.json.", cmdClass: 'green' },
+            { stepNum: '2', title: 'Sync Homepage, Calculator Hub & Dashboard', instruction: 'Run the sync commands to update grids, sitemaps, and this dashboard:', cmd: 'node scripts/sync-calculator-grids.mjs ; npm run dashboard', cmdClass: '' },
+            { stepNum: '3', title: 'Push to GitHub (Automated Hostinger Deployment)', instruction: 'Deploy the new calculator live to finmatrix.cloud:', cmd: 'git add -A ; git commit -m "feat: add Seller Net Sheet calculator" ; git push origin main', cmdClass: 'green' }
+          ],
+          growthTip: 'Interactive calculators hold visitors >2.5 minutes on page, signaling strong user satisfaction to Google.',
+          quickLinks: [
+            { text: 'Live GitHub Deployment Status', url: 'https://github.com/rakeshcfp/finmatrix/actions' },
+            { text: 'All Live Calculators', url: 'https://finmatrix.cloud/calculators/' }
+          ]
+        };
+      }
+      return {
+        focusTitle: '15-Day Cadence: Add 1 New Downloadable Template',
+        estTime: '15–20 Minutes',
+        themeBadge: '📊 15-DAY TEMPLATE SPRINT',
+        headline: 'Deploy 1 New Downloadable Excel Template & PDF',
+        eli5Summary: 'Phase 2 (Days 16–31): Ship 1 corporate-grade Excel workbook (.xlsx) + PDF blueprint to downloads/ so lead magnet conversions keep growing.',
+        steps: [
+          { stepNum: '1', title: 'Prompt Antigravity to Generate the Excel & PDF', instruction: 'Copy and paste this prompt into Antigravity:', cmd: 'Add the 50/30/20 Budget Blueprint into scripts/generate-excel-templates.py and generate the 50-30-20-Budget-Blueprint-2026.xlsx and PDF in downloads/. Register it in config/lead-magnets.json.', cmdClass: 'green' },
+          { stepNum: '2', title: 'Refresh Dashboard & Verify Lead Delivery', instruction: 'Rebuild dashboard metrics and confirm n8n auto-detection is active:', cmd: 'npm run dashboard', cmdClass: '' },
+          { stepNum: '3', title: 'Push to GitHub (Automated Hostinger Deployment)', instruction: 'Sync the new Excel and PDF assets to Hostinger:', cmd: 'git add -A ; git commit -m "feat: add 50/30/20 Budget template" ; git push origin main', cmdClass: 'green' }
+        ],
+        growthTip: 'Spreadsheets are your #1 email capture magnet—turning calculator visitors into long-term subscribers.',
+        quickLinks: [
+          { text: 'Live GitHub Deployment Status', url: 'https://github.com/rakeshcfp/finmatrix/actions' },
+          { text: 'Downloads Hub', url: 'https://finmatrix.cloud/downloads/' }
+        ]
+      };
+    }
+    if (dayIndex === 4) {
+      return {
+        focusTitle: 'Article 2 of 2: Publish & Auto-Deploy',
+        estTime: '10–15 Minutes',
+        themeBadge: '🚀 ARTICLE 2 PUBLISH DAY',
+        headline: "Publish This Week's 2nd Low-KD Article to Google",
+        eli5Summary: 'Today is Thursday! Ship your second SEO article of the week to lock in your consistent 2 Articles/Week target.',
+        steps: [
+          { stepNum: '1', title: 'Open Terminal in Project Folder', instruction: 'Make sure you are inside <code>c:\\Antigravity\\finmatrix</code>.' },
+          { stepNum: '2', title: 'Run the 1-Line Article Generator for Article 2', instruction: 'Generate the next lowest-KD article and rebuild:', cmd: 'npm run ingest -- data/ --sort-kd --top 1 --build ; npm run dashboard', cmdClass: '' },
+          { stepNum: '3', title: 'Push to GitHub (Automated Hostinger Deployment)', instruction: 'Deploy Article 2 live to finmatrix.cloud:', cmd: 'git add -A ; git commit -m "feat: publish Thursday article" ; git push origin main', cmdClass: 'green' },
+          { stepNum: '4', title: 'Request Indexing in Google Search Console', instruction: 'Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>, paste the new URL, and click <strong>Request Indexing</strong>.' }
+        ],
+        growthTip: 'Publishing twice weekly without skipping builds predictable domain authority in Google.',
+        quickLinks: [
+          { text: 'Live GitHub Deployment Status', url: 'https://github.com/rakeshcfp/finmatrix/actions' },
+          { text: 'Google Search Console', url: 'https://search.google.com/search-console' },
+          { text: 'Finmatrix Blog Index', url: 'https://finmatrix.cloud/articles/' }
+        ]
+      };
+    }
+    if (dayIndex === 5) {
+      return {
+        focusTitle: 'Leads CRM, Affiliate Review & Inbox Check',
+        estTime: '15–20 Minutes',
+        themeBadge: '💰 REVENUE & CRM AUDIT',
+        headline: 'Verify Lead Captures, Email Health & Affiliate Clicks',
+        eli5Summary: 'Audit lead magnet deliveries in Google Sheets, check Hostinger Webmail for replies or bounces, and monitor outbound affiliate clicks via go.php.',
+        steps: [
+          { stepNum: '1', title: 'Inspect Google Sheets Leads CRM', instruction: 'Open <a href="https://docs.google.com/spreadsheets/d/1sPshk7V0i767_HhxnBQoCbomr3g0VevbeffA3gKhU4k/edit?gid=0#gid=0" target="_blank" rel="noopener">Leads CRM &amp; Queue Sheet</a> and check Columns A–J for new weekly subscribers.' },
+          { stepNum: '2', title: 'Verify Email Deliverability', instruction: 'Check <a href="https://mail.hostinger.com" target="_blank" rel="noopener">Hostinger Webmail</a> for zero bounce alerts and verify Pinterest Action Kit emails landed cleanly.' },
+          { stepNum: '3', title: 'Audit n8n Execution Logs & Affiliate Clicks', instruction: 'Check <a href="https://automation.novamatrixin.cloud" target="_blank" rel="noopener">n8n Executions</a> and outbound <code>go.php</code> affiliate tracking.' }
+        ],
+        growthTip: 'Subscribers who download an Excel toolkit convert on affiliate financial offers at 4× higher rates than cold search visitors.',
+        quickLinks: [
+          { text: 'Open Leads Google Sheet', url: 'https://docs.google.com/spreadsheets/d/1sPshk7V0i767_HhxnBQoCbomr3g0VevbeffA3gKhU4k/edit?gid=0#gid=0' },
+          { text: 'Hostinger Webmail', url: 'https://mail.hostinger.com' },
+          { text: 'n8n Executions Log', url: 'https://automation.novamatrixin.cloud' }
+        ]
+      };
+    }
+    if (dayIndex === 6) {
+      return {
+        focusTitle: 'Google Search Console & SEO Health Audit',
+        estTime: '20–25 Minutes',
+        themeBadge: '🔍 TECHNICAL SEO AUDIT',
+        headline: 'Verify Indexation Status & Discover Ranking Keywords',
+        eli5Summary: 'Spend 20 minutes checking Google Search Console indexation, XML sitemap status, and spotting Page-2 keywords (positions 11–25) ready for quick wins.',
+        steps: [
+          { stepNum: '1', title: 'Check Pages Indexation Chart', instruction: 'Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> → <strong>Pages</strong> and confirm indexed count is rising week-over-week.' },
+          { stepNum: '2', title: 'Audit XML Sitemap', instruction: 'Verify <a href="https://finmatrix.cloud/sitemap.xml" target="_blank" rel="noopener">finmatrix.cloud/sitemap.xml</a> shows green <strong>Success</strong> in GSC.' },
+          { stepNum: '3', title: 'Spot Position 11–25 Keywords', instruction: 'Under <strong>Performance</strong> → <strong>Search Results</strong>, filter average position 11–25 to identify articles ready for an FAQ boost.' }
+        ],
+        growthTip: 'GSC impressions precede traffic spikes by 3–6 weeks. Watch impressions closely on newly published articles.',
+        quickLinks: [
+          { text: 'Google Search Console', url: 'https://search.google.com/search-console' },
+          { text: 'Live XML Sitemap', url: 'https://finmatrix.cloud/sitemap.xml' },
+          { text: 'Rich Results Test', url: 'https://search.google.com/test/rich-results' }
+        ]
+      };
+    }
+    return {
+      focusTitle: 'Sunday CEO Review & Weekly Recharge',
+      estTime: '10 Minutes',
+      themeBadge: '☕ SUNDAY REVIEW',
+      headline: 'Review Weekly Wins & Prepare for Monday Sprint',
+      eli5Summary: 'Reflect on weekly outputs, verify your Weekly Growth Scorecard hits 6/6, and set up cleanly for Monday morning.',
+      steps: [
+        { stepNum: '1', title: "Review This Week's Accomplishments", instruction: '✅ 2 New SEO Articles Published<br>✅ Social Infographics Shared<br>✅ CRM Leads &amp; Sitemaps Verified' },
+        { stepNum: '2', title: '5-Minute Monday Prep', instruction: 'Ensure your local workspace is synced so Monday Article 1 takes under 15 minutes:', cmd: 'git status ; npm run dashboard', cmdClass: '' }
+      ],
+      growthTip: 'Consistency over 6 months beats intensity over 2 weeks. Compounding assets work while you rest.',
+      quickLinks: [
+        { text: 'Finmatrix Homepage', url: 'https://finmatrix.cloud' },
+        { text: 'Downloads Hub', url: 'https://finmatrix.cloud/downloads/' }
+      ]
+    };
+  }
+
+  // 4. Populate KPI Metrics
+  const m = liveData.metrics || {};
+  document.getElementById('kpiCalcs').textContent = m.calculatorsCount ?? '24';
+  document.getElementById('kpiArticles').textContent = m.articlesCount ?? '16';
+  document.getElementById('kpiToolkits').textContent = m.toolkitsCount ?? '4';
+  document.getElementById('kpiDownloadFiles').textContent = `${m.downloadFilesCount ?? 8} PDF & Excel files live`;
+  document.getElementById('kpiKeywords').textContent = (m.uniqueKeywords ?? 1800).toLocaleString();
+  if (liveData.keywordQueue && liveData.keywordQueue.length) {
+    const top = liveData.keywordQueue[0];
+    document.getElementById('kpiNextKeyword').textContent = `Next: "${top.keyword}" (KD ${top.kd}%)`;
+  }
+  document.getElementById('headerDateSub').textContent = `${DAYS[realDayIdx]}, ${MONTHS[now.getMonth()]} ${dayOfMonth}, ${now.getFullYear()} • Synced ${(liveData.generatedAt || '').slice(0, 10) || 'Today'}`;
+
+  // 5. Persistence Helpers (Daily Checklist + Weekly Scorecard)
+  const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(dayOfMonth).padStart(2, '0')}`;
+  function getWeekKey(d) {
+    const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    tmp.setUTCDate(tmp.getUTCDate() + 4 - (tmp.getUTCDay() || 7));
+    const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+    return `${tmp.getUTCFullYear()}-W${weekNo}`;
+  }
+  const weekKey = getWeekKey(now);
+
+  function loadStorage(key, def) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null') ?? def; } catch { return def; }
+  }
+  function saveStorage(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
+  let dailyChecks = loadStorage(`fm_daily_${todayKey}`, {});
+  let weeklyChecks = loadStorage(`fm_weekly_${weekKey}`, {});
+
+  // 6. Render Selected Day View
+  function renderDay() {
+    document.getElementById('sprintPhaseBadge').textContent = forceToolSprint
+      ? '🛠️ Tool Sprint Phase (Days 1–15)'
+      : '📊 Template Sprint Phase (Days 16–31)';
+
+    // Day pills
+    const pillsWrap = document.getElementById('dayPillsContainer');
+    pillsWrap.innerHTML = '';
+    [1, 2, 3, 4, 5, 6, 0].forEach((dIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-pill';
+      btn.setAttribute('aria-pressed', String(dIdx === selectedDayIdx));
+      btn.textContent = dIdx === realDayIdx ? `${SHORT_DAYS[dIdx]} (Today)` : SHORT_DAYS[dIdx];
+      btn.addEventListener('click', () => {
+        selectedDayIdx = dIdx;
+        renderDay();
+      });
+      pillsWrap.appendChild(btn);
+    });
+
+    const plan = getPlanForDay(selectedDayIdx, forceToolSprint);
+    document.getElementById('missionBadge').textContent = plan.themeBadge;
+    document.getElementById('missionEstTime').textContent = plan.estTime;
+    document.getElementById('missionFocus').textContent = `${DAYS[selectedDayIdx]} Focus: ${plan.focusTitle}`;
+    document.getElementById('missionHeadline').textContent = plan.headline;
+    document.getElementById('missionSummary').textContent = plan.eli5Summary;
+    document.getElementById('missionTip').textContent = plan.growthTip;
+
+    // Steps checklist
+    const stepsContainer = document.getElementById('stepsContainer');
+    stepsContainer.innerHTML = '';
+    let doneCount = 0;
+
+    plan.steps.forEach((step, idx) => {
+      const stepStorageKey = `d${selectedDayIdx}_s${step.stepNum}`;
+      const isDone = !!dailyChecks[stepStorageKey];
+      if (isDone) doneCount++;
+
+      const card = document.createElement('div');
+      card.className = `step-card${isDone ? ' is-done' : ''}`;
+
+      const cmdId = `step-cmd-${selectedDayIdx}-${idx}`;
+      const cmdHtml = step.cmd ? `
+        <div class="cmd-block">
+          <pre class="cmd-code ${step.cmdClass || ''}" id="${cmdId}"></pre>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="${cmdId}" aria-label="Copy step ${step.stepNum} command">Copy</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+      ` : '';
+
+      card.innerHTML = `
+        <div class="step-head">
+          <input type="checkbox" class="step-check" aria-label="Mark step ${step.stepNum} complete" ${isDone ? 'checked' : ''}>
+          <span class="step-num-badge">STEP ${step.stepNum}</span>
+          <span class="step-title"></span>
+        </div>
+        <div class="step-body">
+          <div>${step.instruction}</div>
+          ${cmdHtml}
+        </div>
+      `;
+
+      card.querySelector('.step-title').textContent = step.title;
+      if (step.cmd) card.querySelector(`#${cmdId}`).textContent = step.cmd;
+
+      const checkbox = card.querySelector('.step-check');
+      checkbox.addEventListener('change', () => {
+        dailyChecks[stepStorageKey] = checkbox.checked;
+        saveStorage(`fm_daily_${todayKey}`, dailyChecks);
+        renderDay();
+      });
+
+      stepsContainer.appendChild(card);
+    });
+
+    const pct = plan.steps.length ? Math.round((doneCount / plan.steps.length) * 100) : 0;
+    document.getElementById('stepProgressLabel').textContent = `${doneCount} / ${plan.steps.length}`;
+    document.getElementById('stepMeterFill').style.inlineSize = `${pct}%`;
+
+    // Quick links
+    const ql = document.getElementById('quickLinksContainer');
+    ql.innerHTML = '';
+    plan.quickLinks.forEach((link) => {
+      const a = document.createElement('a');
+      a.className = 'quick-link-btn';
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = `<span></span><span class="arrow">↗</span>`;
+      a.querySelector('span').textContent = link.text;
+      ql.appendChild(a);
+    });
+
+    renderWeekOverviewGrid();
+  }
+
+  // 7. Weekly Scorecard
+  const WEEKLY_GOALS = [
+    { id: 'art1', label: 'Monday Article #1 Published', tag: 'Mon' },
+    { id: 'soc', label: 'Social Jumpstart (Pinterest & Reddit)', tag: 'Tue' },
+    { id: 'sprint', label: '15-Day Tool / Template Sprint Shipped', tag: 'Wed' },
+    { id: 'art2', label: 'Thursday Article #2 Published', tag: 'Thu' },
+    { id: 'crm', label: 'CRM Leads & Affiliates Audited', tag: 'Fri' },
+    { id: 'gsc', label: 'Google Search Console Health Check', tag: 'Sat' }
+  ];
+
+  function renderWeeklyScorecard() {
+    const wrap = document.getElementById('weeklyScorecardList');
+    wrap.innerHTML = '';
+    let completed = 0;
+    WEEKLY_GOALS.forEach((g) => {
+      const checked = !!weeklyChecks[g.id];
+      if (checked) completed++;
+      const row = document.createElement('div');
+      row.className = 'cadence-item';
+      row.innerHTML = `<label><input type="checkbox" ${checked ? 'checked' : ''}><span></span></label><span class="cadence-tag">${g.tag}</span>`;
+      row.querySelector('span').textContent = g.label;
+      row.querySelector('input').addEventListener('change', (e) => {
+        weeklyChecks[g.id] = e.target.checked;
+        saveStorage(`fm_weekly_${weekKey}`, weeklyChecks);
+        renderWeeklyScorecard();
+      });
+      wrap.appendChild(row);
+    });
+    const pct = Math.round((completed / WEEKLY_GOALS.length) * 100);
+    document.getElementById('weeklyScoreVal').textContent = `${completed} / ${WEEKLY_GOALS.length}`;
+    document.getElementById('weeklyScoreFill').style.inlineSize = `${pct}%`;
+  }
+
+  // 8. 7-Day Overview Grid (inside Tab 1)
+  function renderWeekOverviewGrid() {
+    const grid = document.getElementById('weekScheduleGrid');
+    grid.innerHTML = '';
+    [1, 2, 3, 4, 5, 6, 0].forEach((dIdx) => {
+      const p = getPlanForDay(dIdx, forceToolSprint);
+      const card = document.createElement('div');
+      card.className = `week-card${dIdx === selectedDayIdx ? ' is-today' : ''}`;
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:0.95rem;">${DAYS[dIdx]}${dIdx === realDayIdx ? ' (Today)' : ''}</strong>
+          <span class="cadence-tag">${p.estTime}</span>
+        </div>
+        <div style="font-size:0.84rem;font-weight:700;color:var(--accent);">${p.focusTitle}</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);flex:1;">${p.headline}</div>
+        <button type="button" class="pill-btn" style="align-self:flex-start;">Open Day Checklist →</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => {
+        selectedDayIdx = dIdx;
+        renderDay();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  // 9. Keyword Queue Table (Tab 2)
+  function renderKeywords(filter = '') {
+    const tbody = document.getElementById('kwTableBody');
+    tbody.innerHTML = '';
+    const q = filter.trim().toLowerCase();
+    const list = (liveData.keywordQueue || []).filter((item) =>
+      !q || item.keyword.toLowerCase().includes(q) || (item.topic || '').toLowerCase().includes(q)
+    );
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="color:var(--text-muted);text-align:center;padding:24px;">No matching unpublished keywords found. Run <code>npm run dashboard</code> to refresh from data/*.csv.</td></tr>`;
+      return;
+    }
+    list.forEach((item, idx) => {
+      const tr = document.createElement('tr');
+      const kwId = `kw-item-${idx}`;
+      tr.innerHTML = `
+        <td><strong id="${kwId}"></strong></td>
+        <td><span class="kd-badge">${item.kd}%</span></td>
+        <td style="font-family:var(--font-mono);">${Number(item.volume).toLocaleString()}</td>
+        <td>${item.intent}</td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">${item.topic}</td>
+        <td style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="pill-btn publish-kw-btn" style="min-block-size:30px;padding:4px 10px;font-size:0.75rem;border-color:var(--accent);color:var(--accent);">⚡ Publish</button>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="${kwId}" aria-label="Copy keyword ${item.keyword}">Copy</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </td>
+      `;
+      tr.querySelector(`#${kwId}`).textContent = item.keyword;
+      const pubBtn = tr.querySelector('.publish-kw-btn');
+      if (pubBtn) {
+        pubBtn.addEventListener('click', () => triggerGenerateArticle(item));
+      }
+      tbody.appendChild(tr);
+    });
+  }
+
+  // 10. Live Asset Inventory (Tab 3)
+  function renderInventory(filter = '') {
+    const q = filter.trim().toLowerCase();
+    const calcs = (liveData.calculators || []).filter((c) => !q || c.name.toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q));
+    const arts = (liveData.articles || []).filter((a) => !q || a.title.toLowerCase().includes(q) || a.slug.toLowerCase().includes(q));
+    const tools = (liveData.toolkits || []).filter((t) => !q || t.title.toLowerCase().includes(q));
+
+    document.getElementById('calcCountLabel').textContent = calcs.length;
+    document.getElementById('articleCountLabel').textContent = arts.length;
+    document.getElementById('toolkitCountLabel').textContent = tools.length;
+
+    const cg = document.getElementById('calcAssetGrid');
+    cg.innerHTML = '';
+    calcs.forEach((c) => {
+      const a = document.createElement('a');
+      a.className = 'asset-item';
+      a.href = c.url;
+      a.innerHTML = `<span class="cat">${c.category || 'calculator'}</span><span class="name"></span>`;
+      a.querySelector('.name').textContent = c.name;
+      cg.appendChild(a);
+    });
+
+    const ag = document.getElementById('articleAssetGrid');
+    ag.innerHTML = '';
+    arts.forEach((art) => {
+      const a = document.createElement('a');
+      a.className = 'asset-item';
+      a.href = art.url;
+      a.innerHTML = `<span class="cat">SEO Article</span><span class="name"></span>`;
+      a.querySelector('.name').textContent = art.title;
+      ag.appendChild(a);
+    });
+
+    const tg = document.getElementById('toolkitAssetGrid');
+    tg.innerHTML = '';
+    tools.forEach((t) => {
+      const div = document.createElement('div');
+      div.className = 'asset-item';
+      div.innerHTML = `
+        <span class="cat">${t.category || 'Toolkit'}</span>
+        <span class="name"></span>
+        <div style="display:flex;gap:10px;font-size:0.78rem;margin-block-start:4px;">
+          <a href="${t.excelUrl}" target="_blank" rel="noopener">Excel (.xlsx) ↗</a>
+          <a href="${t.pdfUrl}" target="_blank" rel="noopener">PDF Guide ↗</a>
+        </div>
+      `;
+      div.querySelector('.name').textContent = t.title;
+      tg.appendChild(div);
+    });
+  }
+
+  // 11. Accessible Tab Switching (Scoped per .tabs-section for multiple tablists)
+  const selectTabById = (tabId) => {
+    const targetTab = document.getElementById(tabId);
+    if (!targetTab) return;
+    const section = targetTab.closest('.tabs-section');
+    if (!section) return;
+    const groupTabs = Array.from(section.querySelectorAll('[role="tablist"] [role="tab"]'));
+    const groupPanels = Array.from(section.querySelectorAll(':scope > [role="tabpanel"]'));
+    groupTabs.forEach((t) => {
+      const selected = t === targetTab;
+      t.setAttribute('aria-selected', String(selected));
+      t.toggleAttribute('focusgroupstart', selected);
+      t.tabIndex = selected ? 0 : -1;
+    });
+    groupPanels.forEach((p) => {
+      const isMatch = p.getAttribute('aria-labelledby') === targetTab.id;
+      if (isMatch) {
+        p.removeAttribute('hidden');
+        p.tabIndex = 0;
+      } else {
+        p.setAttribute('hidden', 'until-found');
+        p.removeAttribute('tabindex');
+      }
+    });
+  };
+
+  document.querySelectorAll('.tabs-section').forEach((section) => {
+    const groupTabs = Array.from(section.querySelectorAll('[role="tablist"] [role="tab"]'));
+    const groupPanels = Array.from(section.querySelectorAll(':scope > [role="tabpanel"]'));
+    groupTabs.forEach((tab, index) => {
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', () => selectTabById(tab.id));
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (index + 1) % groupTabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + groupTabs.length) % groupTabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = groupTabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          selectTabById(groupTabs[nextIdx].id);
+          groupTabs[nextIdx].focus();
+        }
+      });
+    });
+    groupPanels.forEach((panel) => {
+      panel.addEventListener('beforematch', () => {
+        const ownerId = panel.getAttribute('aria-labelledby');
+        if (ownerId) selectTabById(ownerId);
+      });
+    });
+  });
+
+  // 12. Copy Button Implementation (Invoker Commands + CommandEvent fallback + legacyCopy fallback + role="status")
+  const copyTimers = new WeakMap();
+  let lastAnnouncement = '';
+
+  function legacyCopy(text) {
+    const previousFocus = document.activeElement;
+    const field = Object.assign(document.createElement('textarea'), { value: text });
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } finally {
+      field.remove();
+      previousFocus?.focus({ preventScroll: true });
+    }
+  }
+
+  function reportCopy(button, ok) {
+    const tip = button.nextElementSibling;
+    clearTimeout(copyTimers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    let msg = ok ? 'Copied' : 'Copy failed';
+    if (msg === lastAnnouncement) msg += '\u00A0';
+    lastAnnouncement = msg;
+
+    if (tip) tip.textContent = '';
+    void button.offsetWidth;
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    requestAnimationFrame(() => { if (tip) tip.textContent = msg; });
+    copyTimers.set(button, setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      if (tip) tip.textContent = '';
+    }, 1800));
+  }
+
+  async function performCopy(button, target) {
+    if (!target) return;
+    const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+    if (!text) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else if (!legacyCopy(text)) {
+        throw new Error('Copy failed');
+      }
+      reportCopy(button, true);
+    } catch {
+      try {
+        if (legacyCopy(text)) reportCopy(button, true);
+        else reportCopy(button, false);
+      } catch {
+        reportCopy(button, false);
+      }
+    }
+  }
+
+  if ('CommandEvent' in window) {
+    document.addEventListener('command', (event) => {
+      if (event.command && event.command.startsWith('--copy')) {
+        performCopy(event.source, event.target);
+      }
+    }, true);
+  } else {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      const btn = event.target.closest('button[command^="--copy"]');
+      if (!btn) return;
+      const target = document.getElementById(btn.getAttribute('commandfor'));
+      performCopy(btn, target);
+    });
+  }
+
+  // 13. Event Listeners & Init
+  document.getElementById('toggleCycleBtn').addEventListener('click', () => {
+    forceToolSprint = !forceToolSprint;
+    renderDay();
+  });
+
+  document.getElementById('resetTodayBtn').addEventListener('click', () => {
+    dailyChecks = {};
+    saveStorage(`fm_daily_${todayKey}`, dailyChecks);
+    renderDay();
+  });
+
+  document.getElementById('kwSearchInput').addEventListener('input', (e) => renderKeywords(e.target.value));
+  document.getElementById('assetSearchInput').addEventListener('input', (e) => renderInventory(e.target.value));
+
+  renderDay();
+  renderWeeklyScorecard();
+  renderKeywords();
+  renderInventory();
+
+  // 14. Private Localhost Server Integration (1-Click Generators & Git Push)
+  const localCfg = window.__FM_LOCAL__ || null;
+  const serverBadge = document.getElementById('localServerBadge');
+  const gitBadge = document.getElementById('gitPendingBadge');
+  const consoleOut = document.getElementById('consoleOutput');
+  const toolDialog = document.getElementById('toolDialog');
+  const deployDialog = document.getElementById('deployDialog');
+
+  let cachedBlueprints = [];
+
+  function logConsole(msg, show = true) {
+    if (show) consoleOut.hidden = false;
+    consoleOut.textContent = msg;
+  }
+
+  function setBusyState(busy) {
+    ['btnOneClickArticle', 'btnOneClickTool', 'btnOneClickTemplates', 'btnOneClickDeploy', 'confirmDeployBtn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = busy;
+    });
+    document.querySelectorAll('.publish-kw-btn, .build-tool-preset-btn').forEach((b) => { b.disabled = busy; });
+  }
+
+  function refreshAllViews(statusPayload) {
+    if (!statusPayload) return;
+    if (statusPayload.data) {
+      liveData = statusPayload.data;
+      const metrics = liveData.metrics || {};
+      document.getElementById('kpiCalcs').textContent = metrics.calculatorsCount ?? '—';
+      document.getElementById('kpiArticles').textContent = metrics.articlesCount ?? '—';
+      document.getElementById('kpiToolkits').textContent = metrics.toolkitsCount ?? '—';
+      document.getElementById('kpiDownloadFiles').textContent = `${metrics.downloadFilesCount ?? 0} PDF & Excel files live`;
+      document.getElementById('kpiKeywords').textContent = (metrics.uniqueKeywords ?? 0).toLocaleString();
+      if (liveData.keywordQueue && liveData.keywordQueue.length) {
+        const top = liveData.keywordQueue[0];
+        document.getElementById('kpiNextKeyword').textContent = `Next: "${top.keyword}" (KD ${top.kd}%)`;
+      }
+      renderKeywords(document.getElementById('kwSearchInput').value || '');
+      renderInventory(document.getElementById('assetSearchInput').value || '');
+      renderDay();
+    }
+    if (Array.isArray(statusPayload.gitChanges)) {
+      const n = statusPayload.gitChanges.length;
+      gitBadge.textContent = n === 0 ? 'Git: Clean' : `Git: ${n} pending change${n === 1 ? '' : 's'}`;
+      gitBadge.classList.toggle('online', n > 0);
+      document.getElementById('deployGitFiles').textContent = n === 0
+        ? 'Working tree is clean (no uncommitted local changes).'
+        : statusPayload.gitChanges.join('\n');
+    }
+    if (Array.isArray(statusPayload.toolBlueprints)) {
+      cachedBlueprints = statusPayload.toolBlueprints;
+      renderToolBlueprints();
+    }
+  }
+
+  function renderToolBlueprints() {
+    const wrap = document.getElementById('toolBlueprintList');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    cachedBlueprints.forEach((bp) => {
+      const card = document.createElement('div');
+      card.className = 'tool-option-card';
+      card.innerHTML = `
+        <div style="min-inline-size:0;">
+          <div style="font-weight:700;font-size:0.9rem;"></div>
+          <div style="font-size:0.76rem;color:var(--text-muted);">${bp.category} &bull; ${bp.badge}</div>
+        </div>
+        <button type="button" class="pill-btn build-tool-preset-btn" ${bp.deployed ? 'disabled' : ''}>${bp.deployed ? '✅ Live' : '🛠️ Build'}</button>
+      `;
+      card.querySelector('div div').textContent = bp.name;
+      if (!bp.deployed) {
+        card.querySelector('button').addEventListener('click', () => triggerGenerateTool(bp.id, bp.name));
+      }
+      wrap.appendChild(card);
+    });
+  }
+
+  async function refreshSessionTokenIfStale() {
+    try {
+      const pageRes = await fetch('/', { cache: 'no-store' });
+      if (!pageRes.ok) return false;
+      const htmlText = await pageRes.text();
+      const match = htmlText.match(/window\.__FM_LOCAL__\s*=\s*(\{.*?\});/);
+      if (!match) return false;
+      const parsed = JSON.parse(match[1]);
+      if (parsed && parsed.token) {
+        localCfg.token = parsed.token;
+        window.__FM_LOCAL__ = localCfg;
+        return true;
+      }
+    } catch {}
+    return false;
+  }
+
+  async function callLocalApi(endpoint, payload = null) {
+    if (!localCfg || !localCfg.enabled) {
+      logConsole('⚠️ 1-Click local execution requires the local server.\nRun Launch_Morning_Dashboard.bat or "npm run morning" in c:\\Antigravity\\finmatrix.');
+      return null;
+    }
+    setBusyState(true);
+    try {
+      const execFetch = () => {
+        const opts = {
+          method: payload === null ? 'GET' : 'POST',
+          headers: { 'X-FM-Token': localCfg.token }
+        };
+        if (payload !== null) {
+          opts.headers['Content-Type'] = 'application/json';
+          opts.body = JSON.stringify(payload);
+        }
+        return fetch(endpoint, opts);
+      };
+      let res = await execFetch();
+      if (res.status === 403 && payload !== null) {
+        const refreshed = await refreshSessionTokenIfStale();
+        if (refreshed) res = await execFetch();
+      }
+      const json = await res.json();
+      if (json.data || json.gitChanges || json.toolBlueprints) {
+        refreshAllViews(json);
+      }
+      return json;
+    } catch (err) {
+      logConsole('❌ Request error: ' + err.message);
+      return null;
+    } finally {
+      setBusyState(false);
+    }
+  }
+
+  async function triggerGenerateArticle(item = null) {
+    const label = item ? `"${item.keyword}"` : 'next lowest-KD keyword from queue';
+    logConsole(`⏳ Generating SEO article for ${label} and running npm run build...`);
+    const payload = item ? { keyword: item.keyword, volume: item.volume, kd: item.kd, cluster: item.topic } : {};
+    const res = await callLocalApi('/api/generate-article', payload);
+    if (res) {
+      logConsole((res.ok ? `✅ Article published (${res.keyword}) in ${(res.durationMs / 1000).toFixed(1)}s:\n\n` : '❌ Generation failed:\n') + (res.output || res.error || ''));
+    }
+  }
+
+  async function triggerGenerateTool(presetId, label = presetId) {
+    if (toolDialog.open) toolDialog.close();
+    logConsole(`⏳ Building interactive calculator "${label}" and syncing site grids & sitemap...`);
+    const res = await callLocalApi('/api/generate-tool', { presetId });
+    if (res) {
+      logConsole((res.ok ? `✅ Calculator built & synced in ${(res.durationMs / 1000).toFixed(1)}s:\n\n` : '❌ Tool build failed:\n') + (res.output || res.error || ''));
+    }
+  }
+
+  document.getElementById('toggleConsoleBtn').addEventListener('click', () => {
+    consoleOut.hidden = !consoleOut.hidden;
+  });
+
+  document.getElementById('btnOneClickArticle').addEventListener('click', () => triggerGenerateArticle(null));
+
+  document.getElementById('btnOneClickTemplates').addEventListener('click', async () => {
+    logConsole('⏳ Running full site sync (Excel/PDF + build + dashboard)...');
+    const res = await callLocalApi('/api/sync-build', {});
+    if (res) {
+      logConsole((res.ok ? `✅ Site build complete in ${(res.durationMs / 1000).toFixed(1)}s:\n\n` : '❌ Build error:\n') + (res.output || res.error || ''));
+    }
+  });
+
+  // Fallback for browsers without Invoker Commands (command="show-modal")
+  if (!('CommandEvent' in window)) {
+    document.getElementById('btnOneClickTool').addEventListener('click', () => toolDialog.showModal());
+    document.getElementById('btnOneClickDeploy').addEventListener('click', () => deployDialog.showModal());
+  }
+
+  // Refresh git status right before deploy dialog opens (both Morning & News Intelligence buttons)
+  document.getElementById('btnOneClickDeploy').addEventListener('click', () => {
+    if (localCfg && localCfg.enabled) callLocalApi('/api/status');
+  });
+  document.getElementById('btnNewsOneClickDeploy').addEventListener('click', async () => {
+    if (!localCfg || !localCfg.enabled) {
+      const qBox = document.getElementById('queueStatusBanner');
+      qBox.hidden = false;
+      qBox.textContent = '⚠️ Start Launch_Morning_Dashboard.bat to enable 1-Click Push & Deploy.';
+      return;
+    }
+    const commitInput = document.getElementById('deployCommitInput');
+    if (commitInput && !commitInput.value.trim()) {
+      commitInput.value = 'feat: publish AI News Intelligence update';
+    }
+    await callLocalApi('/api/status');
+    if (!deployDialog.open) deployDialog.showModal();
+  });
+
+  [toolDialog, deployDialog].forEach((dlg) => {
+    dlg.addEventListener('close', () => { dlg.returnValue = ''; });
+  });
+
+  document.getElementById('confirmDeployBtn').addEventListener('click', async () => {
+    const msg = document.getElementById('deployCommitInput').value.trim() || 'feat: publish daily Finmatrix growth update';
+    deployDialog.close();
+    logConsole(`⏳ Staging, committing ("${msg}"), and pushing to GitHub origin main...`);
+    const qBox = document.getElementById('queueStatusBanner');
+    if (newsShell && !newsShell.hidden && qBox) {
+      qBox.hidden = false;
+      qBox.textContent = `⏳ Pushing "${msg}" to GitHub → Hostinger...`;
+    }
+    const res = await callLocalApi('/api/git-push', { commitMessage: msg, siteId: activeNewsSiteId });
+    if (res) {
+      let gscNote = '';
+      if (res.gscSitemap?.submitted) {
+        gscNote = `\n🗺️ Auto-pinged sitemap to GSC: ${res.gscSitemap.sitemapUrl}`;
+      } else if (res.gscSitemap?.attempted && res.gscSitemap?.error) {
+        gscNote = `\n⚠️ GSC sitemap ping note: ${res.gscSitemap.error}`;
+      }
+      const summary = (res.ok ? '✅ Pushed to GitHub! GitHub Actions is deploying to Hostinger now:\n\n' : '❌ Push failed:\n') + (res.output || res.error || '') + gscNote;
+      logConsole(summary);
+      if (newsShell && !newsShell.hidden && qBox) {
+        qBox.hidden = false;
+        const uiGscSuffix = res.gscSitemap?.submitted
+          ? ' + Auto-submitted sitemap.xml to GSC!'
+          : (res.gscSitemap?.attempted && res.gscSitemap?.error ? ` (GSC sitemap note: ${res.gscSitemap.error})` : '');
+        qBox.textContent = res.ok
+          ? `✅ Pushed to GitHub (${msg})! Hostinger CI/CD deployment started.${uiGscSuffix}`
+          : `❌ Git push failed: ${res.output || res.error || 'Unknown error'}`;
+      }
+    }
+  });
+
+  if (localCfg && localCfg.enabled) {
+    serverBadge.textContent = `🔒 Local Server Active (127.0.0.1:${localCfg.port})`;
+    serverBadge.classList.add('online');
+    const cliCard = document.getElementById('morningCliShortcutsCard');
+    if (cliCard) cliCard.hidden = true;
+    callLocalApi('/api/status');
+  } else {
+    serverBadge.textContent = '📄 Read-Only Mode (Run Launch_Morning_Dashboard.bat for 1-Click)';
+    gitBadge.textContent = 'Git: Local Server Off';
+  }
+
+  // 15. AI News Intelligence Client Controller (Phase 2)
+  const modeMorningBtn = document.getElementById('modeMorningBtn');
+  const modeNewsBtn = document.getElementById('modeNewsBtn');
+  const morningShell = document.getElementById('morningModuleShell');
+  const newsShell = document.getElementById('newsModuleShell');
+  const newSiteDialog = document.getElementById('newSiteDialog');
+  let activeNewsSiteId = Number(localStorage.getItem('fm_active_news_site_id')) || null;
+  let cachedDiscoveryTopics = [];
+
+  function renderNewsRuns(runs) {
+    const rBody = document.getElementById('newsRunsBody');
+    if (!rBody) return;
+    rBody.innerHTML = '';
+    if (!runs || !runs.length) {
+      rBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No automated news runs yet. Click &ldquo;Run Discovery&rdquo; in News Discovery to populate research history.</td></tr>';
+      return;
+    }
+    runs.forEach((r) => {
+      const tr = document.createElement('tr');
+      const tdWf = document.createElement('td');
+      tdWf.textContent = r.workflowType;
+      const tdTrig = document.createElement('td');
+      tdTrig.textContent = r.triggerMode;
+      const tdSt = document.createElement('td');
+      const stPill = document.createElement('span');
+      stPill.className = 'cadence-tag';
+      stPill.textContent = r.status;
+      tdSt.appendChild(stPill);
+      const tdItems = document.createElement('td');
+      tdItems.textContent = String(r.itemsProcessed ?? 0);
+      const tdTs = document.createElement('td');
+      tdTs.style.cssText = 'font-size:0.78rem;color:var(--text-muted);';
+      tdTs.textContent = (r.startedAt || '').slice(0, 19).replace('T', ' ');
+      tr.append(tdWf, tdTrig, tdSt, tdItems, tdTs);
+      rBody.appendChild(tr);
+    });
+  }
+
+  function refreshCategoryFilterOptions(topics) {
+    const catSel = document.getElementById('newsFilterCategory');
+    if (!catSel) return;
+    const current = catSel.value;
+    const cats = Array.from(new Set((topics || []).map((t) => t.category).filter(Boolean))).sort();
+    catSel.innerHTML = '<option value="all">All Categories</option>';
+    cats.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      if (c === current) opt.selected = true;
+      catSel.appendChild(opt);
+    });
+  }
+
+  function renderDiscoveryTopics() {
+    const body = document.getElementById('newsDiscoveryBody');
+    if (!body) return;
+    const q = (document.getElementById('newsFilterSearch')?.value || '').trim().toLowerCase();
+    const st = document.getElementById('newsFilterStatus')?.value || 'all';
+    const cat = document.getElementById('newsFilterCategory')?.value || 'all';
+
+    const filtered = (cachedDiscoveryTopics || []).filter((t) => {
+      if (st !== 'all' && t.status !== st) return false;
+      if (cat !== 'all' && t.category !== cat) return false;
+      if (q) {
+        const hay = `${t.headline} ${t.sourceName} ${t.mainDevelopment} ${(t.relatedKeywords || []).join(' ')} ${(t.entities || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    body.innerHTML = '';
+    if (!filtered.length) {
+      body.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">${cachedDiscoveryTopics.length ? 'No topics match the current filters.' : 'No discovered topics yet. Click &ldquo;Run Discovery&rdquo; above to fetch public feeds.'}</td></tr>`;
+      return;
+    }
+
+    filtered.forEach((t) => {
+      const tr = document.createElement('tr');
+
+      // 1. Topic + verification level + entities
+      const tdTopic = document.createElement('td');
+      tdTopic.style.maxInlineSize = '420px';
+      const link = document.createElement('a');
+      link.href = /^https?:\/\//i.test(t.sourceUrl) ? t.sourceUrl : '#';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.cssText = 'font-weight:700;color:var(--text);text-decoration:none;display:inline-block;margin-block-end:4px;';
+      link.textContent = t.headline;
+      tdTopic.appendChild(link);
+
+      if (t.mainDevelopment) {
+        const desc = document.createElement('div');
+        desc.style.cssText = 'font-size:0.78rem;color:var(--text-muted);margin-block-end:6px;line-height:1.35;';
+        desc.textContent = t.mainDevelopment.slice(0, 180) + (t.mainDevelopment.length > 180 ? '...' : '');
+        tdTopic.appendChild(desc);
+      }
+
+      const metaRow = document.createElement('div');
+      metaRow.style.cssText = 'display:flex;gap:5px;flex-wrap:wrap;align-items:center;';
+      const verBadge = document.createElement('span');
+      verBadge.className = 'cadence-tag';
+      verBadge.textContent = t.verificationLevel === 'verified_public_html'
+        ? '🌐 Verified Public'
+        : (t.verificationLevel === 'inaccessible' ? '🔒 Inaccessible' : '📄 RSS Snippet');
+      metaRow.appendChild(verBadge);
+
+      (t.entities || []).slice(0, 3).forEach((ent) => {
+        const chip = document.createElement('span');
+        chip.className = 'cadence-tag';
+        chip.textContent = ent;
+        metaRow.appendChild(chip);
+      });
+      tdTopic.appendChild(metaRow);
+
+      // 2. Source
+      const tdSrc = document.createElement('td');
+      tdSrc.style.fontSize = '0.82rem';
+      tdSrc.textContent = t.sourceName || 'Public Source';
+
+      // 3. Date
+      const tdDate = document.createElement('td');
+      tdDate.style.cssText = 'font-size:0.78rem;color:var(--text-muted);white-space:nowrap;';
+      tdDate.textContent = t.publishedAt ? t.publishedAt.slice(0, 10) : 'Undated';
+
+      // 4. Category
+      const tdCat = document.createElement('td');
+      const catTag = document.createElement('span');
+      catTag.className = 'cadence-tag';
+      catTag.textContent = t.category || 'General';
+      tdCat.appendChild(catTag);
+
+      // 5. Opportunity Score + AI Rationale + Duplicate Memory (Unknown Vol/KD enforced)
+      const tdScore = document.createElement('td');
+      tdScore.style.cssText = 'font-size:0.78rem;max-inline-size:290px;';
+      const scoreVal = document.createElement('div');
+      scoreVal.style.fontWeight = '700';
+      const intentTag = t.scoreBreakdown?.searchIntent ? ` • ${t.scoreBreakdown.searchIntent}` : '';
+      scoreVal.textContent = t.opportunityScore > 0 ? `${t.opportunityScore}/100${intentTag}` : 'Unscored (Click AI Score)';
+      const seoMeta = document.createElement('div');
+      seoMeta.style.color = 'var(--text-muted)';
+      seoMeta.textContent = `Vol: ${t.searchVolumeStatus || 'Unknown'} • KD: ${t.kdStatus || 'Unknown'}`;
+      tdScore.append(scoreVal, seoMeta);
+
+      if (t.scoreRationale) {
+        const rat = document.createElement('div');
+        rat.style.cssText = 'margin-block-start:4px;color:var(--text-muted);line-height:1.35;';
+        rat.textContent = t.scoreRationale.slice(0, 175) + (t.scoreRationale.length > 175 ? '...' : '');
+        tdScore.appendChild(rat);
+      }
+      if (t.duplicateStatus && t.duplicateStatus !== 'clear') {
+        const dupTag = document.createElement('span');
+        dupTag.className = 'cadence-tag';
+        dupTag.style.cssText = 'display:inline-block;margin-block-start:4px;background:var(--amber-dim);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent);';
+        dupTag.title = t.duplicateReason || '';
+        dupTag.textContent = t.duplicateStatus === 'update_suggested'
+          ? '🔄 Update Existing Suggested'
+          : (t.duplicateStatus === 'duplicate_draft' ? '⛔ Duplicate in Queue' : '⚠️ Content Overlap');
+        tdScore.appendChild(dupTag);
+      }
+
+      // 6. Status
+      const tdStatus = document.createElement('td');
+      const stBadge = document.createElement('span');
+      stBadge.className = 'status-pill' + (t.status === 'approved' ? ' online' : '');
+      stBadge.textContent = t.status;
+      tdStatus.appendChild(stBadge);
+
+      // 7. Actions
+      const tdAct = document.createElement('td');
+      tdAct.style.whiteSpace = 'nowrap';
+      const actWrap = document.createElement('div');
+      actWrap.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;';
+      [
+        ['approved', 'Approve'],
+        ['saved', 'Save'],
+        ['rejected', 'Reject']
+      ].forEach(([nextStatus, label]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn';
+        btn.textContent = label;
+        btn.disabled = t.status === nextStatus;
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const res = await newsApi('/api/news/topics/status', 'POST', {
+            siteId: activeNewsSiteId,
+            topicId: t.id,
+            status: nextStatus
+          });
+          if (res && res.ok) {
+            t.status = res.topic.status;
+            if (res.overview) {
+              document.getElementById('newsKpiApproved').textContent = res.overview.topicsApproved ?? 0;
+            }
+            renderDiscoveryTopics();
+          }
+        });
+        actWrap.appendChild(btn);
+      });
+      if (['approved', 'saved', 'update_suggested', 'drafted'].includes(t.status)) {
+        const draftBtn = document.createElement('button');
+        draftBtn.type = 'button';
+        draftBtn.className = 'pill-btn';
+        draftBtn.textContent = t.matchedArticleId ? '📖 Open Draft' : '✍️ Draft';
+        draftBtn.addEventListener('click', async () => {
+          if (t.matchedArticleId) {
+            selectTabById('ntab-studio');
+            loadArticleIntoStudio(t.matchedArticleId);
+            return;
+          }
+          draftBtn.disabled = true;
+          draftBtn.textContent = '⏳ Drafting...';
+          selectTabById('ntab-studio');
+          await triggerGenerateArticle({ topicId: t.id });
+          draftBtn.disabled = false;
+        });
+        actWrap.appendChild(draftBtn);
+      }
+      tdAct.appendChild(actWrap);
+
+      tr.append(tdTopic, tdSrc, tdDate, tdCat, tdScore, tdStatus, tdAct);
+      body.appendChild(tr);
+    });
+  }
+
+  function switchWorkspaceMode(mode) {
+    const isNews = mode === 'news';
+    modeMorningBtn.setAttribute('aria-pressed', String(!isNews));
+    modeNewsBtn.setAttribute('aria-pressed', String(isNews));
+    morningShell.hidden = isNews;
+    newsShell.hidden = !isNews;
+    localStorage.setItem('fm_workspace_mode', mode);
+    if (isNews && localCfg && localCfg.enabled) {
+      loadNewsBootstrap(activeNewsSiteId);
+    }
+  }
+
+  modeMorningBtn.addEventListener('click', () => switchWorkspaceMode('morning'));
+  modeNewsBtn.addEventListener('click', () => switchWorkspaceMode('news'));
+
+  document.getElementById('btnJumpToVault').addEventListener('click', () => {
+    selectTabById('ntab-settings');
+    document.getElementById('vaultSecret').focus();
+  });
+
+  if (!('CommandEvent' in window)) {
+    document.getElementById('btnAddBrandModal').addEventListener('click', () => newSiteDialog.showModal());
+  }
+  document.getElementById('cancelNewSiteBtn').addEventListener('click', () => newSiteDialog.close());
+  newSiteDialog.addEventListener('close', () => { newSiteDialog.returnValue = ''; });
+
+  async function newsApi(url, method = 'GET', body = null) {
+    if (!localCfg || !localCfg.enabled) return null;
+    const execFetch = () => {
+      const opts = { method, headers: { 'X-FM-Token': localCfg.token } };
+      if (body !== null) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      }
+      return fetch(url, opts);
+    };
+    let res = await execFetch();
+    if (res.status === 403 && method !== 'GET') {
+      const refreshed = await refreshSessionTokenIfStale();
+      if (refreshed) res = await execFetch();
+    }
+    return res.json();
+  }
+
+  async function loadNewsBootstrap(siteId = null) {
+    const q = siteId ? `?siteId=${encodeURIComponent(siteId)}` : '';
+    const data = await newsApi('/api/news/bootstrap' + q);
+    if (!data || !data.ok) return;
+
+    activeNewsSiteId = data.activeSiteId;
+    localStorage.setItem('fm_active_news_site_id', String(activeNewsSiteId));
+
+    // Populate site dropdown
+    const sel = document.getElementById('newsSiteSelect');
+    sel.innerHTML = '';
+    data.sites.forEach((s) => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = `${s.brandName} (${s.websiteUrl})`;
+      if (s.id === activeNewsSiteId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+
+    const ov = data.overview || {};
+    document.getElementById('newsDbBadge').textContent = `SQLite Schema v${ov.schemaVersion || 1}`;
+    document.getElementById('newsDbBadge').classList.add('online');
+    document.getElementById('newsKpiDiscovered').textContent = ov.topicsDiscovered ?? 0;
+    document.getElementById('newsKpiApproved').textContent = ov.topicsApproved ?? 0;
+    document.getElementById('newsKpiGenerated').textContent = ov.articlesGenerated ?? 0;
+    document.getElementById('newsKpiReviewSub').textContent = `${ov.articlesAwaitingReview ?? 0} awaiting review`;
+    document.getElementById('newsKpiPublished').textContent = ov.articlesPublished ?? 0;
+    document.getElementById('anPublished').textContent = ov.articlesPublished ?? 0;
+    renderNewsRuns(ov.recentRuns || []);
+
+    cachedDiscoveryTopics = data.topics || [];
+    refreshCategoryFilterOptions(cachedDiscoveryTopics);
+    renderDiscoveryTopics();
+
+    cachedNewsArticles = data.articles || [];
+    cachedPublishingJobs = data.publishingJobs || [];
+    renderArticleSelector();
+    renderPublishingQueue();
+    renderAnalyticsDashboard(data.analytics || null, Boolean(data.gscConnected));
+    if (!activeStudioArticleId && cachedNewsArticles.length) {
+      loadArticleIntoStudio(cachedNewsArticles[0].id);
+    } else if (activeStudioArticleId) {
+      loadArticleIntoStudio(activeStudioArticleId);
+    } else {
+      loadArticleIntoStudio(null);
+    }
+
+    // Gemini credential badge & banner
+    const creds = data.credentials || [];
+    const hasGemini = creds.some((c) => c.provider === 'gemini_api_key');
+    const gBadge = document.getElementById('newsGeminiBadge');
+    const vBanner = document.getElementById('newsVaultBanner');
+    if (hasGemini) {
+      const gk = creds.find((c) => c.provider === 'gemini_api_key');
+      gBadge.textContent = `🔐 Gemini Encrypted (${gk.maskedPreview})`;
+      gBadge.classList.add('online');
+      vBanner.classList.add('ready');
+      document.getElementById('newsVaultBannerTitle').textContent = '🔐 Encrypted Gemini Key Connected';
+      document.getElementById('newsVaultBannerDesc').textContent = `Key ${gk.maskedPreview} is safely encrypted at rest via AES-256-GCM in local SQLite.`;
+    } else {
+      gBadge.textContent = '⚠️ Gemini Key Not Set';
+      gBadge.classList.remove('online');
+      vBanner.classList.remove('ready');
+      document.getElementById('newsVaultBannerTitle').textContent = '🔐 Configure Encrypted GEMINI_API_KEY';
+      document.getElementById('newsVaultBannerDesc').textContent = 'Enter your Gemini API key in Settings & Vault to enable AI topic scoring and original news generation.';
+    }
+
+    // Credentials table
+    const cBody = document.getElementById('vaultCredsBody');
+    cBody.innerHTML = '';
+    if (!creds.length) {
+      cBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">No encrypted credentials saved yet.</td></tr>';
+    } else {
+      creds.forEach((c) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong>${c.provider}</strong></td><td>${c.siteId === 0 ? 'Global' : 'Active Site'}</td><td><code>${c.maskedPreview}</code></td><td style="font-size:0.78rem;color:var(--text-muted);">${(c.updatedAt || '').slice(0, 16)}</td><td><button type="button" class="pill-btn del-cred-btn">Remove</button></td>`;
+        tr.querySelector('.del-cred-btn').addEventListener('click', async () => {
+          const box = document.getElementById('vaultStatusBanner');
+          box.hidden = false;
+          box.textContent = `⏳ Removing ${c.provider}...`;
+          const delRes = await newsApi(`/api/news/credentials?siteId=${c.siteId}&provider=${encodeURIComponent(c.provider)}`, 'DELETE');
+          if (delRes && delRes.ok) {
+            box.textContent = `✅ Removed ${c.provider} from local Vault.`;
+            await loadNewsBootstrap(activeNewsSiteId);
+          } else {
+            box.textContent = `❌ Failed to remove key: ${delRes?.error || 'Refresh page (F5) and try again.'}`;
+          }
+        });
+        cBody.appendChild(tr);
+      });
+    }
+
+    // Active Site form
+    const s = data.activeSite;
+    if (s) {
+      document.getElementById('siteIdField').value = s.id;
+      document.getElementById('siteBrandName').value = s.brandName || '';
+      document.getElementById('siteUrl').value = s.websiteUrl || '';
+      document.getElementById('siteNiche').value = s.industryNiche || '';
+      document.getElementById('siteCountry').value = s.targetCountry || 'US';
+      document.getElementById('siteLanguage').value = s.preferredLanguage || 'en';
+      document.getElementById('siteFreqHours').value = s.publishingPreferences?.researchFrequencyHours || 24;
+      document.getElementById('siteDesc').value = s.businessDescription || '';
+      document.getElementById('siteIcp').value = s.idealCustomerProfile || '';
+      document.getElementById('siteAudience').value = s.targetAudience || '';
+      document.getElementById('siteProducts').value = (s.productsServices || []).join(', ');
+      document.getElementById('siteKeywords').value = (s.relevantKeywords || []).join(', ');
+      document.getElementById('siteExclTopics').value = (s.excludedTopics || []).join(', ');
+      document.getElementById('siteExclSources').value = (s.excludedSources || []).join(', ');
+      document.getElementById('siteAdapter').value = s.publishingPreferences?.adapter || 'finmatrix_static';
+      document.getElementById('siteAutomationEnabled').checked = Boolean(s.publishingPreferences?.automationEnabled);
+      document.getElementById('siteAutoPublish').checked = Boolean(s.publishingPreferences?.autoPublish);
+      document.getElementById('newsSiteSummaryLine').textContent = `${s.brandName} (${s.websiteUrl}) • Niche: ${s.industryNiche || 'General'} • Target: ${s.targetCountry}/${s.preferredLanguage}`;
+      document.getElementById('newsAutoPublishStatus').textContent = s.publishingPreferences?.autoPublish ? 'Auto-Publish: ON' : 'Auto-Publish: OFF (Draft First)';
+      const schedEl = document.getElementById('newsSchedulerStatus');
+      if (schedEl) {
+        schedEl.textContent = s.publishingPreferences?.automationEnabled
+          ? `Scheduler: ON (${s.publishingPreferences?.researchFrequencyHours || 24}h)`
+          : 'Scheduler: OFF';
+        schedEl.classList.toggle('online', Boolean(s.publishingPreferences?.automationEnabled));
+      }
+    }
+
+    // Sources table
+    const sBody = document.getElementById('newsSourcesBody');
+    sBody.innerHTML = '';
+    const sources = data.sources || [];
+    if (!sources.length) {
+      sBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">No sources configured for this website.</td></tr>';
+    } else {
+      sources.forEach((src) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong></strong></td><td><span class="cadence-tag">${src.sourceType}</span></td><td style="font-size:0.78rem;word-break:break-all;"></td><td>${src.country}/${src.language}</td><td><button type="button" class="pill-btn del-src-btn">Delete</button></td>`;
+        tr.querySelector('strong').textContent = src.name;
+        tr.querySelectorAll('td')[2].textContent = src.feedUrl;
+        tr.querySelector('.del-src-btn').addEventListener('click', async () => {
+          await newsApi(`/api/news/sources/${src.id}?siteId=${activeNewsSiteId}`, 'DELETE');
+          loadNewsBootstrap(activeNewsSiteId);
+        });
+        sBody.appendChild(tr);
+      });
+    }
+  }
+
+  document.getElementById('newsSiteSelect').addEventListener('change', (e) => {
+    loadNewsBootstrap(Number(e.target.value));
+  });
+
+  document.getElementById('vaultForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const provider = document.getElementById('vaultProvider').value;
+    const secretValue = document.getElementById('vaultSecret').value.trim();
+    const box = document.getElementById('vaultStatusBanner');
+    if (!secretValue) return;
+    box.hidden = false;
+    box.textContent = `🔒 Encrypting & saving ${provider}...`;
+    const siteId = provider === 'gemini_api_key' ? 0 : (activeNewsSiteId || 1);
+    const res = await newsApi('/api/news/credentials', 'POST', { siteId, provider, secretValue });
+    if (res && res.ok) {
+      document.getElementById('vaultSecret').value = '';
+      box.textContent = `✅ Encrypted & saved ${provider} cleanly inside local SQLite Vault.`;
+      await loadNewsBootstrap(activeNewsSiteId);
+    } else {
+      box.textContent = `❌ Could not save key: ${res?.error || 'Local server unavailable. Refresh page (F5) and try again.'}`;
+    }
+  });
+
+  document.getElementById('siteProfileForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {
+      id: Number(document.getElementById('siteIdField').value) || activeNewsSiteId,
+      brandName: document.getElementById('siteBrandName').value,
+      websiteUrl: document.getElementById('siteUrl').value,
+      industryNiche: document.getElementById('siteNiche').value,
+      targetCountry: document.getElementById('siteCountry').value,
+      preferredLanguage: document.getElementById('siteLanguage').value,
+      businessDescription: document.getElementById('siteDesc').value,
+      idealCustomerProfile: document.getElementById('siteIcp').value,
+      targetAudience: document.getElementById('siteAudience').value,
+      productsServices: document.getElementById('siteProducts').value,
+      relevantKeywords: document.getElementById('siteKeywords').value,
+      excludedTopics: document.getElementById('siteExclTopics').value,
+      excludedSources: document.getElementById('siteExclSources').value,
+      publishingPreferences: {
+        adapter: document.getElementById('siteAdapter').value,
+        researchFrequencyHours: Number(document.getElementById('siteFreqHours').value) || 24,
+        automationEnabled: document.getElementById('siteAutomationEnabled').checked,
+        autoPublish: document.getElementById('siteAutoPublish').checked,
+        defaultStatus: 'draft'
+      }
+    };
+    const res = await newsApi('/api/news/sites', 'POST', payload);
+    if (res && res.ok) {
+      await loadNewsBootstrap(res.site.id);
+    }
+  });
+
+  document.getElementById('newSiteForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await newsApi('/api/news/sites', 'POST', {
+      brandName: document.getElementById('nsBrand').value,
+      websiteUrl: document.getElementById('nsUrl').value,
+      industryNiche: document.getElementById('nsNiche').value,
+      relevantKeywords: document.getElementById('nsKeywords').value
+    });
+    if (res && res.ok) {
+      newSiteDialog.close();
+      document.getElementById('newSiteForm').reset();
+      await loadNewsBootstrap(res.site.id);
+    }
+  });
+
+  document.getElementById('addSourceForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await newsApi('/api/news/sources', 'POST', {
+      siteId: activeNewsSiteId,
+      name: document.getElementById('srcName').value,
+      sourceType: document.getElementById('srcType').value,
+      feedUrl: document.getElementById('srcUrl').value
+    });
+    if (res && res.ok) {
+      document.getElementById('addSourceForm').reset();
+      await loadNewsBootstrap(activeNewsSiteId);
+    }
+  });
+
+  // Phase 3: News Discovery Engine Controls & Filters
+  document.getElementById('newsPeriodSelect').addEventListener('change', (e) => {
+    const customBox = document.getElementById('newsCustomDates');
+    const isCustom = e.target.value === 'custom';
+    customBox.hidden = !isCustom;
+    customBox.style.display = isCustom ? 'flex' : 'none';
+  });
+
+  ['newsFilterSearch', 'newsFilterStatus', 'newsFilterCategory'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(id === 'newsFilterSearch' ? 'input' : 'change', renderDiscoveryTopics);
+  });
+
+  document.getElementById('btnRunDiscovery').addEventListener('click', async () => {
+    const btn = document.getElementById('btnRunDiscovery');
+    const statusBox = document.getElementById('newsDiscoveryStatus');
+    const period = document.getElementById('newsPeriodSelect').value;
+    const dateFrom = document.getElementById('newsDateFrom').value;
+    const dateTo = document.getElementById('newsDateTo').value;
+    const customQuery = document.getElementById('newsCustomQuery').value.trim();
+
+    btn.disabled = true;
+    btn.textContent = '⏳ Discovering...';
+    statusBox.hidden = false;
+    statusBox.textContent = 'Fetching public RSS & regulatory feeds...';
+
+    try {
+      const res = await newsApi('/api/news/discovery/run', 'POST', {
+        siteId: activeNewsSiteId,
+        period,
+        dateFrom,
+        dateTo,
+        customQuery
+      });
+      if (!res || !res.ok) {
+        statusBox.textContent = `❌ Discovery failed: ${res?.error || 'Local server unavailable.'}`;
+        return;
+      }
+      const sum = res.summary || {};
+      const errNote = sum.sourceErrors && sum.sourceErrors.length
+        ? ` | Feed warnings: ${sum.sourceErrors.join('; ')}`
+        : '';
+      statusBox.textContent = `✅ Checked ${sum.sourcesChecked} sources • Fetched ${sum.fetched} items • New: ${sum.inserted}, Updated: ${sum.updated}, Outside timeframe: ${sum.filteredOutOfWindow}, Excluded: ${sum.filteredExcluded}${errNote}`;
+
+      cachedDiscoveryTopics = res.topics || [];
+      refreshCategoryFilterOptions(cachedDiscoveryTopics);
+      renderDiscoveryTopics();
+      if (res.overview) {
+        document.getElementById('newsKpiDiscovered').textContent = res.overview.topicsDiscovered ?? 0;
+        document.getElementById('newsKpiApproved').textContent = res.overview.topicsApproved ?? 0;
+        renderNewsRuns(res.overview.recentRuns || []);
+      }
+    } catch (err) {
+      statusBox.textContent = `❌ Discovery error: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🔎 Run Discovery';
+    }
+  });
+
+  document.getElementById('btnScoreTopics').addEventListener('click', async () => {
+    const btn = document.getElementById('btnScoreTopics');
+    const statusBox = document.getElementById('newsDiscoveryStatus');
+    btn.disabled = true;
+    btn.textContent = '⏳ Scoring...';
+    statusBox.hidden = false;
+    statusBox.textContent = 'Running Duplicate Prevention & Gemini AI Opportunity Scoring...';
+
+    try {
+      const res = await newsApi('/api/news/topics/score', 'POST', { siteId: activeNewsSiteId });
+      if (!res || !res.ok) {
+        statusBox.textContent = '';
+        const errSpan = document.createElement('span');
+        errSpan.textContent = `❌ ${res?.error || 'AI Scoring failed.'} `;
+        statusBox.appendChild(errSpan);
+        if (res?.code === 'MISSING_GEMINI_KEY') {
+          const jumpBtn = document.createElement('button');
+          jumpBtn.type = 'button';
+          jumpBtn.className = 'pill-btn';
+          jumpBtn.textContent = 'Open Settings & Vault →';
+          jumpBtn.addEventListener('click', () => {
+            selectTabById('ntab-settings');
+            document.getElementById('vaultSecret').focus();
+          });
+          statusBox.appendChild(jumpBtn);
+        }
+        return;
+      }
+
+      statusBox.textContent = `✅ AI Scored ${res.scoredCount} topic(s) using ${res.modelUsed || 'Gemini'} • Duplicates flagged: ${res.duplicatesFound || 0} • Update suggestions: ${res.updatesSuggested || 0} • SEO Vol/KD kept Unknown.`;
+      cachedDiscoveryTopics = res.topics || [];
+      refreshCategoryFilterOptions(cachedDiscoveryTopics);
+      renderDiscoveryTopics();
+      if (res.overview) {
+        renderNewsRuns(res.overview.recentRuns || []);
+      }
+    } catch (err) {
+      statusBox.textContent = `❌ Scoring error: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🤖 AI Score & Dedupe';
+    }
+  });
+
+  document.getElementById('btnDedupeTopics').addEventListener('click', async () => {
+    const btn = document.getElementById('btnDedupeTopics');
+    const statusBox = document.getElementById('newsDiscoveryStatus');
+    btn.disabled = true;
+    statusBox.hidden = false;
+    statusBox.textContent = 'Scanning existing articles, drafts, and content memory...';
+    try {
+      const res = await newsApi('/api/news/topics/dedupe', 'POST', { siteId: activeNewsSiteId });
+      if (res && res.ok) {
+        const d = res.dedupe || {};
+        statusBox.textContent = `♻️ Checked ${d.checked || 0} topic(s) • Updated overlap annotations: ${d.updated || 0} • Duplicates: ${d.duplicatesFound || 0} • Update Existing Suggested: ${d.updatesSuggested || 0}`;
+        cachedDiscoveryTopics = res.topics || [];
+        renderDiscoveryTopics();
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Phase 5-7: Article Studio & Publishing Queue Controller
+  let cachedNewsArticles = [];
+  let cachedPublishingJobs = [];
+  let activeStudioArticleId = null;
+  let studioPreviewActive = false;
+
+  function sanitizeHtmlForPreview(rawHtml) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
+    doc.querySelectorAll('script, style, iframe, object, embed, form, base, meta').forEach((el) => el.remove());
+    doc.querySelectorAll('*').forEach((el) => {
+      Array.from(el.attributes).forEach((attr) => {
+        if (attr.name.toLowerCase().startsWith('on') || (attr.name.toLowerCase() === 'href' && /^\s*javascript:/i.test(attr.value))) {
+          el.removeAttribute(attr.name);
+        }
+      });
+    });
+    return doc.body.innerHTML;
+  }
+
+  function renderArticleSelector() {
+    const sel = document.getElementById('studioArticleSelect');
+    if (!sel) return;
+    sel.innerHTML = '';
+    if (!cachedNewsArticles.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'No article drafts yet';
+      sel.appendChild(opt);
+      return;
+    }
+    cachedNewsArticles.forEach((a) => {
+      const opt = document.createElement('option');
+      opt.value = String(a.id);
+      opt.textContent = `[${a.status}] ${a.headline}`;
+      if (a.id === activeStudioArticleId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function loadArticleIntoStudio(articleId) {
+    const art = cachedNewsArticles.find((a) => a.id === Number(articleId)) || null;
+    activeStudioArticleId = art ? art.id : null;
+    renderArticleSelector();
+
+    const hasArt = Boolean(art);
+    ['btnStudioPreview', 'btnStudioSave', 'btnStudioRegen', 'btnStudioValidate', 'btnStudioApprove'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = !hasArt;
+    });
+
+    const badge = document.getElementById('studioStatusBadge');
+    const sensBox = document.getElementById('studioSensitivityAlert');
+    const sensChk = document.getElementById('chkSensitiveConfirmed');
+    const qCard = document.getElementById('studioQualityCard');
+
+    if (!art) {
+      badge.textContent = 'No Draft Loaded';
+      badge.classList.remove('online');
+      sensBox.hidden = true;
+      qCard.hidden = true;
+      if (sensChk) sensChk.checked = false;
+      ['studioHeadline', 'studioAltHeadline', 'studioShortDesc', 'studioIntro', 'studioBody',
+       'studioBackground', 'studioWhyItMatters', 'studioAudienceImpact', 'studioTakeaways',
+       'studioSlug', 'studioSeoTitle', 'studioMetaDesc', 'studioFocusKw', 'studioRelatedKws',
+       'studioImagePrompt', 'studioInternalLinks', 'studioCitations'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      return;
+    }
+
+    badge.textContent = `${art.status.toUpperCase()} • ${art.sensitivityFlag !== 'none' ? `⚠️ ${art.sensitivityFlag.toUpperCase()}` : 'Standard'}`;
+    badge.classList.toggle('online', art.status === 'approved' || art.status === 'published');
+
+    if (art.sensitivityFlag && art.sensitivityFlag !== 'none') {
+      sensBox.hidden = false;
+      if (sensChk) sensChk.checked = Boolean(art.qualityChecks?.verifiedByHuman);
+      document.getElementById('studioSensitivityTitle').textContent = `⚠️ Sensitive ${art.sensitivityFlag.toUpperCase()} Coverage — Additional Human Review Flagged`;
+      document.getElementById('studioSensitivityNotes').textContent = art.sensitivityNotes || 'Verify facts, dates, and primary regulatory sources before approval.';
+    } else {
+      sensBox.hidden = true;
+      if (sensChk) sensChk.checked = false;
+    }
+
+    renderQualityScorecard(art.qualityChecks?.lastValidation || null);
+
+    document.getElementById('studioHeadline').value = art.headline || '';
+    document.getElementById('studioAltHeadline').value = art.altHeadline || '';
+    document.getElementById('studioShortDesc').value = art.shortDescription || '';
+    document.getElementById('studioIntro').value = art.intro || '';
+    document.getElementById('studioBody').value = art.bodyHtml || '';
+    document.getElementById('studioBackground').value = art.backgroundContext || '';
+    document.getElementById('studioWhyItMatters').value = art.whyItMatters || '';
+    document.getElementById('studioAudienceImpact').value = art.audienceImpact || '';
+    document.getElementById('studioTakeaways').value = (art.keyTakeaways || []).join('\n');
+    document.getElementById('studioSlug').value = art.slug || '';
+    document.getElementById('studioSeoTitle').value = art.seoTitle || '';
+    document.getElementById('studioMetaDesc').value = art.metaDescription || '';
+    document.getElementById('studioFocusKw').value = art.focusKeyword || '';
+    document.getElementById('studioRelatedKws').value = (art.relatedKeywords || []).join(', ');
+    document.getElementById('studioImagePrompt').value = art.suggestedImagePrompt || '';
+    document.getElementById('studioInternalLinks').value = (art.internalLinks || []).map((l) => `${l.label}: ${l.url}`).join('\n');
+    document.getElementById('studioCitations').value = (art.sourceCitations || []).map((c) => `${c.sourceName} (${(c.publishedAt || '').slice(0, 10) || 'Undated'}) — ${c.url} [${c.verificationLevel || 'rss_snippet'}]`).join('\n');
+
+    if (studioPreviewActive) updateStudioPreview();
+  }
+
+  function updateStudioPreview() {
+    document.getElementById('studioPreviewTitle').textContent = document.getElementById('studioHeadline').value || 'Untitled Draft';
+    document.getElementById('studioPreviewMeta').textContent = `Slug: /articles/${document.getElementById('studioSlug').value || 'draft'}.html • SEO Focus: ${document.getElementById('studioFocusKw').value || '—'}`;
+    document.getElementById('studioPreviewBody').innerHTML = sanitizeHtmlForPreview(document.getElementById('studioBody').value);
+  }
+
+  async function triggerGenerateArticle({ topicId = null, existingArticleId = null, customInstructions = null } = {}) {
+    const statusBox = document.getElementById('studioStatusBanner');
+    const genBtn = document.getElementById('btnGenerateFromApproved');
+    genBtn.disabled = true;
+    statusBox.hidden = false;
+    statusBox.textContent = existingArticleId ? '⏳ Regenerating draft with Gemini...' : '⏳ Generating grounded original news draft with Gemini...';
+    const noteEl = document.getElementById('studioCustomInstructions');
+    const resolvedNotes = customInstructions !== null ? customInstructions : (noteEl ? noteEl.value.trim() : '');
+
+    try {
+      const res = await newsApi('/api/news/articles/generate', 'POST', {
+        siteId: activeNewsSiteId,
+        topicId,
+        existingArticleId,
+        customInstructions: resolvedNotes
+      });
+      if (!res || !res.ok) {
+        statusBox.textContent = '';
+        const span = document.createElement('span');
+        span.textContent = `❌ ${res?.error || 'Article generation failed.'} `;
+        statusBox.appendChild(span);
+        if (res?.code === 'MISSING_GEMINI_KEY') {
+          const jumpBtn = document.createElement('button');
+          jumpBtn.type = 'button';
+          jumpBtn.className = 'pill-btn';
+          jumpBtn.textContent = 'Open Settings & Vault →';
+          jumpBtn.addEventListener('click', () => {
+            selectTabById('ntab-settings');
+            document.getElementById('vaultSecret').focus();
+          });
+          statusBox.appendChild(jumpBtn);
+        }
+        return;
+      }
+
+      cachedNewsArticles = res.articles || [];
+      cachedDiscoveryTopics = res.topics || cachedDiscoveryTopics;
+      renderDiscoveryTopics();
+      loadArticleIntoStudio(res.article.id);
+      if (res.overview) {
+        document.getElementById('newsKpiGenerated').textContent = res.overview.articlesGenerated ?? 0;
+        document.getElementById('newsKpiReviewSub').textContent = `${res.overview.articlesAwaitingReview ?? 0} awaiting review`;
+        renderNewsRuns(res.overview.recentRuns || []);
+      }
+      statusBox.textContent = `✅ Generated "${res.article.headline}" (${res.article.status}) using ${res.article.qualityChecks?.modelUsed || 'Gemini'}.`;
+    } catch (err) {
+      statusBox.textContent = `❌ Generation error: ${err.message}`;
+    } finally {
+      genBtn.disabled = false;
+    }
+  }
+
+  document.getElementById('studioArticleSelect').addEventListener('change', (e) => {
+    loadArticleIntoStudio(Number(e.target.value));
+  });
+
+  document.getElementById('btnGenerateFromApproved').addEventListener('click', async () => {
+    const nextTopic = (cachedDiscoveryTopics || []).find((t) => t.status === 'approved')
+      || (cachedDiscoveryTopics || []).find((t) => t.status === 'saved');
+    const statusBox = document.getElementById('studioStatusBanner');
+    if (!nextTopic) {
+      statusBox.hidden = false;
+      statusBox.textContent = 'ℹ️ Approve or Save at least one topic in News Discovery first, then click Generate.';
+      return;
+    }
+    await triggerGenerateArticle({ topicId: nextTopic.id });
+  });
+
+  document.getElementById('btnStudioPreview').addEventListener('click', () => {
+    studioPreviewActive = !studioPreviewActive;
+    const pane = document.getElementById('studioPreviewPane');
+    const btn = document.getElementById('btnStudioPreview');
+    pane.hidden = !studioPreviewActive;
+    btn.textContent = studioPreviewActive ? '✏️ Hide Preview' : '👁️ Preview Mode';
+    if (studioPreviewActive) updateStudioPreview();
+  });
+
+  function collectStudioDraftEdits() {
+    return {
+      headline: document.getElementById('studioHeadline').value,
+      altHeadline: document.getElementById('studioAltHeadline').value,
+      shortDescription: document.getElementById('studioShortDesc').value,
+      intro: document.getElementById('studioIntro').value,
+      bodyHtml: document.getElementById('studioBody').value,
+      backgroundContext: document.getElementById('studioBackground').value,
+      whyItMatters: document.getElementById('studioWhyItMatters').value,
+      audienceImpact: document.getElementById('studioAudienceImpact').value,
+      keyTakeaways: document.getElementById('studioTakeaways').value,
+      slug: document.getElementById('studioSlug').value,
+      seoTitle: document.getElementById('studioSeoTitle').value,
+      metaDescription: document.getElementById('studioMetaDesc').value,
+      focusKeyword: document.getElementById('studioFocusKw').value,
+      relatedKeywords: document.getElementById('studioRelatedKws').value,
+      suggestedImagePrompt: document.getElementById('studioImagePrompt').value
+    };
+  }
+
+  function renderQualityScorecard(validation) {
+    const qCard = document.getElementById('studioQualityCard');
+    const scoreBadge = document.getElementById('studioQualityScoreBadge');
+    const listEl = document.getElementById('studioQualityChecksList');
+    if (!qCard || !validation || !Array.isArray(validation.checks)) {
+      if (qCard) qCard.hidden = true;
+      return;
+    }
+    qCard.hidden = false;
+    scoreBadge.textContent = `${validation.passed ? '✅ PASSED' : '⛔ BLOCKED'} • Score ${validation.score}/100`;
+    scoreBadge.className = 'status-pill' + (validation.passed ? ' online' : '');
+    listEl.innerHTML = '';
+    validation.checks.forEach((chk) => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:8px;background:var(--bg3);border:1px solid var(--border-strong);flex-wrap:wrap;';
+      const left = document.createElement('strong');
+      left.textContent = `${chk.status === 'pass' ? '✅' : (chk.status === 'warn' ? '⚠️' : '❌')} ${chk.label}`;
+      const right = document.createElement('span');
+      right.style.color = 'var(--text-muted)';
+      right.textContent = chk.detail;
+      row.append(left, right);
+      listEl.appendChild(row);
+    });
+  }
+
+  function renderPublishingQueue() {
+    const qBody = document.getElementById('newsQueueBody');
+    if (!qBody) return;
+    const statusFilter = document.getElementById('queueFilterStatus')?.value || 'all';
+    const jobByArticleId = new Map();
+    (cachedPublishingJobs || []).forEach((j) => {
+      if (!jobByArticleId.has(j.articleId)) jobByArticleId.set(j.articleId, j);
+    });
+
+    const queueItems = (cachedNewsArticles || []).filter((a) => {
+      if (!['approved', 'scheduled', 'published', 'failed'].includes(a.status)) return false;
+      if (statusFilter !== 'all' && a.status !== statusFilter) return false;
+      return true;
+    });
+
+    qBody.innerHTML = '';
+    if (!queueItems.length) {
+      qBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">No queued articles match the filter. Approve drafts in Article Studio first.</td></tr>';
+      return;
+    }
+
+    const defaultAdapter = document.getElementById('siteAdapter')?.value || 'finmatrix_static';
+    const autoPublishOn = Boolean(document.getElementById('siteAutoPublish')?.checked);
+
+    queueItems.forEach((a) => {
+      const job = jobByArticleId.get(a.id) || null;
+      const tr = document.createElement('tr');
+
+      const tdTitle = document.createElement('td');
+      tdTitle.style.cssText = 'font-weight:700;max-inline-size:280px;';
+      tdTitle.textContent = a.headline;
+
+      const tdTarget = document.createElement('td');
+      tdTarget.textContent = job?.targetAdapter || defaultAdapter;
+
+      const tdJob = document.createElement('td');
+      tdJob.style.fontSize = '0.78rem';
+      tdJob.textContent = job
+        ? `${job.status} (${job.targetStatus}) • ${job.attempts} try${job.attempts === 1 ? '' : 's'}${job.errorMessage ? ` — ${job.errorMessage.slice(0, 70)}` : ''}`
+        : 'Not executed yet';
+
+      const tdStatus = document.createElement('td');
+      const st = document.createElement('span');
+      st.className = 'status-pill' + (a.status === 'published' || a.status === 'approved' ? ' online' : '');
+      st.textContent = a.status;
+      tdStatus.appendChild(st);
+
+      const tdUrl = document.createElement('td');
+      tdUrl.style.cssText = 'font-size:0.78rem;word-break:break-all;max-inline-size:220px;';
+      if (job?.remoteUrl) {
+        if (/^https?:\/\//i.test(job.remoteUrl)) {
+          const lnk = document.createElement('a');
+          lnk.href = job.remoteUrl;
+          lnk.target = '_blank';
+          lnk.rel = 'noopener noreferrer';
+          lnk.textContent = job.remoteUrl;
+          tdUrl.appendChild(lnk);
+        } else {
+          tdUrl.textContent = job.remoteUrl;
+        }
+      } else {
+        tdUrl.textContent = a.canonicalUrl || 'Pending';
+      }
+
+      const tdAct = document.createElement('td');
+      tdAct.style.whiteSpace = 'nowrap';
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;gap:5px;flex-wrap:wrap;';
+
+      const draftBtn = document.createElement('button');
+      draftBtn.type = 'button';
+      draftBtn.className = 'pill-btn';
+      draftBtn.textContent = job?.status === 'failed' ? '🔁 Retry Draft' : '📝 Publish Draft';
+      draftBtn.addEventListener('click', () => triggerQueuePublish(a.id, 'draft', false));
+
+      const liveBtn = document.createElement('button');
+      liveBtn.type = 'button';
+      liveBtn.className = autoPublishOn ? 'action-btn primary' : 'pill-btn';
+      liveBtn.textContent = '🚀 Publish Live';
+      liveBtn.title = autoPublishOn ? 'Publish publicly using configured CMS' : 'Auto-Publish is OFF by default; click to confirm explicit live release';
+      liveBtn.addEventListener('click', () => {
+        if (!autoPublishOn && !window.confirm('Automatic public publishing is disabled for this website. Confirm explicit manual live publication?')) {
+          return;
+        }
+        triggerQueuePublish(a.id, 'publish', true);
+      });
+
+      const schedBtn = document.createElement('button');
+      schedBtn.type = 'button';
+      schedBtn.className = 'pill-btn';
+      schedBtn.textContent = '🗓️ Schedule';
+      schedBtn.addEventListener('click', () => triggerQueueSchedule(a.id));
+
+      wrap.append(draftBtn, liveBtn, schedBtn);
+      tdAct.appendChild(wrap);
+
+      tr.append(tdTitle, tdTarget, tdJob, tdStatus, tdUrl, tdAct);
+      qBody.appendChild(tr);
+    });
+  }
+
+  async function triggerQueuePublish(articleId, targetStatus, allowPublicOverride) {
+    const statusBox = document.getElementById('queueStatusBanner');
+    const adapter = document.getElementById('queueAdapterSelect')?.value || null;
+    statusBox.hidden = false;
+    statusBox.textContent = `⏳ Publishing (${targetStatus}) safely via idempotent job...`;
+
+    const res = await newsApi('/api/news/publishing/execute', 'POST', {
+      siteId: activeNewsSiteId,
+      articleId,
+      adapter,
+      targetStatus,
+      allowPublicOverride
+    });
+
+    if (!res || !res.ok) {
+      statusBox.textContent = '';
+      const span = document.createElement('span');
+      span.textContent = `❌ ${res?.error || 'Publishing failed.'} `;
+      statusBox.appendChild(span);
+      if (res?.code === 'MISSING_CMS_CREDENTIALS') {
+        const jumpBtn = document.createElement('button');
+        jumpBtn.type = 'button';
+        jumpBtn.className = 'pill-btn';
+        jumpBtn.textContent = 'Open Settings & Vault →';
+        jumpBtn.addEventListener('click', () => selectTabById('ntab-settings'));
+        statusBox.appendChild(jumpBtn);
+      }
+      if (activeNewsSiteId) {
+        const latest = await newsApi(`/api/news/publishing?siteId=${activeNewsSiteId}`);
+        if (latest && latest.ok) {
+          cachedPublishingJobs = latest.jobs || cachedPublishingJobs;
+          cachedNewsArticles = latest.articles || cachedNewsArticles;
+          renderPublishingQueue();
+        }
+      }
+      return;
+    }
+
+    cachedPublishingJobs = res.jobs || cachedPublishingJobs;
+    cachedNewsArticles = res.articles || cachedNewsArticles;
+    renderArticleSelector();
+    renderPublishingQueue();
+    if (res.overview) {
+      document.getElementById('newsKpiPublished').textContent = res.overview.articlesPublished ?? 0;
+      document.getElementById('anPublished').textContent = res.overview.articlesPublished ?? 0;
+      renderNewsRuns(res.overview.recentRuns || []);
+    }
+    const job = res.job || {};
+    statusBox.textContent = res.skippedDuplicate
+      ? `ℹ️ Idempotency guard prevented duplicate post (Remote ID: ${job.remotePostId}).`
+      : `✅ Publishing job ${job.status} (${job.targetStatus}) → ${job.remoteUrl || job.remotePostId}.`;
+  }
+
+  async function triggerQueueSchedule(articleId) {
+    const statusBox = document.getElementById('queueStatusBanner');
+    const adapter = document.getElementById('queueAdapterSelect')?.value || null;
+    statusBox.hidden = false;
+    statusBox.textContent = '🗓️ Scheduling approved article...';
+    const res = await newsApi('/api/news/publishing/schedule', 'POST', {
+      siteId: activeNewsSiteId,
+      articleId,
+      adapter
+    });
+    if (res && res.ok) {
+      cachedPublishingJobs = res.jobs || cachedPublishingJobs;
+      cachedNewsArticles = res.articles || cachedNewsArticles;
+      renderPublishingQueue();
+      statusBox.textContent = `✅ Article scheduled cleanly (adapter: ${res.job.targetAdapter}, mode: ${res.job.targetStatus}).`;
+    } else {
+      statusBox.textContent = `❌ Schedule failed: ${res?.error || 'Unknown error'}`;
+    }
+  }
+
+  document.getElementById('queueFilterStatus')?.addEventListener('change', renderPublishingQueue);
+
+  document.getElementById('btnStudioSave').addEventListener('click', async () => {
+    if (!activeStudioArticleId) return;
+    const btn = document.getElementById('btnStudioSave');
+    const statusBox = document.getElementById('studioStatusBanner');
+    btn.disabled = true;
+    statusBox.hidden = false;
+    statusBox.textContent = '💾 Saving draft edits...';
+
+    try {
+      const res = await newsApi('/api/news/articles/save', 'POST', {
+        siteId: activeNewsSiteId,
+        id: activeStudioArticleId,
+        ...collectStudioDraftEdits()
+      });
+      if (res && res.ok) {
+        cachedNewsArticles = res.articles || cachedNewsArticles;
+        loadArticleIntoStudio(res.article.id);
+        renderPublishingQueue();
+        statusBox.textContent = `✅ Draft saved cleanly at ${new Date().toLocaleTimeString()}.`;
+      } else {
+        statusBox.textContent = `❌ Save failed: ${res?.error || 'Unknown error'}`;
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  async function runStudioQualityAction(approve = false) {
+    if (!activeStudioArticleId) return;
+    const valBtn = document.getElementById('btnStudioValidate');
+    const appBtn = document.getElementById('btnStudioApprove');
+    const statusBox = document.getElementById('studioStatusBanner');
+    valBtn.disabled = true;
+    appBtn.disabled = true;
+    statusBox.hidden = false;
+    statusBox.textContent = approve ? '⏳ Running final quality gate & approving...' : '⏳ Running factual, SEO, originality & safety checks...';
+
+    try {
+      const confirmSensitiveReview = Boolean(document.getElementById('chkSensitiveConfirmed')?.checked);
+      const endpoint = approve ? '/api/news/articles/approve' : '/api/news/articles/validate';
+      const res = await newsApi(endpoint, 'POST', {
+        siteId: activeNewsSiteId,
+        articleId: activeStudioArticleId,
+        confirmSensitiveReview,
+        draftEdits: collectStudioDraftEdits()
+      });
+      if (res && res.validation) {
+        renderQualityScorecard(res.validation);
+      }
+      if (!res || !res.ok) {
+        statusBox.textContent = `❌ ${res?.error || 'Editorial check failed.'}`;
+        return;
+      }
+      cachedNewsArticles = res.articles || cachedNewsArticles;
+      loadArticleIntoStudio(res.article.id);
+      renderPublishingQueue();
+      if (res.overview) {
+        document.getElementById('newsKpiReviewSub').textContent = `${res.overview.articlesAwaitingReview ?? 0} awaiting review`;
+      }
+      statusBox.textContent = approve
+        ? `✅ Approved "${res.article.headline}" for the Publishing Queue (Score ${res.validation.score}/100).`
+        : `🧪 Quality Check complete: Score ${res.validation.score}/100 • Blockers: ${res.validation.blockers.length} • Warnings: ${res.validation.warnings.length}.`;
+    } finally {
+      valBtn.disabled = false;
+      appBtn.disabled = false;
+    }
+  }
+
+  document.getElementById('btnStudioValidate').addEventListener('click', () => runStudioQualityAction(false));
+  document.getElementById('btnStudioApprove').addEventListener('click', () => runStudioQualityAction(true));
+
+  document.getElementById('btnStudioRegen').addEventListener('click', async () => {
+    if (!activeStudioArticleId) return;
+    await triggerGenerateArticle({ existingArticleId: activeStudioArticleId });
+  });
+
+  // Phase 8: Automation Workflows & Analytics Dashboard
+  function renderAnalyticsDashboard(an, gscConnected) {
+    const connState = document.getElementById('gscConnState');
+    const gscBanner = document.getElementById('gscNoticeBanner');
+    if (connState) connState.textContent = gscConnected ? 'Connected (Vault)' : 'Not Connected';
+    if (gscBanner) gscBanner.classList.toggle('ready', Boolean(gscConnected));
+
+    if (!an) return;
+    document.getElementById('anPublished').textContent = an.articlesPublished ?? 0;
+    document.getElementById('anClicks').textContent = an.hasTelemetry ? an.clicks.toLocaleString() : 'Unknown';
+    document.getElementById('anImpr').textContent = an.hasTelemetry ? an.impressions.toLocaleString() : 'Unknown';
+    document.getElementById('anPos').textContent = an.hasTelemetry ? `${an.avgPosition} / ${an.ctr}%` : '—';
+
+    const topBody = document.getElementById('anTopArticlesBody');
+    topBody.innerHTML = '';
+    if (!an.topArticles || !an.topArticles.length) {
+      topBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">No GSC page telemetry synced yet.</td></tr>';
+    } else {
+      an.topArticles.forEach((p) => {
+        const tr = document.createElement('tr');
+        const tdU = document.createElement('td');
+        tdU.style.cssText = 'font-size:0.78rem;word-break:break-all;';
+        tdU.textContent = p.pageUrl;
+        const tdT = document.createElement('td'); tdT.textContent = p.topic;
+        const tdC = document.createElement('td'); tdC.textContent = String(p.clicks);
+        const tdI = document.createElement('td'); tdI.textContent = String(p.impressions);
+        const tdR = document.createElement('td'); tdR.textContent = `${p.ctr}%`;
+        const tdP = document.createElement('td'); tdP.textContent = String(p.avgPosition);
+        tr.append(tdU, tdT, tdC, tdI, tdR, tdP);
+        topBody.appendChild(tr);
+      });
+    }
+
+    const cBody = document.getElementById('anCountryBody');
+    cBody.innerHTML = '';
+    if (!an.byCountry || !an.byCountry.length) {
+      cBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:16px;">No country telemetry synced yet.</td></tr>';
+    } else {
+      an.byCountry.forEach((c) => {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td'); td1.textContent = c.country;
+        const td2 = document.createElement('td'); td2.textContent = String(c.clicks);
+        const td3 = document.createElement('td'); td3.textContent = String(c.impressions);
+        tr.append(td1, td2, td3);
+        cBody.appendChild(tr);
+      });
+    }
+
+    const tBody = document.getElementById('anTopicBody');
+    tBody.innerHTML = '';
+    if (!an.byTopic || !an.byTopic.length) {
+      tBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:16px;">No topic telemetry synced yet.</td></tr>';
+    } else {
+      an.byTopic.forEach((tp) => {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td'); td1.textContent = tp.topic;
+        const td2 = document.createElement('td'); td2.textContent = String(tp.clicks);
+        const td3 = document.createElement('td'); td3.textContent = String(tp.impressions);
+        tr.append(td1, td2, td3);
+        tBody.appendChild(tr);
+      });
+    }
+
+    const qBody = document.getElementById('anQuickWinsBody');
+    if (qBody) {
+      qBody.innerHTML = '';
+      if (!an.queryOpportunities || !an.queryOpportunities.length) {
+        qBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:16px;">No position 5–20 ranking opportunities found yet.</td></tr>';
+      } else {
+        an.queryOpportunities.forEach((op) => {
+          const tr = document.createElement('tr');
+          const tdQ = document.createElement('td'); tdQ.textContent = op.query;
+          const tdP = document.createElement('td');
+          tdP.style.cssText = 'font-size:0.78rem;word-break:break-all;';
+          tdP.textContent = op.pageUrl;
+          const tdPos = document.createElement('td'); tdPos.textContent = String(op.avgPosition);
+          const tdI = document.createElement('td'); tdI.textContent = String(op.impressions);
+          const tdC = document.createElement('td'); tdC.textContent = String(op.clicks);
+          const tdCtr = document.createElement('td'); tdCtr.textContent = `${op.ctr}%`;
+          const tdAct = document.createElement('td');
+          if (op.articleId) {
+            const actWrap = document.createElement('div');
+            actWrap.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+
+            const autoBtn = document.createElement('button');
+            autoBtn.type = 'button';
+            autoBtn.className = 'action-btn blue';
+            autoBtn.style.cssText = 'padding:5px 10px;font-size:0.76rem;';
+            autoBtn.textContent = '✨ Auto-Rewrite for CTR';
+            autoBtn.addEventListener('click', async () => {
+              const anBanner = document.getElementById('analyticsStatusBanner');
+              autoBtn.disabled = true;
+              if (anBanner) {
+                anBanner.hidden = false;
+                anBanner.textContent = `⏳ AI is rewriting headline, SEO title & intro for "${op.query}" (Pos #${op.avgPosition})...`;
+              }
+              try {
+                const res = await newsApi('/api/news/analytics/optimize-ctr', 'POST', {
+                  siteId: activeNewsSiteId,
+                  articleId: op.articleId,
+                  query: op.query,
+                  avgPosition: op.avgPosition,
+                  impressions: op.impressions,
+                  ctr: op.ctr
+                });
+                if (!res || !res.ok) {
+                  showAnalyticsGscError(anBanner, res, 'Auto-rewrite failed.');
+                  return;
+                }
+                cachedNewsArticles = res.articles || cachedNewsArticles;
+                const noteEl = document.getElementById('studioCustomInstructions');
+                if (noteEl) {
+                  noteEl.value = `CTR Rewrite for "${op.query}" (Pos #${op.avgPosition}, ${op.impressions} impr, ${op.ctr}% CTR)`;
+                }
+                loadArticleIntoStudio(res.article.id);
+                selectTabById('ntab-studio');
+                const sBanner = document.getElementById('studioStatusBanner');
+                if (sBanner) {
+                  sBanner.hidden = false;
+                  sBanner.textContent = `✅ Auto-Rewrote for "${op.query}" (Pos #${op.avgPosition}): "${res.previous?.headline}" → "${res.article.headline}". Run Quality Check & Approve when ready.`;
+                }
+              } finally {
+                autoBtn.disabled = false;
+              }
+            });
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill-btn';
+            btn.textContent = 'Open in Studio →';
+            btn.addEventListener('click', () => {
+              const noteEl = document.getElementById('studioCustomInstructions');
+              if (noteEl) {
+                noteEl.value = `Optimize headline, SEO title, and intro for Google search query "${op.query}" (Pos #${op.avgPosition}, ${op.impressions} impressions, ${op.ctr}% CTR) in plain everyday U.S. English.`;
+              }
+              loadArticleIntoStudio(op.articleId);
+              selectTabById('ntab-studio');
+              const sBanner = document.getElementById('studioStatusBanner');
+              if (sBanner) {
+                sBanner.hidden = false;
+                sBanner.textContent = `🎯 SEO Quick Win: Ranking #${op.avgPosition} for "${op.query}" (${op.impressions} impressions, ${op.ctr}% CTR). Click Regenerate or edit manually.`;
+              }
+            });
+
+            actWrap.append(autoBtn, btn);
+            tdAct.appendChild(actWrap);
+          } else {
+            tdAct.textContent = 'Site Tool';
+            tdAct.style.color = 'var(--text-muted)';
+          }
+          tr.append(tdQ, tdP, tdPos, tdI, tdC, tdCtr, tdAct);
+          qBody.appendChild(tr);
+        });
+      }
+    }
+
+    const iBody = document.getElementById('anInspectionsBody');
+    if (iBody) {
+      iBody.innerHTML = '';
+      if (!an.urlInspections || !an.urlInspections.length) {
+        iBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">Click &ldquo;Inspect Indexing &amp; Schema&rdquo; to check Google coverage &amp; canonicals.</td></tr>';
+      } else {
+        an.urlInspections.forEach((insp) => {
+          const tr = document.createElement('tr');
+          const tdU = document.createElement('td');
+          tdU.style.cssText = 'font-size:0.78rem;word-break:break-all;';
+          tdU.textContent = insp.pageUrl;
+          const tdV = document.createElement('td');
+          const pill = document.createElement('span');
+          pill.className = `status-pill ${insp.verdict === 'PASS' ? 'ready' : 'pending'}`;
+          pill.textContent = insp.verdict || 'UNKNOWN';
+          tdV.appendChild(pill);
+          const tdCov = document.createElement('td'); tdCov.textContent = insp.coverageState || '—';
+          const tdCan = document.createElement('td'); tdCan.textContent = insp.canonicalMismatch ? `⚠️ Mismatch (${insp.googleCanonical})` : '✅ Matched';
+          const tdRich = document.createElement('td'); tdRich.textContent = insp.richResultsStatus || '—';
+          const tdIss = document.createElement('td'); tdIss.textContent = insp.issues?.length ? insp.issues.join('; ') : 'None';
+          tr.append(tdU, tdV, tdCov, tdCan, tdRich, tdIss);
+          iBody.appendChild(tr);
+        });
+      }
+    }
+  }
+
+  async function triggerWorkflowRun(workflow, btn) {
+    const statusBox = document.getElementById('newsWorkflowStatus');
+    btn.disabled = true;
+    statusBox.hidden = false;
+    statusBox.textContent = `⏳ Running Workflow (${workflow})...`;
+    try {
+      const res = await newsApi('/api/news/automation/run', 'POST', { siteId: activeNewsSiteId, workflow });
+      if (!res || !res.ok) {
+        statusBox.textContent = `❌ Workflow failed: ${res?.error || 'Unknown error'}`;
+        return;
+      }
+      cachedDiscoveryTopics = res.topics || cachedDiscoveryTopics;
+      cachedNewsArticles = res.articles || cachedNewsArticles;
+      cachedPublishingJobs = res.jobs || cachedPublishingJobs;
+      renderDiscoveryTopics();
+      renderArticleSelector();
+      renderPublishingQueue();
+      if (res.overview) {
+        document.getElementById('newsKpiDiscovered').textContent = res.overview.topicsDiscovered ?? 0;
+        document.getElementById('newsKpiApproved').textContent = res.overview.topicsApproved ?? 0;
+        document.getElementById('newsKpiGenerated').textContent = res.overview.articlesGenerated ?? 0;
+        document.getElementById('newsKpiReviewSub').textContent = `${res.overview.articlesAwaitingReview ?? 0} awaiting review`;
+        document.getElementById('newsKpiPublished').textContent = res.overview.articlesPublished ?? 0;
+        renderNewsRuns(res.overview.recentRuns || []);
+      }
+      statusBox.textContent = `✅ Completed Workflow "${workflow}": ${JSON.stringify(res.results[workflow] || res.results)}`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('btnRunWf1').addEventListener('click', (e) => triggerWorkflowRun('discovery', e.currentTarget));
+  document.getElementById('btnRunWf2').addEventListener('click', (e) => triggerWorkflowRun('generation', e.currentTarget));
+  document.getElementById('btnRunWf3').addEventListener('click', (e) => triggerWorkflowRun('publishing', e.currentTarget));
+
+  function showAnalyticsGscError(banner, res, fallbackMsg) {
+    banner.textContent = '';
+    const span = document.createElement('span');
+    span.textContent = `❌ ${res?.error || fallbackMsg} `;
+    banner.appendChild(span);
+    if (res?.code === 'MISSING_GSC_CREDENTIALS') {
+      const jumpBtn = document.createElement('button');
+      jumpBtn.type = 'button';
+      jumpBtn.className = 'pill-btn';
+      jumpBtn.textContent = 'Configure in Settings & Vault →';
+      jumpBtn.addEventListener('click', () => selectTabById('ntab-settings'));
+      banner.appendChild(jumpBtn);
+    }
+  }
+
+  document.getElementById('btnSyncGsc').addEventListener('click', async () => {
+    const btn = document.getElementById('btnSyncGsc');
+    const banner = document.getElementById('analyticsStatusBanner');
+    btn.disabled = true;
+    banner.hidden = false;
+    banner.textContent = '⏳ Connecting to Google Search Console via Vault Service Account...';
+    try {
+      const res = await newsApi('/api/news/analytics/sync', 'POST', { siteId: activeNewsSiteId });
+      if (!res || !res.ok) {
+        showAnalyticsGscError(banner, res, 'GSC sync failed.');
+        return;
+      }
+      renderAnalyticsDashboard(res.analytics, true);
+      banner.textContent = `✅ Synced ${res.syncedCount} page/country metrics and ${res.querySyncedCount || 0} search queries (${res.dateRange?.startDate} → ${res.dateRange?.endDate}).`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('btnPingGscSitemap').addEventListener('click', async () => {
+    const btn = document.getElementById('btnPingGscSitemap');
+    const banner = document.getElementById('analyticsStatusBanner');
+    btn.disabled = true;
+    banner.hidden = false;
+    banner.textContent = '⏳ Submitting sitemap.xml to Google Search Console...';
+    try {
+      const res = await newsApi('/api/news/analytics/submit-sitemap', 'POST', { siteId: activeNewsSiteId });
+      if (!res || !res.ok) {
+        showAnalyticsGscError(banner, res, 'Sitemap ping failed.');
+        return;
+      }
+      banner.textContent = `✅ Sitemap submitted cleanly to GSC: ${res.sitemapUrl} (${res.submittedAt.slice(0, 19).replace('T', ' ')})`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('btnInspectGsc').addEventListener('click', async () => {
+    const btn = document.getElementById('btnInspectGsc');
+    const banner = document.getElementById('analyticsStatusBanner');
+    btn.disabled = true;
+    banner.hidden = false;
+    banner.textContent = '⏳ Inspecting published URLs in Google Search Console (indexing, canonicals & NewsArticle schema)...';
+    try {
+      const res = await newsApi('/api/news/analytics/inspect', 'POST', { siteId: activeNewsSiteId, limit: 10 });
+      if (!res || !res.ok) {
+        showAnalyticsGscError(banner, res, 'URL inspection failed.');
+        return;
+      }
+      renderAnalyticsDashboard(res.analytics, true);
+      banner.textContent = `✅ Inspected ${res.inspectedCount} published URL(s) in Google Search Console.`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  if (localStorage.getItem('fm_workspace_mode') === 'news') {
+    switchWorkspaceMode('news');
+  }
+})();
+</script>
+</body>
+</html>

@@ -32,3 +32,13 @@ workflows/backup/
 workflows/*(*).json
 
 
+workflows/Finmatrix_Social_Growth_Engine_v3_Self_Healing.json
+workflows/Finmatrix_Social_Growth_Engine_v3_FIXED.json
+
+# Private local News Intelligence, drafts, Pinterest scratch images & Vault files (never commit secrets or local DB)
+data/*.db
+data/*.db-*
+data/news-drafts/
+pinimages/
+config/.vault-key
+config/morning-dashboard-data.json

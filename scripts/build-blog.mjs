@@ -452,9 +452,20 @@ for (const [slug, article] of Object.entries(BLOG_ARTICLES)) {
   count++;
 }
 
-// Generate Hub
+// Generate Hub (preserving any dynamically published AI News Intelligence cards)
 const hubPath = path.join(ARTICLES_DIR, 'index.html');
-const hubHtml = generateArticlesHubHtml(BLOG_ARTICLES);
+let existingNewsCards = [];
+if (fs.existsSync(hubPath)) {
+  const prevHub = fs.readFileSync(hubPath, 'utf8');
+  existingNewsCards = prevHub.match(/<!-- NEWS_INTELLIGENCE_CARDS_START -->[\s\S]*?<!-- NEWS_INTELLIGENCE_CARDS_END -->/g) || [];
+}
+let hubHtml = generateArticlesHubHtml(BLOG_ARTICLES);
+if (existingNewsCards.length) {
+  const gridAnchor = '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px;">';
+  if (hubHtml.includes(gridAnchor)) {
+    hubHtml = hubHtml.replace(gridAnchor, `${gridAnchor}\n${existingNewsCards.join('\n')}`);
+  }
+}
 fs.writeFileSync(hubPath, hubHtml, 'utf8');
 console.log(`[OK] Generated articles hub: articles/index.html (${hubHtml.length} bytes)`);
 
