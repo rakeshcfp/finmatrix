@@ -60,7 +60,7 @@ export function generateEditorialCoverSvg({ site, headline, categoryLabel, pubDa
     `<tspan x="72" dy="${idx === 0 ? 0 : 54}">${escapeHtml(ln)}</tspan>`
   ).join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="${escapeHtml(headline)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${escapeHtml(headline)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#080c10"/>
@@ -188,6 +188,18 @@ function matchRelatedCalculatorCards({ headline = '', slug = '', category = '' }
   return matches;
 }
 
+function withAssetVersion(webPath) {
+  if (!webPath) return webPath;
+  const clean = String(webPath).split('?')[0];
+  const abs = path.join(ROOT_DIR, clean.replace(/^\//, ''));
+  try {
+    const ver = Math.floor(fs.statSync(abs).mtimeMs).toString(36);
+    return `${clean}?v=${ver}`;
+  } catch {
+    return clean;
+  }
+}
+
 function resolveArticleVisuals({ site, article, topic, pubDate, writeAssets = false }) {
   const safeSlug = String(article.slug || `article-${article.id}`).replace(/[^a-z0-9-]/gi, '-');
   const categoryLabel = topic?.category || 'Personal Finance';
@@ -229,8 +241,8 @@ function resolveArticleVisuals({ site, article, topic, pubDate, writeAssets = fa
   }
 
   return {
-    heroWebPath: heroWebPath || '/assets/og/articles.png',
-    secondaryWebPath,
+    heroWebPath: withAssetVersion(heroWebPath || '/assets/og/articles.png'),
+    secondaryWebPath: withAssetVersion(secondaryWebPath),
     relatedCalcCards,
     categoryLabel
   };
