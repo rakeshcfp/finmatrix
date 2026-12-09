@@ -62,8 +62,8 @@ export const TOOL_BLUEPRINTS = [
       ], 'Sale Proceeds Allocation');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Negotiating a **1.0% lower commission** on a **' + fmtCurrency(price) + '** sale adds **' + fmtCurrency(price * 0.01) + '** directly to your walk-away cash.</span></div>' +
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Your total selling friction (commissions + closing + repairs) is **' + fmtCurrency(commCost + closeCost + repairs) + '** (**' + (price > 0 ? (((commCost + closeCost + repairs) / price) * 100).toFixed(1) : '0') + '%** of sale price).</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Negotiating a <strong>1.0% lower commission</strong> on a <strong>' + fmtCurrency(price) + '</strong> sale adds <strong>' + fmtCurrency(price * 0.01) + '</strong> directly to your walk-away cash.</span></div>' +
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Your total selling friction (commissions + closing + repairs) is <strong>' + fmtCurrency(commCost + closeCost + repairs) + '</strong> (<strong>' + (price > 0 ? (((commCost + closeCost + repairs) / price) * 100).toFixed(1) : '0') + '%</strong> of sale price).</span></div>';
     `
   },
   {
@@ -115,8 +115,8 @@ export const TOOL_BLUEPRINTS = [
       ], 'Savings Goal Breakdown');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Automating **' + fmtCurrency(monthlyReq / 4.33) + '/week** reaches **' + fmtCurrency(target) + '** in **' + years + ' years**.</span></div>' +
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>At **' + (apy * 100).toFixed(2) + '% APY**, compounding pays for **' + fmtCurrency(interestEarned) + '** of your final goal automatically.</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Automating <strong>' + fmtCurrency(monthlyReq / 4.33) + '/week</strong> reaches <strong>' + fmtCurrency(target) + '</strong> in <strong>' + years + ' years</strong>.</span></div>' +
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>At <strong>' + (apy * 100).toFixed(2) + '% APY</strong>, compounding pays for <strong>' + fmtCurrency(interestEarned) + '</strong> of your final goal automatically.</span></div>';
     `
   },
   {
@@ -165,7 +165,7 @@ export const TOOL_BLUEPRINTS = [
       ], 'Yield Growth Breakdown');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Compounding **' + n + ' times/year** lifts **' + (apr * 100).toFixed(2) + '% APR** to **' + (apy * 100).toFixed(3) + '% APY**, adding **' + fmtCurrency(extraYield) + '** in pure compounding gains over **' + yrs + ' years**.</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Compounding <strong>' + n + ' times/year</strong> lifts <strong>' + (apr * 100).toFixed(2) + '% APR</strong> to <strong>' + (apy * 100).toFixed(3) + '% APY</strong>, adding <strong>' + fmtCurrency(extraYield) + '</strong> in pure compounding gains over <strong>' + yrs + ' years</strong>.</span></div>';
     `
   },
   {
@@ -212,7 +212,7 @@ export const TOOL_BLUEPRINTS = [
       ], 'CD Ladder Maturity Mix');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Each year **' + fmtCurrency(perRung) + '+** unlocks penalty-free, while earning **' + fmtCurrency(totalInt) + '** in cumulative fixed yield.</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Each year <strong>' + fmtCurrency(perRung) + '+</strong> unlocks penalty-free, while earning <strong>' + fmtCurrency(totalInt) + '</strong> in cumulative fixed yield.</span></div>';
     `
   }
 ];
@@ -264,8 +264,8 @@ const DYNAMIC_FORMULA_TEMPLATES = {
       ], 'Retirement Nest Egg Mix');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Contributing **' + fmtCurrency(contrib / 12) + '/mo** plus **' + fmtCurrency(annualMatch / 12) + '/mo** match builds **' + fmtCurrency(fv) + '** over **' + years + ' years**.</span></div>' +
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Every extra **$100/month** compounded at 7% adds **' + fmtCurrency(100 * ((Math.pow(1 + r, n) - 1) / r)) + '** by retirement.</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Contributing <strong>' + fmtCurrency(contrib / 12) + '/mo</strong> plus <strong>' + fmtCurrency(annualMatch / 12) + '/mo</strong> match builds <strong>' + fmtCurrency(fv) + '</strong> over <strong>' + years + ' years</strong>.</span></div>' +
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Every extra <strong>$100/month</strong> compounded at 7% adds <strong>' + fmtCurrency(100 * ((Math.pow(1 + r, n) - 1) / r)) + '</strong> by retirement.</span></div>';
     `
   },
   tax_bracket_impact: {
@@ -301,7 +301,7 @@ const DYNAMIC_FORMULA_TEMPLATES = {
       ], 'Annual Paycheck Split');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Deductions and pre-tax contributions shield **' + fmtCurrency(ded + pretax) + '** from income tax, keeping **' + takeHomePct.toFixed(1) + '%** of gross pay in your pocket + savings.</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Deductions and pre-tax contributions shield <strong>' + fmtCurrency(ded + pretax) + '</strong> from income tax, keeping <strong>' + takeHomePct.toFixed(1) + '%</strong> of gross pay in your pocket + savings.</span></div>';
     `
   },
   loan_amortization_rate: {
@@ -339,7 +339,7 @@ const DYNAMIC_FORMULA_TEMPLATES = {
       ], 'Principal vs Interest Ratio');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Lowering your rate to **' + (r2 * 1200).toFixed(2) + '%** changes your payment by **' + fmtCurrency(Math.abs(savingsMonthly)) + '/mo** (**' + fmtCurrency(Math.abs(savingsTotal)) + '** total over **' + yrs + ' years**).</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Lowering your rate to <strong>' + (r2 * 1200).toFixed(2) + '%</strong> changes your payment by <strong>' + fmtCurrency(Math.abs(savingsMonthly)) + '/mo</strong> (<strong>' + fmtCurrency(Math.abs(savingsTotal)) + '</strong> total over <strong>' + yrs + ' years</strong>).</span></div>';
     `
   },
   savings_hysa_cd: {
@@ -376,7 +376,7 @@ const DYNAMIC_FORMULA_TEMPLATES = {
       ], 'Savings Balance Breakdown');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>At **' + (apy * 100).toFixed(2) + '% APY**, you earn **' + fmtCurrency(extraEarned) + '** more than a typical 0.45% bank checking/savings account over **' + yrs + ' years**.</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>At <strong>' + (apy * 100).toFixed(2) + '% APY</strong>, you earn <strong>' + fmtCurrency(extraEarned) + '</strong> more than a typical 0.45% bank checking/savings account over <strong>' + yrs + ' years</strong>.</span></div>';
     `
   },
   credit_debt_payoff: {
@@ -421,7 +421,7 @@ const DYNAMIC_FORMULA_TEMPLATES = {
       ], 'Debt Payoff Cost Mix');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Paying **' + fmtCurrency(pmt) + '/mo** clears **' + fmtCurrency(bal) + '** in **' + cur.months + ' months**; moving to **' + (apr2 * 1200).toFixed(1) + '% APR** cuts **' + fmtCurrency(saved) + '** in interest charges.</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Paying <strong>' + fmtCurrency(pmt) + '/mo</strong> clears <strong>' + fmtCurrency(bal) + '</strong> in <strong>' + cur.months + ' months</strong>; moving to <strong>' + (apr2 * 1200).toFixed(1) + '% APR</strong> cuts <strong>' + fmtCurrency(saved) + '</strong> in interest charges.</span></div>';
     `
   },
   ratio_threshold_budget: {
@@ -453,10 +453,16 @@ const DYNAMIC_FORMULA_TEMPLATES = {
       ], 'Monthly Household Allocation');
 
       document.getElementById('ai-advice-body').innerHTML =
-        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Your obligations consume **' + dti.toFixed(1) + '%** of gross monthly income, leaving **' + fmtCurrency(save * 12) + '/yr** in planned savings plus **' + fmtCurrency(left) + '/mo** flexibility.</span></div>';
+        '<div class="ai-tip"><span class="ai-tip-icon">✦</span><span>Your obligations consume <strong>' + dti.toFixed(1) + '%</strong> of gross monthly income, leaving <strong>' + fmtCurrency(save * 12) + '/yr</strong> in planned savings plus <strong>' + fmtCurrency(left) + '/mo</strong> flexibility.</span></div>';
     `
   }
 };
+
+function safeScriptJson(val) {
+  return JSON.stringify(String(val || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"'))
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e');
+}
 
 export function buildBlueprintFromSpec(spec = {}) {
   const templateType = DYNAMIC_FORMULA_TEMPLATES[spec.templateType] ? spec.templateType : 'ratio_threshold_budget';
@@ -466,6 +472,7 @@ export function buildBlueprintFromSpec(spec = {}) {
   const slug = String(spec.id || spec.toolId || spec.name || 'custom-finance-calculator')
     .toLowerCase()
     .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
     .replace(/^-|-$/g, '') || `finance-tool-${Date.now()}`;
   const category = SAFE_DYNAMIC_CATEGORIES.has(spec.category) ? spec.category : 'loans';
 
@@ -537,6 +544,31 @@ export function createCalculatorFromBlueprint(spec, {
 function renderCalculatorHtml(bp) {
   const url = `/calculators/${bp.id}.html`;
   const fullUrl = `https://finmatrix.cloud${url}`;
+  const cleanJsonText = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        '@id': `${fullUrl}#app`,
+        name: cleanJsonText(bp.name),
+        url: fullUrl,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'All',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${fullUrl}#faq`,
+        mainEntity: [
+          { '@type': 'Question', name: cleanJsonText(bp.faqQ1), acceptedAnswer: { '@type': 'Answer', text: cleanJsonText(bp.faqA1) } },
+          { '@type': 'Question', name: cleanJsonText(bp.faqQ2), acceptedAnswer: { '@type': 'Answer', text: cleanJsonText(bp.faqA2) } }
+        ]
+      }
+    ]
+  }, null, 2)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e');
   const fieldsHtml = bp.fields.map((f) => `
       <div class="field">
         <label for="${f.id}">${f.label}</label>
@@ -563,28 +595,7 @@ function renderCalculatorHtml(bp) {
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#0d1117">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": "${fullUrl}#app",
-      "name": "${bp.name}",
-      "url": "${fullUrl}",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "All",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "${fullUrl}#faq",
-      "mainEntity": [
-        { "@type": "Question", "name": "${bp.faqQ1}", "acceptedAnswer": { "@type": "Answer", "text": "${bp.faqA1}" } },
-        { "@type": "Question", "name": "${bp.faqQ2}", "acceptedAnswer": { "@type": "Answer", "text": "${bp.faqA2}" } }
-      ]
-    }
-  ]
-}
+${jsonLd}
 </script>
 </head>
 <body>
@@ -694,7 +705,7 @@ ${bp.computeBody}
 }
 initCurrencySelector(calculateTool);
 if (typeof renderSocialShareBar === 'function') {
-  renderSocialShareBar('social-share-bar-container', '${bp.name} — Finmatrix', window.location.href);
+  renderSocialShareBar('social-share-bar-container', ${safeScriptJson(bp.name + ' — Finmatrix')}, window.location.href);
 }
 calculateTool();
 </script>

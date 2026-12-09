@@ -188,6 +188,37 @@ function tokenJaccard(setA, setB) {
   return union > 0 ? inter / union : 0;
 }
 
+function cleanTopicPhrase(rawText, maxWords = 7) {
+  const trailingStopwords = new Set([
+    'for', 'to', 'in', 'on', 'of', 'the', 'a', 'an', 'and', 'or', 'with', 'by', 'as', 'at', 'from', 'ahead', 'now', 'says'
+  ]);
+  const words = String(rawText || '')
+    .replace(/['":!?]/g, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, maxWords);
+  while (words.length > 2 && trailingStopwords.has(words[words.length - 1].toLowerCase())) {
+    words.pop();
+  }
+  return words.join(' ');
+}
+
+function buildCleanToolSlug(rawSlug, fallbackSlug = 'personal-finance-calculator') {
+  const cleaned = String(rawSlug || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .replace(/(?:-(?:for|to|in|on|of|the|a|an|and|with|by|as|at|from|ahead))+$/i, '')
+    .slice(0, 48)
+    .replace(/-+$/g, '');
+  if (!cleaned) return fallbackSlug;
+  return cleaned.endsWith('-calculator') || cleaned.endsWith('-estimator') || cleaned.endsWith('-planner')
+    ? cleaned
+    : `${cleaned}-calculator`;
+}
+
 export async function fetch24hFinanceBreakouts({ fetchImpl = globalThis.fetch, customFocus = '' } = {}) {
   const queries = customFocus && customFocus.trim()
     ? [`(${customFocus.trim()}) when:2d`]
@@ -253,11 +284,7 @@ export async function fetch24hFinanceBreakouts({ fetchImpl = globalThis.fetch, c
 
   return clusters.map((c) => ({
     signalSource: 'news_24h_spike',
-    topicQuery: c.item.headline
-      .replace(/['":!?]/g, '')
-      .split(/\s+/)
-      .slice(0, 7)
-      .join(' '),
+    topicQuery: cleanTopicPhrase(c.item.headline, 7),
     headline: c.item.headline,
     approxTraffic: c.sources.size > 1 ? `${c.sources.size} US outlets in 24h` : '24h US Finance Spike',
     spikeCount: c.sources.size,
@@ -356,11 +383,7 @@ function computeDeterministicRoi(candidate, existingCalc, autocompleteQueries) {
 
 function pickFallbackBlueprint(candidate, autocompleteQueries) {
   const hay = `${candidate.headline} ${candidate.topicQuery} ${autocompleteQueries.join(' ')}`.toLowerCase();
-  const baseSlug = String(candidate.topicQuery || candidate.headline)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-    .slice(0, 48);
+  const focusTerm = cleanTopicPhrase(autocompleteQueries[0] || candidate.topicQuery || 'personal finance', 6) || 'personal finance';
   const yearMatch = hay.match(/\b(2026|2027)\b/);
   const yr = yearMatch ? yearMatch[1] : '2027';
 
@@ -369,6 +392,10 @@ function pickFallbackBlueprint(candidate, autocompleteQueries) {
   let icon = '🧮';
   let title = `${yr} Personal Finance Impact Calculator`;
   let shortName = `${yr} Finance Calculator`;
+  let toolSlug = buildCleanToolSlug(focusTerm, `${yr}-personal-finance-calculator`);
+  let description = `Free interactive Finmatrix calculator to model ${focusTerm} impacts on monthly cash flow, taxes, and savings for U.S. households.`;
+  let summary = `Plug in your real household numbers to see how ${focusTerm} changes your monthly budget, federal taxes, or long-term savings.`;
+  let faqQ1 = `How does ${focusTerm} affect everyday U.S. households?`;
   let params = {
     label1: 'Annual Household Income ($)', val1: 85000, step1: 1000,
     label2: 'Monthly Payment or Expense ($)', val2: 1800, step2: 50,
@@ -384,6 +411,10 @@ function pickFallbackBlueprint(candidate, autocompleteQueries) {
     icon = '🏦';
     title = `${yr} 401(k) & Retirement Limit Calculator`;
     shortName = `${yr} Retirement Limit`;
+    toolSlug = `${yr}-401k-retirement-limit-calculator`;
+    description = `Free interactive Finmatrix calculator to estimate ${yr} 401(k) contributions, employer matching, tax savings, and retirement growth for U.S. savers.`;
+    summary = `Enter your salary, annual contribution amount, and employer match to project how ${yr} retirement contribution limits grow your nest egg and lower your taxes.`;
+    faqQ1 = `How do the ${yr} 401(k) and retirement contribution limits help my savings?`;
     params = {
       label1: 'Annual Gross Salary ($)', val1: 90000, step1: 2500,
       label2: 'Your Contribution Limit / Annual Deposit ($)', val2: 24500, step2: 500,
@@ -398,6 +429,10 @@ function pickFallbackBlueprint(candidate, autocompleteQueries) {
     icon = '💵';
     title = `${yr} IRS Tax Bracket & Deduction Estimator`;
     shortName = `${yr} Tax Estimator`;
+    toolSlug = `${yr}-irs-tax-bracket-estimator`;
+    description = `Free interactive Finmatrix calculator to estimate your ${yr} federal tax brackets, standard deduction, FICA taxes, and take-home pay for U.S. households.`;
+    summary = `Plug in your gross income, standard or itemized deduction, and pre-tax 401(k)/HSA contributions to see how ${yr} IRS tax brackets affect your take-home paycheck.`;
+    faqQ1 = `How do the ${yr} IRS tax brackets and standard deduction affect everyday U.S. households?`;
     params = {
       label1: 'Annual Taxable Gross Income ($)', val1: 95000, step1: 1000,
       label2: 'Standard or Itemized Deduction ($)', val2: 16100, step2: 100,
@@ -412,6 +447,10 @@ function pickFallbackBlueprint(candidate, autocompleteQueries) {
     icon = '🏠';
     title = `${yr} Monthly Loan Rate Comparison Calculator`;
     shortName = `Rate Impact Estimator`;
+    toolSlug = `${yr}-loan-rate-comparison-calculator`;
+    description = `Free interactive Finmatrix calculator to compare monthly payments and lifetime interest across ${yr} mortgage and loan interest rates for U.S. borrowers.`;
+    summary = `Enter your loan principal, term, and interest rates to compare monthly payments and see how a lower rate saves money over the life of the loan.`;
+    faqQ1 = `How much does a lower interest rate save on a ${yr} mortgage or personal loan?`;
     params = {
       label1: 'Loan Principal Amount ($)', val1: 360000, step1: 5000,
       label2: 'Loan Term (Years)', val2: 30, step2: 5,
@@ -426,6 +465,10 @@ function pickFallbackBlueprint(candidate, autocompleteQueries) {
     icon = '📈';
     title = `${yr} High-Yield Savings vs. Benchmark Yield Calculator`;
     shortName = `Yield Growth Estimator`;
+    toolSlug = `${yr}-high-yield-savings-calculator`;
+    description = `Free interactive Finmatrix calculator to compare ${yr} high-yield savings APYs against standard bank savings accounts for everyday U.S. savers.`;
+    summary = `Enter your starting deposit, monthly additions, and target APY to see how much extra compound interest you earn over time.`;
+    faqQ1 = `How much more can a ${yr} high-yield savings account earn compared to a traditional bank?`;
     params = {
       label1: 'Initial Deposit ($)', val1: 20000, step1: 500,
       label2: 'Monthly Addition ($)', val2: 400, step2: 50,
@@ -440,6 +483,10 @@ function pickFallbackBlueprint(candidate, autocompleteQueries) {
     icon = '💳';
     title = `${yr} Credit & APR Payoff Savings Calculator`;
     shortName = `APR Payoff Estimator`;
+    toolSlug = `${yr}-credit-card-apr-payoff-calculator`;
+    description = `Free interactive Finmatrix calculator to find your debt-free timeline and total interest savings when paying down or refinancing ${yr} high-APR balances.`;
+    summary = `Compare your current credit card APR against a lower payoff rate to see how many months and interest dollars you save.`;
+    faqQ1 = `How fast can lowering your APR help pay off credit card debt in ${yr}?`;
     params = {
       label1: 'Current Balance ($)', val1: 8500, step1: 250,
       label2: 'Current Card APR (%)', val2: 22.9, step2: 0.5,
@@ -450,21 +497,22 @@ function pickFallbackBlueprint(candidate, autocompleteQueries) {
     };
   }
 
+  const cleanKw = focusTerm && focusTerm !== 'personal finance' ? focusTerm : title.toLowerCase();
   return {
     shouldBuildNewTool: true,
     templateType,
-    id: `${baseSlug}-calculator`.replace(/-calculator-calculator$/, '-calculator'),
+    id: toolSlug,
     name: title,
     shortName,
     category,
     icon,
     badge: `${yr} Breakout Tool`,
-    description: `Free interactive Finmatrix calculator to model ${candidate.topicQuery} for everyday U.S. households.`,
-    keywords: [autocompleteQueries[0] || `${candidate.topicQuery} calculator`, candidate.topicQuery, 'us personal finance calculator'].filter(Boolean),
-    summary: `Plug in your real household numbers to see how ${candidate.topicQuery} impacts your monthly budget, taxes, or long-term savings.`,
+    description,
+    keywords: [autocompleteQueries[0] || `${cleanKw} calculator`, cleanKw, 'us personal finance calculator'].filter(Boolean),
+    summary,
     params,
-    faqQ1: `How does ${candidate.topicQuery} affect everyday U.S. households?`,
-    faqA1: `Changes to rates, IRS caps, or borrowing costs directly change monthly cash flow and annual savings—running your exact numbers shows the practical dollar impact.`,
+    faqQ1,
+    faqA1: `Changes to tax brackets, IRS limits, interest rates, or borrowing costs directly change monthly cash flow and annual savings—running your exact household numbers shows the real dollar impact.`,
     faqQ2: `Are calculations saved or shared?`,
     faqA2: `No. Every Finmatrix calculator runs 100% locally inside your browser with zero account sign-up.`
   };
@@ -648,7 +696,7 @@ export async function discoverUsFinanceTrends({
         ? 'build_tool_and_article'
         : (isSpikeOnly ? 'short_term_news_only' : 'article_with_existing_tool');
 
-      const fallbackSlug = `${String(c.topicQuery || c.headline).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 52)}-guide`;
+      const fallbackSlug = `${buildCleanToolSlug(cleanTopicPhrase(c.topicQuery || c.headline, 6), `${new Date().getFullYear()}-finance-guide`).replace(/-(calculator|estimator|planner)$/i, '')}-guide`;
       const suggestedArticle = {
         headline: rec?.articleHeadline || `${c.headline.replace(/\s+-\s+[^-]+$/, '')}: What Everyday Americans Should Know`,
         angle: rec?.articleAngle || 'Plain-English U.S. household impact and practical next steps.',
