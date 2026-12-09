@@ -38,9 +38,10 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
-function generateEditorialCoverSvg({ site, headline, categoryLabel, pubDate }) {
+export function generateEditorialCoverSvg({ site, headline, categoryLabel, pubDate }) {
   const safeBrand = escapeHtml(site.brandName || 'Finmatrix');
-  const safeCat = escapeHtml(categoryLabel || 'Personal Finance News');
+  const rawCat = String(categoryLabel || 'Personal Finance News').trim().slice(0, 26).toUpperCase();
+  const safeCat = escapeHtml(rawCat);
   const words = String(headline || 'Personal Finance Update').split(/\s+/);
   const lines = [];
   let cur = '';
@@ -82,11 +83,11 @@ function generateEditorialCoverSvg({ site, headline, categoryLabel, pubDate }) {
   <rect x="48" y="48" width="1104" height="534" rx="22" fill="#0d141c" fill-opacity="0.72" stroke="#1f3547" stroke-width="2"/>
   <path d="M 850 470 L 920 420 L 980 440 L 1060 330 L 1110 290" fill="none" stroke="url(#accentGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="1110" cy="290" r="9" fill="#00d4aa"/>
-  <rect x="72" y="88" width="220" height="36" rx="18" fill="#00d4aa" fill-opacity="0.14" stroke="#00d4aa" stroke-opacity="0.5"/>
-  <text x="182" y="112" text-anchor="middle" fill="#00d4aa" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" letter-spacing="1">${safeCat.toUpperCase().slice(0, 22)}</text>
+  <rect x="72" y="88" width="280" height="36" rx="18" fill="#00d4aa" fill-opacity="0.14" stroke="#00d4aa" stroke-opacity="0.5"/>
+  <text x="212" y="112" text-anchor="middle" fill="#00d4aa" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" letter-spacing="1">${safeCat}</text>
   <text x="72" y="210" fill="#f1f5f9" font-family="system-ui,Segoe UI,sans-serif" font-size="44" font-weight="800">${titleTspans}</text>
   <line x1="72" y1="450" x2="540" y2="450" stroke="url(#accentGrad)" stroke-width="4" stroke-linecap="round"/>
-  <text x="72" y="510" fill="#94a3b8" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="600">${safeBrand} Plain-English News Brief &bull; ${escapeHtml(pubDate)}</text>
+  <text x="72" y="510" fill="#94a3b8" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="600">${safeBrand} Plain-English News Brief &#x2022; ${escapeHtml(pubDate)}</text>
 </svg>`;
 }
 
