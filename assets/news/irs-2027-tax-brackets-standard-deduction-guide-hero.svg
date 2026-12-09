@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="IRS Shares New Tax Brackets for 2027: What It Means for Your Paycheck">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080c10"/>
+      <stop offset="60%" stop-color="#0f1923"/>
+      <stop offset="100%" stop-color="#092424"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00d4aa"/>
+      <stop offset="100%" stop-color="#0098ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="#1b2a38" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="126" x2="1200" y2="126"/><line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/><line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="200" y1="0" x2="200" y2="630"/><line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/><line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+  <rect x="48" y="48" width="1104" height="534" rx="22" fill="#0d141c" fill-opacity="0.72" stroke="#1f3547" stroke-width="2"/>
+  <path d="M 850 470 L 920 420 L 980 440 L 1060 330 L 1110 290" fill="none" stroke="url(#accentGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1110" cy="290" r="9" fill="#00d4aa"/>
+  <rect x="72" y="88" width="280" height="36" rx="18" fill="#00d4aa" fill-opacity="0.14" stroke="#00d4aa" stroke-opacity="0.5"/>
+  <text x="212" y="112" text-anchor="middle" fill="#00d4aa" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" letter-spacing="1">TAX &amp; IRS</text>
+  <text x="72" y="210" fill="#f1f5f9" font-family="system-ui,Segoe UI,sans-serif" font-size="44" font-weight="800"><tspan x="72" dy="0">IRS Shares New Tax Brackets for</tspan><tspan x="72" dy="54">2027: What It Means for Your</tspan><tspan x="72" dy="54">Paycheck</tspan></text>
+  <line x1="72" y1="450" x2="540" y2="450" stroke="url(#accentGrad)" stroke-width="4" stroke-linecap="round"/>
+  <text x="72" y="510" fill="#94a3b8" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="600">Finmatrix Plain-English News Brief &#x2022; 2026-12-09</text>
+</svg>

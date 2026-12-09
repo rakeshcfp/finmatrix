@@ -1485,6 +1485,22 @@
           <div id="studioPreviewMeta" style="font-size:0.8rem;color:var(--text-muted);margin-block-end:14px;"></div>
           <div id="studioPreviewBody"></div>
         </div>
+        <div id="studioCustomImagesBox" class="step-card" style="margin-block-end:14px;padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-block-end:8px;">
+            <div>
+              <strong style="font-size:0.9rem;">🖼️ Custom Article Images (Max 3 — Optional)</strong>
+              <div id="studioImagesHint" style="font-size:0.78rem;color:var(--text-muted);">
+                Upload up to 3 images (PNG/JPG/WEBP) before or after generating. If none are uploaded, an automatic cover illustration is rendered on publish.
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="file" id="studioCustomImagesInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+              <button type="button" class="pill-btn" id="btnPickStudioImages">📁 Upload Images (0/3)</button>
+              <button type="button" class="pill-btn" id="btnClearStudioImages" hidden>🗑️ Clear All</button>
+            </div>
+          </div>
+          <div id="studioCustomImagesPreview" style="display:flex;gap:12px;flex-wrap:wrap;"></div>
+        </div>
         <div class="studio-grid" id="studioEditorPane">
           <div style="display:grid;gap:12px;">
             <div class="fm-field"><label for="studioHeadline">SEO Headline</label><input id="studioHeadline" class="fm-input" placeholder="Select or generate an article from an approved topic..."></div>
@@ -1776,7 +1792,7 @@
 </dialog>
 
 <script type="application/json" id="finmatrix-live-data">
-{"generatedAt":"2026-12-09T14:07:47.259Z","metrics":{"calculatorsCount":24,"articlesCount":7,"toolkitsCount":4,"downloadFilesCount":8,"totalCsvRows":1866,"uniqueKeywords":1860,"csvFilesCount":5},"calculators":[{"id":"payment-calculator","name":"Payment Calculator","category":"loans","badge":"🔥 74K Search Winner","url":"/calculators/payment-calculator.html"},{"id":"debt-elimination-planner","name":"Debt Avalanche vs Snowball","category":"debt","badge":"🔥 Flagship Tool","url":"/calculators/debt-elimination-planner.html"},{"id":"paycheck-calculator","name":"Paycheck Take-Home Pay","category":"income-tax","badge":"2026 Tax Rules","url":"/calculators/paycheck-calculator.html"},{"id":"mortgage-calculator","name":"Mortgage Payment","category":"housing","badge":"PITI & Amortization","url":"/calculators/mortgage-calculator.html"},{"id":"compound-interest-calculator","name":"Compound Interest","category":"savings-investing","badge":"Wealth Multiplier","url":"/calculators/compound-interest-calculator.html"},{"id":"credit-card-payoff-calculator","name":"Credit Card Payoff","category":"debt","badge":"Interest Buster","url":"/calculators/credit-card-payoff-calculator.html"},{"id":"refinance-break-even-calculator","name":"Refinance Break-Even","category":"housing","badge":"Break-Even Math","url":"/calculators/refinance-break-even-calculator.html"},{"id":"rent-vs-buy-calculator","name":"Rent vs Buy","category":"housing","badge":"Opportunity Cost","url":"/calculators/rent-vs-buy-calculator.html"},{"id":"roth-vs-traditional-ira-calculator","name":"Roth vs Traditional IRA","category":"savings-investing","badge":"2026 Limits ($7,500)","url":"/calculators/roth-vs-traditional-ira-calculator.html"},{"id":"401k-calculator","name":"401(k) Growth & Match","category":"savings-investing","badge":"2026 Limits ($24,500)","url":"/calculators/401k-calculator.html"},{"id":"hysa-vs-cd-calculator","name":"HYSA vs CD","category":"savings-investing","badge":"Cash Allocation","url":"/calculators/hysa-vs-cd-calculator.html"},{"id":"self-employed-tax-calculator","name":"1099 Self-Employed Tax","category":"income-tax","badge":"1099 vs W-2","url":"/calculators/self-employed-tax-calculator.html"},{"id":"bonus-tax-calculator","name":"Bonus & Overtime Tax","category":"income-tax","badge":"Supplemental Pay","url":"/calculators/bonus-tax-calculator.html"},{"id":"hourly-to-salary-calculator","name":"Hourly to Salary","category":"income-tax","badge":"Wage Converter","url":"/calculators/hourly-to-salary-calculator.html"},{"id":"home-affordability-calculator","name":"Home Affordability","category":"housing","badge":"28/36 Rule","url":"/calculators/home-affordability-calculator.html"},{"id":"debt-to-income-calculator","name":"Debt-to-Income (DTI)","category":"loans","badge":"Lending Benchmark","url":"/calculators/debt-to-income-calculator.html"},{"id":"auto-loan-calculator","name":"Auto Loan & Trade-In","category":"loans","badge":"Sales Tax & Equity","url":"/calculators/auto-loan-calculator.html"},{"id":"student-loan-calculator","name":"Student Loan Payoff","category":"loans","badge":"Interest Accelerator","url":"/calculators/student-loan-calculator.html"},{"id":"loan-calculator","name":"Personal Loan Payment","category":"loans","badge":"Fixed Rate","url":"/calculators/loan-calculator.html"},{"id":"fire-calculator","name":"FIRE Early Retirement","category":"savings-investing","badge":"Rule of 25","url":"/calculators/fire-calculator.html"},{"id":"retirement-calculator","name":"Retirement Nest Egg","category":"savings-investing","badge":"4% Trinity Rule","url":"/calculators/retirement-calculator.html"},{"id":"emergency-fund-calculator","name":"Emergency Fund","category":"savings-investing","badge":"Safety Net","url":"/calculators/emergency-fund-calculator.html"},{"id":"college-savings-calculator","name":"529 College Savings","category":"savings-investing","badge":"529 Growth","url":"/calculators/college-savings-calculator.html"},{"id":"time-value-of-money-calculator","name":"Time Value of Money","category":"savings-investing","badge":"FV / PV Engine","url":"/calculators/time-value-of-money-calculator.html"}],"articles":[{"slug":"amortization-schedule.html","title":"Amortization Schedule: Step-by-Step Guide &amp; Calculator (2026)","url":"/articles/amortization-schedule.html","isRedirect":false},{"slug":"debt-snowball-vs-avalanche-calculator.html","title":"Debt Snowball vs Avalanche Calculator &amp; Payoff Guide (2026)","url":"/articles/debt-snowball-vs-avalanche-calculator.html","isRedirect":false},{"slug":"december-2026-social-security-ssi-payment-schedule.html","title":"December 2026 Social Security &amp; SSI Payment Dates Schedule","url":"/articles/december-2026-social-security-ssi-payment-schedule.html","isRedirect":false},{"slug":"figure-compound-interest-calculator.html","title":"Figure Compound Interest Calculator (2026 Guide &amp; Calculator)","url":"/articles/figure-compound-interest-calculator.html","isRedirect":false},{"slug":"mortgage-rates-remain-high-homebuying-guide.html","title":"High Mortgage Rates: Is Now a Good Time to Buy a House?","url":"/articles/mortgage-rates-remain-high-homebuying-guide.html","isRedirect":false},{"slug":"payment-calculator-with-interest.html","title":"Payment Calculator With Interest (2026 Guide &amp; Calculator)","url":"/articles/payment-calculator-with-interest.html","isRedirect":false},{"slug":"payment-calculator.html","title":"Payment Calculator: Monthly Loan, Car &amp; Mortgage Estimator (2026)","url":"/articles/payment-calculator.html","isRedirect":false}],"toolkits":[{"id":"debt-snowball-avalanche-toolkit","title":"Debt Snowball vs. Avalanche Payoff Toolkit & Automated Spreadsheet","badge":"FREE SPREADSHEET & WORKBOOK","category":"Snowball & Avalanche","pdfUrl":"/downloads/Debt-Snowball-vs-Avalanche-Payoff-Toolkit.pdf","excelUrl":"/downloads/Debt-Snowball-vs-Avalanche-Payoff-Tracker.xlsx"},{"id":"emergency-fund-cushion-blueprint","title":"The 3-to-6 Month Liquid Emergency Cushion Blueprint","badge":"FREE LIQUIDITY BLUEPRINT","category":"Savings & Investing","pdfUrl":"/downloads/Emergency-Fund-Blueprint-2026.pdf","excelUrl":"/downloads/Emergency-Fund-Blueprint-2026.xlsx"},{"id":"retirement-longevity-matrix","title":"The 4% Rule & Retirement Longevity Distribution Matrix","badge":"FREE RETIREMENT TOOLKIT","category":"Retirement & Drawdown","pdfUrl":"/downloads/Retirement-Longevity-Matrix-2026.pdf","excelUrl":"/downloads/Retirement-Longevity-Matrix-2026.xlsx"},{"id":"mortgage-amortization-accelerator","title":"Mortgage Amortization & Early Payoff Accelerator Guide","badge":"FREE MORTGAGE GUIDE","category":"Mortgage & Refinancing","pdfUrl":"/downloads/Mortgage-Amortization-Accelerator-2026.pdf","excelUrl":"/downloads/Mortgage-Amortization-Accelerator-2026.xlsx"}],"keywordQueue":[{"keyword":"how long will my money last","kd":0,"volume":12100,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"how long will my money last calculator","kd":0,"volume":6600,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"401k early withdrawal calculator","kd":0,"volume":2900,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"required minimum distribution calculator finra","kd":0,"volume":2400,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"early withdrawal penalty calculator","kd":0,"volume":1900,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"harland clarke chk orders","kd":0,"volume":1900,"intent":"Informational","topic":"Personal Finance","source":"CERTIFICATE-OD-DEPOSITS-CD_saved-keywords_2026-11-08.csv"},{"keyword":"what is 401 k plans","kd":0,"volume":880,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"4 percent rule calculator","kd":0,"volume":590,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"how long will my savings last calculator","kd":1,"volume":3600,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"difference between roth ira and 401k","kd":1,"volume":2900,"intent":"Commercial,Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"fv annuity calculator","kd":1,"volume":590,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"insurance car calculator","kd":1,"volume":590,"intent":"Commercial","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"chase cd account rates","kd":2,"volume":5400,"intent":"Informational,Navigational","topic":"Personal Finance","source":"CERTIFICATE-OD-DEPOSITS-CD_saved-keywords_2026-11-08.csv"},{"keyword":"free loan calculator","kd":2,"volume":3600,"intent":"Informational","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"monthly loan payment calculator","kd":2,"volume":3600,"intent":"Commercial","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"$300 credit card limit no deposit","kd":2,"volume":2900,"intent":"Informational","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"max 401 k contribution 2026","kd":2,"volume":1300,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"contribution limits 2026","kd":2,"volume":720,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"}]}
+{"generatedAt":"2026-12-09T14:28:04.198Z","metrics":{"calculatorsCount":25,"articlesCount":8,"toolkitsCount":4,"downloadFilesCount":8,"totalCsvRows":1866,"uniqueKeywords":1860,"csvFilesCount":5},"calculators":[{"id":"payment-calculator","name":"Payment Calculator","category":"loans","badge":"🔥 74K Search Winner","url":"/calculators/payment-calculator.html"},{"id":"debt-elimination-planner","name":"Debt Avalanche vs Snowball","category":"debt","badge":"🔥 Flagship Tool","url":"/calculators/debt-elimination-planner.html"},{"id":"paycheck-calculator","name":"Paycheck Take-Home Pay","category":"income-tax","badge":"2026 Tax Rules","url":"/calculators/paycheck-calculator.html"},{"id":"mortgage-calculator","name":"Mortgage Payment","category":"housing","badge":"PITI & Amortization","url":"/calculators/mortgage-calculator.html"},{"id":"compound-interest-calculator","name":"Compound Interest","category":"savings-investing","badge":"Wealth Multiplier","url":"/calculators/compound-interest-calculator.html"},{"id":"credit-card-payoff-calculator","name":"Credit Card Payoff","category":"debt","badge":"Interest Buster","url":"/calculators/credit-card-payoff-calculator.html"},{"id":"refinance-break-even-calculator","name":"Refinance Break-Even","category":"housing","badge":"Break-Even Math","url":"/calculators/refinance-break-even-calculator.html"},{"id":"rent-vs-buy-calculator","name":"Rent vs Buy","category":"housing","badge":"Opportunity Cost","url":"/calculators/rent-vs-buy-calculator.html"},{"id":"roth-vs-traditional-ira-calculator","name":"Roth vs Traditional IRA","category":"savings-investing","badge":"2026 Limits ($7,500)","url":"/calculators/roth-vs-traditional-ira-calculator.html"},{"id":"401k-calculator","name":"401(k) Growth & Match","category":"savings-investing","badge":"2026 Limits ($24,500)","url":"/calculators/401k-calculator.html"},{"id":"hysa-vs-cd-calculator","name":"HYSA vs CD","category":"savings-investing","badge":"Cash Allocation","url":"/calculators/hysa-vs-cd-calculator.html"},{"id":"self-employed-tax-calculator","name":"1099 Self-Employed Tax","category":"income-tax","badge":"1099 vs W-2","url":"/calculators/self-employed-tax-calculator.html"},{"id":"bonus-tax-calculator","name":"Bonus & Overtime Tax","category":"income-tax","badge":"Supplemental Pay","url":"/calculators/bonus-tax-calculator.html"},{"id":"hourly-to-salary-calculator","name":"Hourly to Salary","category":"income-tax","badge":"Wage Converter","url":"/calculators/hourly-to-salary-calculator.html"},{"id":"home-affordability-calculator","name":"Home Affordability","category":"housing","badge":"28/36 Rule","url":"/calculators/home-affordability-calculator.html"},{"id":"debt-to-income-calculator","name":"Debt-to-Income (DTI)","category":"loans","badge":"Lending Benchmark","url":"/calculators/debt-to-income-calculator.html"},{"id":"auto-loan-calculator","name":"Auto Loan & Trade-In","category":"loans","badge":"Sales Tax & Equity","url":"/calculators/auto-loan-calculator.html"},{"id":"student-loan-calculator","name":"Student Loan Payoff","category":"loans","badge":"Interest Accelerator","url":"/calculators/student-loan-calculator.html"},{"id":"loan-calculator","name":"Personal Loan Payment","category":"loans","badge":"Fixed Rate","url":"/calculators/loan-calculator.html"},{"id":"fire-calculator","name":"FIRE Early Retirement","category":"savings-investing","badge":"Rule of 25","url":"/calculators/fire-calculator.html"},{"id":"retirement-calculator","name":"Retirement Nest Egg","category":"savings-investing","badge":"4% Trinity Rule","url":"/calculators/retirement-calculator.html"},{"id":"emergency-fund-calculator","name":"Emergency Fund","category":"savings-investing","badge":"Safety Net","url":"/calculators/emergency-fund-calculator.html"},{"id":"college-savings-calculator","name":"529 College Savings","category":"savings-investing","badge":"529 Growth","url":"/calculators/college-savings-calculator.html"},{"id":"time-value-of-money-calculator","name":"Time Value of Money","category":"savings-investing","badge":"FV / PV Engine","url":"/calculators/time-value-of-money-calculator.html"},{"id":"irs-urges-taxpayers-to-prepare-now-for-calculator","name":"2027 Tax Estimator","category":"income-tax","badge":"2027 Breakout Tool","url":"/calculators/irs-urges-taxpayers-to-prepare-now-for-calculator.html"}],"articles":[{"slug":"amortization-schedule.html","title":"Amortization Schedule: Step-by-Step Guide &amp; Calculator (2026)","url":"/articles/amortization-schedule.html","isRedirect":false},{"slug":"debt-snowball-vs-avalanche-calculator.html","title":"Debt Snowball vs Avalanche Calculator &amp; Payoff Guide (2026)","url":"/articles/debt-snowball-vs-avalanche-calculator.html","isRedirect":false},{"slug":"december-2026-social-security-ssi-payment-schedule.html","title":"December 2026 Social Security &amp; SSI Payment Dates Schedule","url":"/articles/december-2026-social-security-ssi-payment-schedule.html","isRedirect":false},{"slug":"figure-compound-interest-calculator.html","title":"Figure Compound Interest Calculator (2026 Guide &amp; Calculator)","url":"/articles/figure-compound-interest-calculator.html","isRedirect":false},{"slug":"irs-2027-tax-brackets-standard-deduction-guide.html","title":"2027 IRS Tax Brackets &amp; Standard Deduction: Plain English Guide","url":"/articles/irs-2027-tax-brackets-standard-deduction-guide.html","isRedirect":false},{"slug":"mortgage-rates-remain-high-homebuying-guide.html","title":"High Mortgage Rates: Is Now a Good Time to Buy a House?","url":"/articles/mortgage-rates-remain-high-homebuying-guide.html","isRedirect":false},{"slug":"payment-calculator-with-interest.html","title":"Payment Calculator With Interest (2026 Guide &amp; Calculator)","url":"/articles/payment-calculator-with-interest.html","isRedirect":false},{"slug":"payment-calculator.html","title":"Payment Calculator: Monthly Loan, Car &amp; Mortgage Estimator (2026)","url":"/articles/payment-calculator.html","isRedirect":false}],"toolkits":[{"id":"debt-snowball-avalanche-toolkit","title":"Debt Snowball vs. Avalanche Payoff Toolkit & Automated Spreadsheet","badge":"FREE SPREADSHEET & WORKBOOK","category":"Snowball & Avalanche","pdfUrl":"/downloads/Debt-Snowball-vs-Avalanche-Payoff-Toolkit.pdf","excelUrl":"/downloads/Debt-Snowball-vs-Avalanche-Payoff-Tracker.xlsx"},{"id":"emergency-fund-cushion-blueprint","title":"The 3-to-6 Month Liquid Emergency Cushion Blueprint","badge":"FREE LIQUIDITY BLUEPRINT","category":"Savings & Investing","pdfUrl":"/downloads/Emergency-Fund-Blueprint-2026.pdf","excelUrl":"/downloads/Emergency-Fund-Blueprint-2026.xlsx"},{"id":"retirement-longevity-matrix","title":"The 4% Rule & Retirement Longevity Distribution Matrix","badge":"FREE RETIREMENT TOOLKIT","category":"Retirement & Drawdown","pdfUrl":"/downloads/Retirement-Longevity-Matrix-2026.pdf","excelUrl":"/downloads/Retirement-Longevity-Matrix-2026.xlsx"},{"id":"mortgage-amortization-accelerator","title":"Mortgage Amortization & Early Payoff Accelerator Guide","badge":"FREE MORTGAGE GUIDE","category":"Mortgage & Refinancing","pdfUrl":"/downloads/Mortgage-Amortization-Accelerator-2026.pdf","excelUrl":"/downloads/Mortgage-Amortization-Accelerator-2026.xlsx"}],"keywordQueue":[{"keyword":"how long will my money last","kd":0,"volume":12100,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"how long will my money last calculator","kd":0,"volume":6600,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"401k early withdrawal calculator","kd":0,"volume":2900,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"required minimum distribution calculator finra","kd":0,"volume":2400,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"early withdrawal penalty calculator","kd":0,"volume":1900,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"harland clarke chk orders","kd":0,"volume":1900,"intent":"Informational","topic":"Personal Finance","source":"CERTIFICATE-OD-DEPOSITS-CD_saved-keywords_2026-11-08.csv"},{"keyword":"what is 401 k plans","kd":0,"volume":880,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"4 percent rule calculator","kd":0,"volume":590,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"how long will my savings last calculator","kd":1,"volume":3600,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"difference between roth ira and 401k","kd":1,"volume":2900,"intent":"Commercial,Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"fv annuity calculator","kd":1,"volume":590,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"insurance car calculator","kd":1,"volume":590,"intent":"Commercial","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"chase cd account rates","kd":2,"volume":5400,"intent":"Informational,Navigational","topic":"Personal Finance","source":"CERTIFICATE-OD-DEPOSITS-CD_saved-keywords_2026-11-08.csv"},{"keyword":"free loan calculator","kd":2,"volume":3600,"intent":"Informational","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"monthly loan payment calculator","kd":2,"volume":3600,"intent":"Commercial","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"$300 credit card limit no deposit","kd":2,"volume":2900,"intent":"Informational","topic":"Personal Finance","source":"credit-card_saved-keywords_2026-11-06.csv"},{"keyword":"max 401 k contribution 2026","kd":2,"volume":1300,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"},{"keyword":"contribution limits 2026","kd":2,"volume":720,"intent":"Informational","topic":"Personal Finance","source":"401k-growth-calculator_saved-keywords_2026-11-08.csv"}]}
 </script>
 
 <script>
@@ -3331,6 +3347,7 @@
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
+      renderStudioImagesList();
       return;
     }
 
@@ -3366,9 +3383,181 @@
     document.getElementById('studioImagePrompt').value = art.suggestedImagePrompt || '';
     document.getElementById('studioInternalLinks').value = (art.internalLinks || []).map((l) => `${l.label}: ${l.url}`).join('\n');
     document.getElementById('studioCitations').value = (art.sourceCitations || []).map((c) => `${c.sourceName} (${(c.publishedAt || '').slice(0, 10) || 'Undated'}) — ${c.url} [${c.verificationLevel || 'rss_snippet'}]`).join('\n');
+    renderStudioImagesList(art.qualityChecks?.uploadedImages || []);
 
     if (studioPreviewActive) updateStudioPreview();
   }
+
+  let pendingStudioImages = [];
+
+  function getActiveUploadedImagesList() {
+    if (!activeStudioArticleId) return pendingStudioImages;
+    const art = cachedNewsArticles.find((a) => a.id === activeStudioArticleId);
+    return Array.isArray(art?.qualityChecks?.uploadedImages) ? art.qualityChecks.uploadedImages : [];
+  }
+
+  function renderStudioImagesList(explicitList = null) {
+    const list = explicitList !== null ? explicitList : getActiveUploadedImagesList();
+    const grid = document.getElementById('studioCustomImagesPreview');
+    const pickBtn = document.getElementById('btnPickStudioImages');
+    const clearBtn = document.getElementById('btnClearStudioImages');
+    const hintEl = document.getElementById('studioImagesHint');
+    if (!grid) return;
+
+    if (pickBtn) {
+      pickBtn.textContent = `📁 Upload Images (${list.length}/3)`;
+      pickBtn.disabled = list.length >= 3;
+    }
+    if (clearBtn) clearBtn.hidden = list.length === 0;
+    if (hintEl) {
+      hintEl.textContent = list.length > 0
+        ? `Using ${list.length}/3 uploaded custom image(s). Automatic cover rendering is disabled while custom images are attached.`
+        : 'No custom images uploaded (0/3). An automatic Finmatrix cover illustration will render when published.';
+    }
+
+    grid.innerHTML = '';
+    list.forEach((img, idx) => {
+      const item = document.createElement('div');
+      item.style.cssText = 'width:190px;padding:8px;border-radius:10px;background:var(--bg3);border:1px solid var(--border-subtle);display:grid;gap:6px;';
+      const thumb = document.createElement('img');
+      thumb.src = img.dataUrl || `${img.webPath}?t=${Date.now()}`;
+      thumb.alt = `Uploaded image ${idx + 1}`;
+      thumb.style.cssText = 'width:100%;height:100px;object-fit:cover;border-radius:6px;background:var(--bg2);';
+
+      const slotTag = document.createElement('div');
+      slotTag.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;font-weight:700;color:var(--text-muted);';
+      slotTag.textContent = idx === 0 ? 'Slot 1 (Hero)' : `Slot ${idx + 1} (Inline)`;
+
+      const rmBtn = document.createElement('button');
+      rmBtn.type = 'button';
+      rmBtn.className = 'pill-btn';
+      rmBtn.style.cssText = 'padding:2px 8px;font-size:0.72rem;';
+      rmBtn.textContent = '× Remove';
+      rmBtn.addEventListener('click', async () => {
+        const nextList = list.filter((_, i) => i !== idx).map((u) => (
+          u.webPath ? { existingWebPath: u.webPath, caption: u.caption || '' } : { dataUrl: u.dataUrl, caption: u.caption || '' }
+        ));
+        if (!activeStudioArticleId) {
+          pendingStudioImages = list.filter((_, i) => i !== idx);
+          renderStudioImagesList();
+          return;
+        }
+        await syncUploadedImagesToServer(activeStudioArticleId, nextList);
+      });
+      slotTag.appendChild(rmBtn);
+
+      const capInput = document.createElement('input');
+      capInput.type = 'text';
+      capInput.className = 'fm-input';
+      capInput.style.cssText = 'padding:4px 8px;font-size:0.74rem;';
+      capInput.placeholder = 'Optional caption...';
+      capInput.value = img.caption || '';
+      capInput.addEventListener('change', async () => {
+        img.caption = capInput.value.trim();
+        if (activeStudioArticleId) {
+          const nextList = list.map((u) => (
+            u.webPath ? { existingWebPath: u.webPath, caption: u.caption || '' } : { dataUrl: u.dataUrl, caption: u.caption || '' }
+          ));
+          await syncUploadedImagesToServer(activeStudioArticleId, nextList);
+        }
+      });
+
+      item.append(thumb, slotTag, capInput);
+      grid.appendChild(item);
+    });
+  }
+
+  async function syncUploadedImagesToServer(articleId, payloadImages) {
+    const statusBox = document.getElementById('studioStatusBanner');
+    if (statusBox) {
+      statusBox.hidden = false;
+      statusBox.textContent = '⏳ Saving custom article images...';
+    }
+    const res = await newsApi('/api/news/articles/upload-images', 'POST', {
+      siteId: activeNewsSiteId,
+      articleId,
+      images: payloadImages
+    });
+    if (!res || !res.ok) {
+      if (statusBox) statusBox.textContent = `❌ Image upload failed: ${res?.error || 'Unknown error'}`;
+      return false;
+    }
+    cachedNewsArticles = res.articles || cachedNewsArticles;
+    renderStudioImagesList(res.uploadedImages || []);
+    if (statusBox) {
+      statusBox.textContent = res.uploadedImages?.length
+        ? `✅ Attached ${res.uploadedImages.length}/3 custom image(s). Automatic image rendering skipped.`
+        : '✅ Cleared custom images — automatic cover illustration will be used on publish.';
+    }
+    return true;
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error(`Failed to read ${file.name}`));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById('btnPickStudioImages').addEventListener('click', () => {
+    document.getElementById('studioCustomImagesInput').click();
+  });
+
+  document.getElementById('btnClearStudioImages').addEventListener('click', async () => {
+    if (!activeStudioArticleId) {
+      pendingStudioImages = [];
+      renderStudioImagesList();
+      return;
+    }
+    await syncUploadedImagesToServer(activeStudioArticleId, []);
+  });
+
+  document.getElementById('studioCustomImagesInput').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (!files.length) return;
+
+    const current = getActiveUploadedImagesList();
+    const statusBox = document.getElementById('studioStatusBanner');
+    if (current.length + files.length > 3) {
+      if (statusBox) {
+        statusBox.hidden = false;
+        statusBox.textContent = `⚠️ Maximum 3 images allowed per article (currently ${current.length}/3 uploaded). Remove one first.`;
+      }
+      return;
+    }
+
+    const encodedNew = [];
+    for (const f of files) {
+      if (f.size > 5 * 1024 * 1024) {
+        if (statusBox) {
+          statusBox.hidden = false;
+          statusBox.textContent = `❌ "${f.name}" is over 5 MB. Please choose smaller images.`;
+        }
+        return;
+      }
+      const dataUrl = await readFileAsDataUrl(f);
+      encodedNew.push({ dataUrl, caption: '' });
+    }
+
+    if (!activeStudioArticleId) {
+      pendingStudioImages = [...pendingStudioImages, ...encodedNew].slice(0, 3);
+      renderStudioImagesList();
+      if (statusBox) {
+        statusBox.hidden = false;
+        statusBox.textContent = `🖼️ Queued ${pendingStudioImages.length}/3 custom image(s) — will attach automatically when you generate an article.`;
+      }
+      return;
+    }
+
+    const payloadImages = [
+      ...current.map((u) => ({ existingWebPath: u.webPath, caption: u.caption || '' })),
+      ...encodedNew
+    ];
+    await syncUploadedImagesToServer(activeStudioArticleId, payloadImages);
+  });
 
   function updateStudioPreview() {
     document.getElementById('studioPreviewTitle').textContent = document.getElementById('studioHeadline').value || 'Untitled Draft';
@@ -3414,13 +3603,21 @@
       cachedNewsArticles = res.articles || [];
       cachedDiscoveryTopics = res.topics || cachedDiscoveryTopics;
       renderDiscoveryTopics();
-      loadArticleIntoStudio(res.article.id);
+      let finalArticle = res.article;
+      if (!existingArticleId && pendingStudioImages.length > 0 && finalArticle?.id) {
+        const queued = [...pendingStudioImages];
+        pendingStudioImages = [];
+        await syncUploadedImagesToServer(finalArticle.id, queued);
+        finalArticle = cachedNewsArticles.find((a) => a.id === finalArticle.id) || finalArticle;
+      }
+      loadArticleIntoStudio(finalArticle.id);
       if (res.overview) {
         document.getElementById('newsKpiGenerated').textContent = res.overview.articlesGenerated ?? 0;
         document.getElementById('newsKpiReviewSub').textContent = `${res.overview.articlesAwaitingReview ?? 0} awaiting review`;
         renderNewsRuns(res.overview.recentRuns || []);
       }
-      statusBox.textContent = `✅ Generated "${res.article.headline}" (${res.article.status}) using ${res.article.qualityChecks?.modelUsed || 'Gemini'}.`;
+      const imgCount = finalArticle.qualityChecks?.uploadedImages?.length || 0;
+      statusBox.textContent = `✅ Generated "${finalArticle.headline}" (${finalArticle.status}) using ${finalArticle.qualityChecks?.modelUsed || 'Gemini'}${imgCount ? ` + ${imgCount} custom image(s)` : ''}.`;
     } catch (err) {
       statusBox.textContent = `❌ Generation error: ${err.message}`;
     } finally {

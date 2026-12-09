@@ -229,6 +229,12 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://finmatrix.cloud/calculators/irs-urges-taxpayers-to-prepare-now-for-calculator.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://finmatrix.cloud/articles/amortization-schedule.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -257,6 +263,12 @@
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://finmatrix.cloud/articles/irs-2027-tax-brackets-standard-deduction-guide.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>https://finmatrix.cloud/articles/mortgage-rates-remain-high-homebuying-guide.html</loc>

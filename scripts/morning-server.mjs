@@ -40,7 +40,7 @@ import { runDiscoveryForSite } from './news/discovery.mjs';
 import { runDuplicateScanForSite, scoreTopicsForSite } from './news/scoring.mjs';
 import { generateDraftFromTopic, sanitizeArticleHtml } from './news/generator.mjs';
 import { runQualityValidationForArticle } from './news/quality.mjs';
-import { publishApprovedArticle, scheduleArticleForPublishing } from './news/publisher.mjs';
+import { publishApprovedArticle, scheduleArticleForPublishing, saveUploadedArticleImages } from './news/publisher.mjs';
 import {
   syncAnalyticsFromGsc,
   submitSitemapToGsc,
@@ -120,12 +120,12 @@ function runCommandAsync(cmd, args) {
   });
 }
 
-function readRequestBody(req) {
+function readRequestBody(req, maxBytes = 512 * 1024) {
   return new Promise((resolve, reject) => {
     let data = '';
     req.on('data', (chunk) => {
       data += chunk;
-      if (data.length > 512 * 1024) {
+      if (data.length > maxBytes) {
         req.destroy();
         reject(new Error('Payload too large'));
       }
@@ -486,6 +486,25 @@ const server = http.createServer(async (req, res) => {
           articles: listArticlesForSite(newsDb, siteId),
           topics: listTopicsForSite(newsDb, siteId),
           overview: getNewsOverviewStats(newsDb, siteId)
+        });
+        return;
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/news/articles/upload-images') {
+        const body = await readRequestBody(req, 20 * 1024 * 1024);
+        const siteId = Number(body.siteId);
+        const articleId = Number(body.articleId);
+        if (!siteId || !articleId) throw new Error('siteId and articleId are required.');
+        const upRes = saveUploadedArticleImages({
+          db: newsDb,
+          siteId,
+          articleId,
+          images: Array.isArray(body.images) ? body.images : []
+        });
+        sendJson(res, 200, {
+          ok: true,
+          ...upRes,
+          articles: listArticlesForSite(newsDb, siteId)
         });
         return;
       }

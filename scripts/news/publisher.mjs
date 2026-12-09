@@ -14,6 +14,7 @@ import {
   getArticleById,
   getTopicById,
   listArticlesForSite,
+  upsertNewsArticle,
   getDecryptedCredential,
   getOrCreatePublishingJob,
   updatePublishingJobResult,
@@ -188,10 +189,12 @@ function matchRelatedCalculatorCards({ headline = '', slug = '', category = '' }
   return matches;
 }
 
-function withAssetVersion(webPath) {
+function withAssetVersion(webPath, overrideDir = null) {
   if (!webPath) return webPath;
   const clean = String(webPath).split('?')[0];
-  const abs = path.join(ROOT_DIR, clean.replace(/^\//, ''));
+  const abs = overrideDir
+    ? path.join(overrideDir, path.basename(clean))
+    : path.join(ROOT_DIR, clean.replace(/^\//, ''));
   try {
     const ver = Math.floor(fs.statSync(abs).mtimeMs).toString(36);
     return `${clean}?v=${ver}`;
@@ -200,12 +203,163 @@ function withAssetVersion(webPath) {
   }
 }
 
-function resolveArticleVisuals({ site, article, topic, pubDate, writeAssets = false }) {
+const MAX_UPLOADED_ARTICLE_IMAGES = 3;
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+function detectImageTypeFromBuffer(buf) {
+  if (!buf || buf.length < 12) return null;
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return 'png';
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpg';
+  if (buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP') return 'webp';
+  return null;
+}
+
+export function saveUploadedArticleImages({
+  db,
+  siteId,
+  articleId,
+  images = [],
+  newsImgDir = null
+}) {
+  const sid = Number(siteId);
+  const aid = Number(articleId);
+  const article = getArticleById(db, sid, aid);
+  if (!article) {
+    const err = new Error(`Article ${aid} not found for site ${sid}.`);
+    err.statusCode = 404;
+    throw err;
+  }
+
+  if (!Array.isArray(images)) {
+    const err = new Error('images must be an array.');
+    err.statusCode = 400;
+    throw err;
+  }
+  if (images.length > MAX_UPLOADED_ARTICLE_IMAGES) {
+    const err = new Error(`Maximum ${MAX_UPLOADED_ARTICLE_IMAGES} custom images allowed per article.`);
+    err.statusCode = 400;
+    throw err;
+  }
+
+  const targetDir = newsImgDir || path.join(ROOT_DIR, 'assets', 'news');
+  if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
+  const safeSlug = String(article.slug || `article-${article.id}`).replace(/[^a-z0-9-]/gi, '-');
+
+  const staged = [];
+  for (let i = 0; i < images.length; i++) {
+    const item = images[i] || {};
+    const caption = String(item.caption || '').trim().slice(0, 220);
+
+    if (item.existingWebPath && !item.dataUrl) {
+      const cleanRel = String(item.existingWebPath).split('?')[0];
+      const existingAbs = path.join(ROOT_DIR, cleanRel.replace(/^\//, ''));
+      if (fs.existsSync(existingAbs)) {
+        const ext = path.extname(existingAbs).replace('.', '').toLowerCase() || 'png';
+        staged.push({ buf: fs.readFileSync(existingAbs), ext, caption });
+        continue;
+      }
+    }
+
+    const rawDataUrl = String(item.dataUrl || '').trim();
+    const match = rawDataUrl.match(/^data:image\/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=\r\n]+)$/i);
+    if (!match) {
+      const err = new Error(`Image #${i + 1} must be a valid PNG, JPG, or WEBP data URL.`);
+      err.statusCode = 400;
+      throw err;
+    }
+
+    const buf = Buffer.from(match[2], 'base64');
+    if (!buf.length || buf.length > MAX_IMAGE_BYTES) {
+      const err = new Error(`Image #${i + 1} exceeds 5 MB size limit or is empty.`);
+      err.statusCode = 400;
+      throw err;
+    }
+
+    const verifiedExt = detectImageTypeFromBuffer(buf);
+    if (!verifiedExt) {
+      const err = new Error(`Image #${i + 1} failed binary image signature verification (PNG/JPG/WEBP only).`);
+      err.statusCode = 400;
+      throw err;
+    }
+
+    staged.push({ buf, ext: verifiedExt, caption });
+  }
+
+  // Clean previous custom uploads & stale auto SVG for this slug before writing active slots 1..3
+  for (const fname of fs.readdirSync(targetDir)) {
+    if (fname.startsWith(`${safeSlug}-custom-`)) {
+      try { fs.unlinkSync(path.join(targetDir, fname)); } catch {}
+    }
+  }
+  if (staged.length > 0) {
+    const autoSvg = path.join(targetDir, `${safeSlug}-hero.svg`);
+    if (fs.existsSync(autoSvg)) {
+      try { fs.unlinkSync(autoSvg); } catch {}
+    }
+  }
+
+  const savedImages = [];
+  for (let i = 0; i < staged.length; i++) {
+    const slot = staged[i];
+    const fileName = `${safeSlug}-custom-${i + 1}.${slot.ext}`;
+    fs.writeFileSync(path.join(targetDir, fileName), slot.buf);
+    savedImages.push({
+      webPath: `/assets/news/${fileName}`,
+      caption: slot.caption
+    });
+  }
+
+  const updated = upsertNewsArticle(db, sid, {
+    ...article,
+    id: article.id,
+    qualityChecks: {
+      ...(article.qualityChecks || {}),
+      uploadedImages: savedImages
+    }
+  });
+
+  return { article: updated, uploadedImages: savedImages };
+}
+
+function resolveArticleVisuals({ site, article, topic, pubDate, writeAssets = false, newsImgDirOverride = null }) {
   const safeSlug = String(article.slug || `article-${article.id}`).replace(/[^a-z0-9-]/gi, '-');
   const categoryLabel = topic?.category || 'Personal Finance';
-  const newsImgDir = path.join(ROOT_DIR, 'assets', 'news');
+  const newsImgDir = newsImgDirOverride || path.join(ROOT_DIR, 'assets', 'news');
 
-  // Prefer high-resolution PNG/JPG illustrations if present in assets/news/
+  const relatedCalcCards = matchRelatedCalculatorCards({
+    headline: article.headline,
+    slug: safeSlug,
+    category: categoryLabel
+  });
+
+  // 1. User-uploaded custom images (max 3) always take priority and bypass automatic image rendering
+  const rawUploaded = Array.isArray(article.qualityChecks?.uploadedImages)
+    ? article.qualityChecks.uploadedImages.slice(0, MAX_UPLOADED_ARTICLE_IMAGES)
+    : [];
+  const validUploaded = rawUploaded.filter((u) => {
+    if (!u?.webPath) return false;
+    const fname = path.basename(String(u.webPath).split('?')[0]);
+    const checkPath = newsImgDirOverride
+      ? path.join(newsImgDirOverride, fname)
+      : path.join(ROOT_DIR, String(u.webPath).split('?')[0].replace(/^\//, ''));
+    return fs.existsSync(checkPath);
+  });
+
+  if (validUploaded.length > 0) {
+    return {
+      heroWebPath: withAssetVersion(validUploaded[0].webPath, newsImgDirOverride),
+      heroCaption: validUploaded[0].caption || '',
+      secondaryWebPath: validUploaded[1] ? withAssetVersion(validUploaded[1].webPath, newsImgDirOverride) : null,
+      secondaryCaption: validUploaded[1]?.caption || '',
+      tertiaryWebPath: validUploaded[2] ? withAssetVersion(validUploaded[2].webPath, newsImgDirOverride) : null,
+      tertiaryCaption: validUploaded[2]?.caption || '',
+      hasCustomUploads: true,
+      relatedCalcCards,
+      categoryLabel
+    };
+  }
+
+  // 2. Fallback: existing PNG/JPG custom files in assets/news/, otherwise auto-render SVG only when no user image was uploaded
   const heroExts = [`${safeSlug}-hero.png`, `${safeSlug}.png`, `${safeSlug}-hero.jpg`, `${safeSlug}.webp`];
   let heroPath = heroExts.map((f) => path.join(newsImgDir, f)).find((p) => fs.existsSync(p));
   let heroWebPath = heroPath ? `/assets/news/${path.basename(heroPath)}` : null;
@@ -227,12 +381,6 @@ function resolveArticleVisuals({ site, article, topic, pubDate, writeAssets = fa
   const secondaryPath = secondaryFiles.map((f) => path.join(newsImgDir, f)).find((p) => fs.existsSync(p));
   const secondaryWebPath = secondaryPath ? `/assets/news/${path.basename(secondaryPath)}` : null;
 
-  const relatedCalcCards = matchRelatedCalculatorCards({
-    headline: article.headline,
-    slug: safeSlug,
-    category: categoryLabel
-  });
-
   if (!heroWebPath && relatedCalcCards.length && relatedCalcCards[0].ogFallback) {
     const ogRel = relatedCalcCards[0].ogFallback.replace(/^\//, '');
     if (fs.existsSync(path.join(ROOT_DIR, ogRel))) {
@@ -241,8 +389,13 @@ function resolveArticleVisuals({ site, article, topic, pubDate, writeAssets = fa
   }
 
   return {
-    heroWebPath: withAssetVersion(heroWebPath || '/assets/og/articles.png'),
-    secondaryWebPath: withAssetVersion(secondaryWebPath),
+    heroWebPath: withAssetVersion(heroWebPath || '/assets/og/articles.png', newsImgDirOverride),
+    heroCaption: '',
+    secondaryWebPath: withAssetVersion(secondaryWebPath, newsImgDirOverride),
+    secondaryCaption: '',
+    tertiaryWebPath: null,
+    tertiaryCaption: '',
+    hasCustomUploads: false,
     relatedCalcCards,
     categoryLabel
   };
@@ -282,11 +435,11 @@ function buildSectionIdsAndToc(rawBodyHtml) {
   return { enhancedHtml, tocItems };
 }
 
-function buildStaticNewsArticleHtml({ site, article, topic = null, payload, writeAssets = false }) {
+function buildStaticNewsArticleHtml({ site, article, topic = null, payload, writeAssets = false, newsImgDir = null }) {
   const pubDate = (article.publishedAt || new Date().toISOString()).slice(0, 10);
   const modDate = (article.updatedAt || article.publishedAt || new Date().toISOString()).slice(0, 10);
   const canonical = payload.canonicalUrl || `${site.websiteUrl.replace(/\/$/, '')}/articles/${article.slug}.html`;
-  const visuals = resolveArticleVisuals({ site, article, topic, pubDate, writeAssets });
+  const visuals = resolveArticleVisuals({ site, article, topic, pubDate, writeAssets, newsImgDirOverride: newsImgDir });
   const domain = site.websiteUrl.replace(/\/$/, '');
   const fullCoverUrl = `${domain}${visuals.heroWebPath}`;
 
@@ -299,7 +452,7 @@ function buildStaticNewsArticleHtml({ site, article, topic = null, payload, writ
   );
   const { enhancedHtml, tocItems } = buildSectionIdsAndToc(sanitizedBody);
 
-  const rawCaption = String(article.suggestedImagePrompt || '').trim();
+  const rawCaption = String(visuals.heroCaption || article.suggestedImagePrompt || '').trim();
   const safeCaption = (!rawCaption || /^https?:\/\//i.test(rawCaption))
     ? `${article.headline} — Plain-English U.S. Personal Finance Illustration`
     : rawCaption;
@@ -311,8 +464,15 @@ function buildStaticNewsArticleHtml({ site, article, topic = null, payload, writ
 
   const secondaryFigureHtml = visuals.secondaryWebPath
     ? `<figure class="news-figure">
-        <img src="${escapeHtml(visuals.secondaryWebPath)}" alt="Everyday household budgeting visual for ${escapeHtml(article.headline)}" decoding="async" />
-        <figcaption>Practical budgeting &amp; planning takeaways for everyday U.S. households.</figcaption>
+        <img src="${escapeHtml(visuals.secondaryWebPath)}" alt="${escapeHtml(visuals.secondaryCaption || `Visual breakdown for ${article.headline}`)}" decoding="async" />
+        <figcaption>${escapeHtml(visuals.secondaryCaption || 'Practical budgeting & planning takeaways for everyday U.S. households.')}</figcaption>
+      </figure>`
+    : '';
+
+  const tertiaryFigureHtml = visuals.tertiaryWebPath
+    ? `<figure class="news-figure">
+        <img src="${escapeHtml(visuals.tertiaryWebPath)}" alt="${escapeHtml(visuals.tertiaryCaption || `Household summary graphic for ${article.headline}`)}" decoding="async" />
+        <figcaption>${escapeHtml(visuals.tertiaryCaption || 'Key financial comparison for U.S. readers.')}</figcaption>
       </figure>`
     : '';
 
@@ -346,6 +506,13 @@ function buildStaticNewsArticleHtml({ site, article, topic = null, payload, writ
       composedBody = composedBody.replace(/<section([^>]*)>\s*<h2>(\s*Background)/i, `${secondaryFigureHtml}\n<section$1><h2>$2`);
     } else {
       composedBody += `\n${secondaryFigureHtml}`;
+    }
+  }
+  if (tertiaryFigureHtml) {
+    if (/<h2>\s*Key Takeaways/i.test(composedBody)) {
+      composedBody = composedBody.replace(/<section([^>]*)>\s*<h2>(\s*Key Takeaways)/i, `${tertiaryFigureHtml}\n<section$1><h2>$2`);
+    } else {
+      composedBody += `\n${tertiaryFigureHtml}`;
     }
   }
   composedBody += `\n${relatedVisualCardsHtml}`;
@@ -678,14 +845,15 @@ async function publishGenericRest({ db, site, job, payload, keyPath, fetchImpl }
   };
 }
 
-async function publishFinmatrixStatic({ db, site, article, topic, payload, outputDir = null, draftsDir = null }) {
+async function publishFinmatrixStatic({ db, site, article, topic, payload, outputDir = null, draftsDir = null, newsImgDir = null }) {
   const isCustomTestOut = Boolean(outputDir || draftsDir);
   const html = buildStaticNewsArticleHtml({
     site,
     article,
     topic,
     payload,
-    writeAssets: !isCustomTestOut && payload.status === 'publish'
+    writeAssets: !isCustomTestOut && payload.status === 'publish',
+    newsImgDir
   });
   const safeSlug = String(article.slug || `article-${article.id}`).replace(/[^a-z0-9-]/gi, '-');
 
@@ -758,7 +926,8 @@ export async function publishApprovedArticle({
   keyPath,
   fetchImpl = globalThis.fetch,
   outputDir = null,
-  draftsDir = null
+  draftsDir = null,
+  newsImgDir = null
 }) {
   const sid = Number(siteId);
   const aid = Number(articleId);
@@ -833,7 +1002,7 @@ export async function publishApprovedArticle({
   };
 
   try {
-    const result = await runner({ db, site, article, topic, job, payload, keyPath, fetchImpl, outputDir, draftsDir });
+    const result = await runner({ db, site, article, topic, job, payload, keyPath, fetchImpl, outputDir, draftsDir, newsImgDir });
 
     const updatedJob = updatePublishingJobResult(db, job.id, {
       status: 'success',

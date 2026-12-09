@@ -350,6 +350,7 @@ export async function generateDraftFromTopic({
       sensitivityFlag: sensitivity.sensitivityFlag,
       sensitivityNotes: combinedNotes,
       qualityChecks: {
+        ...(existingArticle?.qualityChecks || {}),
         groundedSourceVerification: grounded.verificationNote,
         modelUsed,
         generatedAt: new Date().toISOString()
