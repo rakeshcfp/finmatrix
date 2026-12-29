@@ -3,6 +3,8 @@
   "version": "2.0.0",
   "description": "Finmatrix — Programmatic SEO Blog Engine, Financial Calculators & Lead Capture System",
   "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
     "build:blog": "node --experimental-strip-types scripts/build-blog.mjs",
     "build:sitemap": "node scripts/build-sitemap.js",
     "sync": "node scripts/sync-calculator-grids.mjs",
@@ -21,5 +23,8 @@
   "license": "MIT",
   "devDependencies": {
     "lucide-static": "^0.468.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }
