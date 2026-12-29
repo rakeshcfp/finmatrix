@@ -608,7 +608,7 @@ function buildStaticNewsArticleHtml({ site, article, topic = null, payload, writ
     <a href="/">🏠 Home</a>
     <a href="/calculators/">🧮 Calculators</a>
     <a href="/articles/" class="active">📖 Articles</a>
-    <a href="/downloads/">📥 Free Excel &amp; Downloads</a>
+    <a href="/downloads/">📥 Free Downloads</a>
     <a href="/about.html">About</a>
     <a href="/contact.html">Contact</a>
     <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">☀️ Light Mode</button>
