@@ -42,3 +42,6 @@ data/news-drafts/
 pinimages/
 config/.vault-key
 config/morning-dashboard-data.json
+.env
+.env.local
+.env.*.local

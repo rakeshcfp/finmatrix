@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 const EXCLUDED_DIRS = new Set(['.git', '.github', 'node_modules', 'workflows', 'tests', 'src', 'scripts', 'data']);
-const EXCLUDED_FILES = new Set(['package.json', 'package-lock.json', 'README.md', 'ELI5_GUIDE.md', 'PLAYBOOK.md', 'GROWTH_ROUTINE.md', 'probe-result.json', 'check-status.js', 'ftp-diagnostic.json', 'morning-dashboard.html', 'morning-dashboard-data.json', 'Launch_Morning_Dashboard.bat', '.vault-key']);
+const EXCLUDED_FILES = new Set(['package.json', 'package-lock.json', 'server.js', '.env', '.env.local', '.env.example', '.gitignore', 'README.md', 'ELI5_GUIDE.md', 'PLAYBOOK.md', 'GROWTH_ROUTINE.md', 'probe-result.json', 'check-status.js', 'ftp-diagnostic.json', 'morning-dashboard.html', 'morning-dashboard-data.json', 'Launch_Morning_Dashboard.bat', '.vault-key']);
 const EXCLUDED_EXTS = new Set(['.py', '.zip', '.bat', '.db']);
 
 async function deploy() {
