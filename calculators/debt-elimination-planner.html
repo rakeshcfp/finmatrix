@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
@@ -153,16 +153,19 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="calc-page">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Debt Elimination Planner</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Debt Elimination Planner</span></div>
+      <span class="page-hero-eyebrow">🔥 Flagship Debt Tool</span>
+      <h1>Multi-Card Debt Snowball vs Avalanche <span>Calculator</span></h1>
+      <p class="page-hero-sub">Enter your credit card and loan balances, interest rates, and monthly payoff budget to compare <strong>Debt Avalanche vs. Debt Snowball</strong> side-by-side and calculate <strong>0% APR Balance Transfer savings</strong>.</p>
+      
+    </div>
   </div>
+</header>
 
-  <div style="margin-bottom:28px;">
-    <span class="chip orange" style="margin-bottom:8px;display:inline-block;">🔥 Flagship Debt Tool</span>
-    <h1 style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:8px;">Multi-Card Debt Snowball vs Avalanche Calculator</h1>
-    <p style="color:var(--text-muted);font-size:0.95rem;">Enter your credit card and loan balances, interest rates, and monthly payoff budget to compare <strong>Debt Avalanche vs. Debt Snowball</strong> side-by-side and calculate <strong>0% APR Balance Transfer savings</strong>.</p>
-  </div>
+<div class="calc-page">
 
   <div class="calc-body">
     <!-- Inputs -->
@@ -467,7 +470,7 @@ function calculateDebtPlanner() {
   document.getElementById('res-bt-savings').textContent = `${fmtCurrency(ava.intPaid)} Saved`;
 
   renderDonutChart('debt-planner-chart', [
-    { label: 'Card #1 Balance', value: b1, color: '#00d4aa' },
+    { label: 'Card #1 Balance', value: b1, color: 'var(--accent)' },
     { label: 'Card #2 Balance', value: b2, color: '#0098ff' },
     { label: 'Card #3 Balance', value: b3, color: '#ff6b35' }
   ], 'Current Total Debt Distribution');

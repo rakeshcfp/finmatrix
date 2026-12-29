@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
@@ -153,16 +153,19 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="calc-page">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Credit Card Payoff</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Credit Card Payoff</span></div>
+      <span class="page-hero-eyebrow">Interest Buster Engine</span>
+      <h1>Credit Card Debt Payoff & 0% Balance Transfer <span>Calculator</span></h1>
+      <p class="page-hero-sub">Calculate exactly how many months it will take to eliminate your credit card debt, see how extra monthly payments save thousands in interest, and compare potential 0% APR balance transfer savings.</p>
+      
+    </div>
   </div>
+</header>
 
-  <div style="margin-bottom:28px;">
-    <span class="chip orange" style="margin-bottom:8px;display:inline-block;">Interest Buster Engine</span>
-    <h1 style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:8px;">Credit Card Debt Payoff & 0% Balance Transfer Calculator</h1>
-    <p style="color:var(--text-muted);font-size:0.95rem;">Calculate exactly how many months it will take to eliminate your credit card debt, see how extra monthly payments save thousands in interest, and compare potential 0% APR balance transfer savings.</p>
-  </div>
+<div class="calc-page">
 
   <div class="calc-body">
     <!-- Inputs -->
@@ -243,7 +246,7 @@
         </div>
       </div>
 
-      <div class="result-item" style="background:rgba(0,212,170,0.06);border:1px solid var(--accent);border-radius:8px;padding:14px;">
+      <div class="result-item" style="background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:14px;">
         <div class="result-label" style="color:var(--accent);font-weight:700;">0% APR Balance Transfer Opportunity</div>
         <div class="result-val" id="res-bt-savings" style="color:var(--accent);font-size:1.4rem;">$1,198 Net Interest Saved</div>
         <div class="result-sub" id="res-bt-sub">Moving this balance saves $1,198 in interest after paying the $150 transfer fee.</div>

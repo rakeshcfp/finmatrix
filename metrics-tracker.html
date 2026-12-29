@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 <style>
   .metric-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
   .metric-num { font-size: 2rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
@@ -45,12 +45,19 @@
   </div>
 </nav>
 
-<div class="container" style="padding:40px 20px;">
-  <div style="margin-bottom:30px;">
-    <span class="chip orange">System of Record</span>
-    <h1 style="font-family:var(--font-heading);font-size:2rem;font-weight:800;margin-top:6px;">Finmatrix Publishing & Revenue Dashboard</h1>
-    <p style="color:var(--text-muted);font-size:0.9rem;">Track published pages, SEO keywords, Google Analytics traffic, and affiliate network revenue.</p>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <span>Metrics Tracker</span></div>
+      <span class="page-hero-eyebrow">System of Record</span>
+      <h1>Finmatrix Publishing & Revenue <span>Dashboard</span></h1>
+      <p class="page-hero-sub">Track published pages, SEO keywords, Google Analytics traffic, and affiliate network revenue.</p>
+      
+    </div>
   </div>
+</header>
+
+<div class="container" style="padding:36px 20px 72px;">
 
   <!-- Key Metrics Row -->
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:32px;">

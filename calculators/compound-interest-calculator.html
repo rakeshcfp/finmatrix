@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
@@ -153,16 +153,19 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="calc-page">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Compound Interest Calculator</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Compound Interest Calculator</span></div>
+      <span class="page-hero-eyebrow">Wealth Multiplier Engine</span>
+      <h1>Compound Interest & Wealth Growth <span>Calculator</span></h1>
+      <p class="page-hero-sub">Simulate future investment wealth with monthly compounding deposits, custom compounding frequencies, and see how time accelerates compound interest over 1 to 40 years.</p>
+      
+    </div>
   </div>
+</header>
 
-  <div style="margin-bottom:28px;">
-    <span class="chip orange" style="margin-bottom:8px;display:inline-block;">Wealth Multiplier Engine</span>
-    <h1 style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:8px;">Compound Interest & Wealth Growth Calculator</h1>
-    <p style="color:var(--text-muted);font-size:0.95rem;">Simulate future investment wealth with monthly compounding deposits, custom compounding frequencies, and see how time accelerates compound interest over 1 to 40 years.</p>
-  </div>
+<div class="calc-page">
 
   <div class="calc-body">
     <!-- Inputs -->
@@ -404,7 +407,7 @@ function calculateCompoundInterest() {
 
   renderDonutChart('compound-chart', [
     { label: 'Out-of-Pocket Deposits', value: totalDeposits, color: '#0098ff' },
-    { label: 'Compound Interest Earned', value: totalInterest, color: '#00d4aa' }
+    { label: 'Compound Interest Earned', value: totalInterest, color: 'var(--accent)' }
   ], 'Portfolio Wealth Composition');
 }
 

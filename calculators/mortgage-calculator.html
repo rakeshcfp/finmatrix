@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
@@ -153,16 +153,19 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="calc-page">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Mortgage Calculator</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Mortgage Calculator</span></div>
+      <span class="page-hero-eyebrow">PITI & Amortization Engine</span>
+      <h1>Mortgage Payment & PITI Amortization <span>Calculator</span></h1>
+      <p class="page-hero-sub">Calculate your exact monthly mortgage payment including Principal, Interest, Property Taxes, Home Insurance (PITI), and PMI across 15-year and 30-year terms.</p>
+      
+    </div>
   </div>
+</header>
 
-  <div style="margin-bottom:28px;">
-    <span class="chip orange" style="margin-bottom:8px;display:inline-block;">PITI & Amortization Engine</span>
-    <h1 style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:8px;">Mortgage Payment & PITI Amortization Calculator</h1>
-    <p style="color:var(--text-muted);font-size:0.95rem;">Calculate your exact monthly mortgage payment including Principal, Interest, Property Taxes, Home Insurance (PITI), and PMI across 15-year and 30-year terms.</p>
-  </div>
+<div class="calc-page">
 
   <div class="calc-body">
     <!-- Inputs -->
@@ -426,7 +429,7 @@ function calculateMortgage() {
   document.getElementById('res-total-cost').textContent = `Total Mortgage Cost: ${fmtCurrency(totalCost)}`;
 
   renderDonutChart('mortgage-chart', [
-    { label: 'Principal & Interest', value: monthlyPI, color: '#00d4aa' },
+    { label: 'Principal & Interest', value: monthlyPI, color: 'var(--accent)' },
     { label: 'Property Taxes', value: monthlyTax, color: '#0098ff' },
     { label: 'Homeowners Ins.', value: monthlyIns, color: '#ff6b35' },
     { label: 'PMI Escrow', value: monthlyPmi, color: '#ffd166' }

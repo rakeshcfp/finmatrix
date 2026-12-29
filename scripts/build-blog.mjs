@@ -179,8 +179,8 @@ function generateArticleHtml(article) {
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Master & Blog Stylesheets -->
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
-<link rel="stylesheet" href="/css/blog.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
+<link rel="stylesheet" href="/css/blog.css?v=20261230_4">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="article">
@@ -227,31 +227,30 @@ ${JSON.stringify(schemaGraph, null, 2)}
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="blog-page">
-  <!-- Breadcrumb Navigation -->
-  <div class="breadcrumb" style="margin-bottom:24px;">
-    <a href="/">Home</a> <span class="sep">/</span> 
-    <a href="/articles/">Guides</a> <span class="sep">/</span> 
-    <span>${escapeHtml(article.title)}</span>
-  </div>
-
-  <!-- Article Header -->
-  <header class="article-header">
-    <span class="article-meta-badge">📖 ${escapeHtml(article.category)}</span>
-    <h1 class="article-title">${escapeHtml(article.title)}</h1>
-    <p class="article-excerpt">${escapeHtml(article.excerpt)}</p>
-
-    <div class="article-byline">
-      <img src="${article.author.avatar}" alt="${escapeHtml(article.author.name)}" class="author-avatar" />
-      <div>
-        <strong>${escapeHtml(article.author.name)}</strong> • <span>${escapeHtml(article.author.role)}</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="/">Home</a> <span class="sep">/</span>
+        <a href="/articles/">Guides</a> <span class="sep">/</span>
+        <span>${escapeHtml(article.title)}</span>
       </div>
-      <div>•</div>
-      <time datetime="${article.publishedDate}">Updated ${article.modifiedDate}</time>
-      <div>•</div>
-      <span>⏱️ ${article.readTime}</span>
+      <span class="page-hero-eyebrow">📖 ${escapeHtml(article.category)}</span>
+      <h1>${escapeHtml(article.title)}</h1>
+      <p class="page-hero-sub">${escapeHtml(article.excerpt)}</p>
+      <div class="page-hero-meta">
+        <img src="${article.author.avatar}" alt="${escapeHtml(article.author.name)}" class="author-avatar" />
+        <div><strong>${escapeHtml(article.author.name)}</strong> · <span>${escapeHtml(article.author.role)}</span></div>
+        <div>·</div>
+        <time datetime="${article.publishedDate}">Updated ${article.modifiedDate}</time>
+        <div>·</div>
+        <span>⏱️ ${article.readTime}</span>
+      </div>
     </div>
-  </header>
+  </div>
+</header>
+
+<div class="blog-page">
 
   <!-- Two-Column Grid: Sticky ToC + Main Article Content -->
   <div class="article-grid">
@@ -349,30 +348,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function generateArticlesHubHtml(articles) {
   const cardsHtml = Object.values(articles).map(a => `
-    <article style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 0.2s ease, border-color 0.2s ease;text-align:left;">
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:4px 10px;background:rgba(0,212,170,0.12);color:var(--accent);border-radius:999px;">
-            ${escapeHtml(a.category)}
-          </span>
-          <span style="font-size:12px;color:var(--text-muted);">⏱️ ${a.readTime}</span>
+    <article class="article-hub-card">
+      <div class="article-hub-body">
+        <div class="article-hub-meta">
+          <span class="article-hub-tag">${escapeHtml(a.category)}</span>
+          <span class="article-hub-date">⏱️ ${a.readTime}</span>
         </div>
-        <h2 style="font-family:var(--font-heading);font-size:1.35rem;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.3;">
-          <a href="/articles/${a.slug}.html" style="color:var(--text);text-decoration:none;">${escapeHtml(a.title)}</a>
+        <h2>
+          <a href="/articles/${a.slug}.html">${escapeHtml(a.title)}</a>
         </h2>
-        <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px;">
-          ${escapeHtml(a.excerpt)}
-        </p>
+        <p>${escapeHtml(a.excerpt)}</p>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">
+      <div class="article-hub-footer">
         <span>By ${escapeHtml(a.author.name)}</span>
-        <a href="/articles/${a.slug}.html" style="color:var(--accent);text-decoration:none;font-weight:700;">Read Guide &rarr;</a>
+        <a href="/articles/${a.slug}.html">Read Guide &rarr;</a>
       </div>
     </article>
   `).join('\n');
 
   return `<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -384,7 +379,7 @@ function generateArticlesHubHtml(articles) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>

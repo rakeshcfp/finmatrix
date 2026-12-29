@@ -23,12 +23,12 @@ for (const f of htmlFiles) {
   let content = fs.readFileSync(f, 'utf8');
   let newContent = content;
   
-  // Replace CSS cache-busters with ?v=20261230_3
-  newContent = newContent.replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261230_3"');
-  newContent = newContent.replace(/href="css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261230_3"');
-  newContent = newContent.replace(/href="\/css\/blog\.css(\?[^"]*)?"/g, 'href="/css/blog.css?v=20261230_3"');
-  newContent = newContent.replace(/href="css\/blog\.css(\?[^"]*)?"/g, 'href="/css/blog.css?v=20261230_3"');
-  newContent = newContent.replace(/href="\/styles\.css(\?[^"]*)?"/g, 'href="/styles.css?v=20261230_3"');
+  // Replace CSS cache-busters with ?v=20261230_4
+  newContent = newContent.replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261230_4"');
+  newContent = newContent.replace(/href="css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261230_4"');
+  newContent = newContent.replace(/href="\/css\/blog\.css(\?[^"]*)?"/g, 'href="/css/blog.css?v=20261230_4"');
+  newContent = newContent.replace(/href="css\/blog\.css(\?[^"]*)?"/g, 'href="/css/blog.css?v=20261230_4"');
+  newContent = newContent.replace(/href="\/styles\.css(\?[^"]*)?"/g, 'href="/styles.css?v=20261230_4"');
 
   // Upgrade fonts to Fraunces + Plus Jakarta Sans + IBM Plex Mono
   newContent = newContent.replace(

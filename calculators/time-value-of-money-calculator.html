@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 <style>
   .tvm-mode-btn {
     padding: 10px 16px;
@@ -185,16 +185,19 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="calc-page">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Time Value of Money (TVM)</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Time Value of Money (TVM)</span></div>
+      <span class="page-hero-eyebrow">📈 Investment Calculator</span>
+      <h1>Time Value of Money (FV & PV) <span>Calculator</span></h1>
+      <p class="page-hero-sub">Calculate **Future Value (FV)**, **Present Value (PV)**, and discount rate purchasing power trajectories for any lump sum or annuity stream.</p>
+      
+    </div>
   </div>
+</header>
 
-  <div style="margin-bottom:24px;">
-    <span class="chip orange" style="margin-bottom:8px;display:inline-block;">📈 Investment Calculator</span>
-    <h1 style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;">Time Value of Money (FV & PV) Calculator</h1>
-    <p style="color:var(--text-muted);font-size:0.95rem;">Calculate **Future Value (FV)**, **Present Value (PV)**, and discount rate purchasing power trajectories for any lump sum or annuity stream.</p>
-  </div>
+<div class="calc-page">
 
   <!-- Mode Switcher -->
   <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
@@ -204,7 +207,7 @@
   </div>
 
   
-  <div class="direct-answer-box" style="background:rgba(0,212,170,0.06);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;margin-bottom:24px;font-size:0.95rem;line-height:1.6;color:var(--text);">
+  <div class="direct-answer-box" style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;margin-bottom:24px;font-size:0.95rem;line-height:1.6;color:var(--text);">
     <strong>Direct Summary & Rule-of-Thumb Takeaway:</strong> The Time Value of Money (TVM) principle asserts that money available today is worth more than the identical sum in the future due to its earning potential. Calculating Present Value (PV) and Future Value (FV) allows investors to model inflation risk and discount rate scenarios.
   </div>
   <div class="calc-body">
@@ -325,7 +328,7 @@
   <div id="social-share-bar-container"></div>
 
   <!-- Smart Money Breakdown (SEO & Educational Guide) -->
-  <div style="background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.3);border-radius:var(--radius);padding:24px;margin-top:32px;">
+  <div style="background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);padding:24px;margin-top:32px;">
     <h3 style="font-size:1.1rem;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:14px;">
       💡 Smart Money Breakdown: Key Concepts Explained in Plain English
     </h3>
@@ -592,7 +595,7 @@ function calculateTVM() {
     document.getElementById('res-sec2-val').textContent = fmtCurrency(totalGain);
 
     renderDonutChart('tvm-chart', [
-      { label: 'Out-of-Pocket Invested', value: totalInvested, color: '#00d4aa' },
+      { label: 'Out-of-Pocket Invested', value: totalInvested, color: 'var(--accent)' },
       { label: 'Compound Interest Earned', value: totalGain, color: '#0098ff' }
     ], 'FV Distribution');
 
@@ -625,7 +628,7 @@ function calculateTVM() {
     document.getElementById('res-sec2-val').textContent = fmtCurrency(totalDiscount);
 
     renderDonutChart('tvm-chart', [
-      { label: 'Lump Sum Needed Today (PV)', value: pvNeeded, color: '#00d4aa' },
+      { label: 'Lump Sum Needed Today (PV)', value: pvNeeded, color: 'var(--accent)' },
       { label: 'Future Interest Growth', value: totalDiscount, color: '#ff6b35' }
     ], 'PV vs. Future Interest');
 
@@ -655,7 +658,7 @@ function calculateTVM() {
     document.getElementById('res-sec2-val').textContent = fmtCurrency(lostPower);
 
     renderDonutChart('tvm-chart', [
-      { label: 'Real Remaining Value', value: realPower, color: '#00d4aa' },
+      { label: 'Real Remaining Value', value: realPower, color: 'var(--accent)' },
       { label: 'Eroded Purchasing Power', value: lostPower, color: '#ff6b35' }
     ], 'Purchasing Power Loss');
 

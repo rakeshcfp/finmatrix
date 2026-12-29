@@ -577,8 +577,8 @@ function buildStaticNewsArticleHtml({ site, article, topic = null, payload, writ
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
-<link rel="stylesheet" href="/css/blog.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
+<link rel="stylesheet" href="/css/blog.css?v=20261230_4">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="${escapeHtml(canonical)}">
@@ -617,29 +617,30 @@ function buildStaticNewsArticleHtml({ site, article, topic = null, payload, writ
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="blog-page">
-  <div class="breadcrumb" style="margin-bottom:24px;">
-    <a href="/">Home</a> <span class="sep">/</span>
-    <a href="/articles/">Guides</a> <span class="sep">/</span>
-    <span>${escapeHtml(article.headline)}</span>
-  </div>
-
-  <header class="article-header">
-    <span class="article-meta-badge">📰 ${escapeHtml(visuals.categoryLabel)}</span>
-    <h1 class="article-title">${escapeHtml(article.headline)}</h1>
-    <p class="article-excerpt">${escapeHtml(article.shortDescription || payload.metaDescription)}</p>
-
-    <div class="article-byline">
-      <img src="/assets/icons/favicon.svg" alt="${escapeHtml(site.brandName)}" class="author-avatar" />
-      <div>
-        <strong>${escapeHtml(site.brandName)} Editorial Desk</strong> &bull; <span>Plain-English U.S. Personal Finance</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="/">Home</a> <span class="sep">/</span>
+        <a href="/articles/">Guides</a> <span class="sep">/</span>
+        <span>${escapeHtml(article.headline)}</span>
       </div>
-      <div>&bull;</div>
-      <time datetime="${escapeHtml(pubDate)}">Updated ${escapeHtml(modDate)}</time>
-      <div>&bull;</div>
-      <span>⏱️ ${readMins} min read</span>
+      <span class="page-hero-eyebrow">📰 ${escapeHtml(visuals.categoryLabel)}</span>
+      <h1>${escapeHtml(article.headline)}</h1>
+      <p class="page-hero-sub">${escapeHtml(article.shortDescription || payload.metaDescription)}</p>
+      <div class="page-hero-meta">
+        <img src="/assets/icons/favicon.svg" alt="${escapeHtml(site.brandName)}" class="author-avatar" />
+        <div><strong>${escapeHtml(site.brandName)} Editorial Desk</strong> &bull; <span>Plain-English U.S. Personal Finance</span></div>
+        <div>&bull;</div>
+        <time datetime="${escapeHtml(pubDate)}">Updated ${escapeHtml(modDate)}</time>
+        <div>&bull;</div>
+        <span>⏱️ ${readMins} min read</span>
+      </div>
     </div>
-  </header>
+  </div>
+</header>
+
+<div class="blog-page">
 
   <div class="article-grid">
     <aside class="toc-sidebar">
@@ -720,29 +721,25 @@ function syncNewsCardsIntoArticlesHub(db, siteId) {
   const cardsHtml = publishedNews.map((a) => {
     const safeSlug = String(a.slug).replace(/[^a-z0-9-]/gi, '-');
     return `<!-- NEWS_INTELLIGENCE_CARDS_START -->
-    <article style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;">
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:4px 10px;background:rgba(0,212,170,0.12);color:var(--accent);border-radius:999px;">
-            📰 Personal Finance News
-          </span>
-          <span style="font-size:12px;color:var(--text-muted);">${escapeHtml((a.publishedAt || a.updatedAt || '').slice(0, 10))}</span>
+    <article class="article-hub-card">
+      <div class="article-hub-body">
+        <div class="article-hub-meta">
+          <span class="article-hub-tag">Personal Finance News</span>
+          <span class="article-hub-date">${escapeHtml((a.publishedAt || a.updatedAt || '').slice(0, 10))}</span>
         </div>
-        <h2 style="font-family:var(--font-heading);font-size:1.35rem;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.3;">
-          <a href="/articles/${safeSlug}.html" style="color:var(--text);text-decoration:none;">${escapeHtml(a.headline)}</a>
+        <h2>
+          <a href="/articles/${safeSlug}.html">${escapeHtml(a.headline)}</a>
         </h2>
-        <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px;">
-          ${escapeHtml(a.shortDescription || a.metaDescription || '')}
-        </p>
+        <p>${escapeHtml(a.shortDescription || a.metaDescription || '')}</p>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">
+      <div class="article-hub-footer">
         <span>By Finmatrix Editorial Desk</span>
-        <a href="/articles/${safeSlug}.html" style="color:var(--accent);text-decoration:none;font-weight:700;">Read Brief &rarr;</a>
+        <a href="/articles/${safeSlug}.html">Read Brief &rarr;</a>
       </div>
     </article><!-- NEWS_INTELLIGENCE_CARDS_END -->`;
   }).join('\n');
 
-  const gridAnchor = '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px;">';
+  const gridAnchor = '<div class="articles-grid">';
   if (hubHtml.includes(gridAnchor)) {
     hubHtml = hubHtml.replace(gridAnchor, `${gridAnchor}\n${cardsHtml}`);
     fs.writeFileSync(hubPath, hubHtml, 'utf8');

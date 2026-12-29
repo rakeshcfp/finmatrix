@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
@@ -151,23 +151,22 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="calc-page">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Payment Calculator</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Payment Calculator</span></div>
+      <span class="page-hero-eyebrow">🔥 74K Search Volume · High-Utility Tool</span>
+      <h1>Universal Payment <span>Calculator</span></h1>
+      <p class="page-hero-sub">Calculate exact monthly payments, lifetime interest costs, and full amortization schedules with extra prepayment acceleration for auto loans, personal loans, and home mortgages.</p>
+      
+    </div>
   </div>
+</header>
 
-  <div style="margin-bottom:28px;">
-    <span class="chip green" style="margin-bottom:10px;display:inline-block;font-size:12px;">🔥 74K Search Volume · High-Utility Tool</span>
-    <h1 style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;color:var(--text);margin-bottom:8px;">
-      Universal Payment Calculator
-    </h1>
-    <p style="color:var(--text-muted);font-size:1rem;max-width:760px;line-height:1.5;">
-      Calculate exact monthly payments, lifetime interest costs, and full amortization schedules with extra prepayment acceleration for auto loans, personal loans, and home mortgages.
-    </p>
-  </div>
+<div class="calc-page">
 
   <!-- Direct Answer Takeaway Box -->
-  <div style="background:rgba(0,212,170,0.06);border-left:4px solid var(--accent);padding:16px 20px;border-radius:10px;margin-bottom:28px;font-size:0.95rem;line-height:1.6;color:var(--text);">
+  <div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:16px 20px;border-radius:10px;margin-bottom:28px;font-size:0.95rem;line-height:1.6;color:var(--text);">
     <strong>Direct Takeaway:</strong> A standard amortized loan payment combines principal reduction with monthly accrued interest. Every additional dollar paid toward principal shortens your loan term and reduces compound interest.
   </div>
 
@@ -178,7 +177,7 @@
       <div style="margin-bottom:16px;">
         <span style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;letter-spacing:0.04em;">Loan Quick Presets:</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="preset-pill active" onclick="applyLoanPreset(35000, 6.5, 60, this)" style="padding:6px 12px;border-radius:8px;background:rgba(0,212,170,0.15);border:1px solid var(--accent);color:var(--accent);font-weight:700;font-size:12px;cursor:pointer;">🚗 Auto Loan (60m)</button>
+          <button type="button" class="preset-pill active" onclick="applyLoanPreset(35000, 6.5, 60, this)" style="padding:6px 12px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);font-weight:700;font-size:12px;cursor:pointer;">🚗 Auto Loan (60m)</button>
           <button type="button" class="preset-pill" onclick="applyLoanPreset(15000, 10.5, 36, this)" style="padding:6px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);font-weight:600;font-size:12px;cursor:pointer;">💳 Personal Loan (36m)</button>
           <button type="button" class="preset-pill" onclick="applyLoanPreset(350000, 6.8, 360, this)" style="padding:6px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);font-weight:600;font-size:12px;cursor:pointer;">🏠 Mortgage (30y)</button>
         </div>
@@ -223,7 +222,7 @@
 
     <!-- OUTPUTS COLUMN -->
     <div class="calc-outputs">
-      <div class="metric-card highlight" style="margin-bottom:14px;border:2px solid rgba(0,212,170,0.4);">
+      <div class="metric-card highlight" style="margin-bottom:14px;border:2px solid var(--accent);">
         <span class="metric-label">Estimated Monthly Payment</span>
         <h2 class="metric-value text-accent" id="resMonthlyPayment">$684.85</h2>
         <p class="metric-detail" id="resExtraDetail">Includes $50 extra principal monthly ($734.85 total)</p>
@@ -244,7 +243,7 @@
       </div>
 
       <!-- Acceleration Savings Box -->
-      <div id="accelerationBox" style="background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.3);border-radius:12px;padding:16px 20px;margin-bottom:18px;">
+      <div id="accelerationBox" style="background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:18px;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
           <span style="font-size:16px;">⚡</span>
           <strong style="color:var(--accent);font-size:14px;">Extra Payment Acceleration:</strong>
@@ -407,10 +406,46 @@
   </div>
 </div>
 
-<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:60px 20px 40px 20px;text-align:center;">
-  <div style="max-width:1100px;margin:0 auto;">
-    <p style="font-family:var(--font-heading);font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;">Finmatrix Financial Research Desk</p>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">&copy; 2026 Finmatrix. All rights reserved.</p>
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">Finmatrix <span class="nav-logo-badge">PRO</span></div>
+        <p>Free, verified personal finance calculators for every US household. 100% private with zero sign-up required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/calculators/payment-calculator.html">Payment Calculator</a>
+        <a href="/calculators/debt-elimination-planner.html">Debt Elimination Planner</a>
+        <a href="/calculators/paycheck-calculator.html">Paycheck Calculator</a>
+        <a href="/calculators/mortgage-calculator.html">Mortgage Calculator</a>
+        <a href="/calculators/compound-interest-calculator.html">Compound Interest</a>
+        <a href="/calculators/refinance-break-even-calculator.html">Refinance Break-Even</a>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <a href="/calculators/roth-vs-traditional-ira-calculator.html">Roth vs Traditional IRA</a>
+        <a href="/calculators/rent-vs-buy-calculator.html">Rent vs Buy</a>
+        <a href="/calculators/401k-calculator.html">401(k) Growth &amp; Match</a>
+        <a href="/calculators/fire-calculator.html">FIRE Calculator</a>
+        <a href="/calculators/emergency-fund-calculator.html">Emergency Fund</a>
+        <a href="/downloads/">Free Downloads</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company &amp; Legal</h4>
+        <a href="/about.html">About Finmatrix</a>
+        <a href="/editorial-policy.html">Editorial &amp; Calculation Policy</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+        <a href="/contact.html">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Finmatrix. All rights reserved.</span>
+      <span>Contact: <a href="mailto:contact@novamatrixin.cloud">contact@novamatrixin.cloud</a></span>
+    </div>
+    <p class="disclaimer">* Finmatrix tools and guides provide estimations for educational purposes only and do not constitute licensed financial, tax, or investment advice. Always consult a licensed CFP® or tax advisor before making major financial commitments.</p>
   </div>
 </footer>
 
@@ -425,7 +460,7 @@ function applyLoanPreset(amt, rate, term, btn) {
     b.style.color = 'var(--text-muted)';
     b.style.borderColor = 'var(--border)';
   });
-  btn.style.background = 'rgba(0,212,170,0.15)';
+  btn.style.background = 'var(--accent-soft)';
   btn.style.color = 'var(--accent)';
   btn.style.borderColor = 'var(--accent)';
 

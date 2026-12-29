@@ -4,7 +4,11 @@
    ========================================================================== */
 
 .blog-page {
-  padding: 36px 0 80px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px clamp(16px, 4vw, 32px) 80px;
+  position: relative;
+  z-index: 1;
 }
 
 .article-header {

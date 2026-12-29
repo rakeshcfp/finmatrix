@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Favicon, Manifest & Mobile Icons -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -87,17 +87,20 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<section>
+<header class="page-hero">
   <div class="container">
-    <div class="breadcrumb">
-      <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Housing & Real Estate</span>
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Housing & Real Estate</span></div>
+      <span class="page-hero-eyebrow">Category Hub</span>
+      <h1>Housing, Mortgage & Real Estate <span>Calculators</span></h1>
+      <p class="page-hero-sub">Purchasing a home or refinancing an existing mortgage is often the largest financial commitment in an individual's lifetime. Beyond the advertised loan interest rate, true housing costs encompass municipal property taxes, homeowners hazard insurance, and Private Mortgage Insurance (PMI). Our housing tools break down complete PITI payments, calculate maximum purchase prices using lender 28/36 debt-to-income benchmarks, evaluate the true opportunity cost of renting versus buying, and pinpoint your exact break-even timeline when considering a mortgage refinance.</p>
+      
     </div>
+  </div>
+</header>
 
-    <div class="section-label">Category Hub</div>
-    <h1 class="section-title">Housing, Mortgage & Real Estate Calculators</h1>
-    <div style="max-width:800px;color:var(--text-muted);font-size:0.95rem;line-height:1.6;margin-bottom:32px;">
-      Purchasing a home or refinancing an existing mortgage is often the largest financial commitment in an individual's lifetime. Beyond the advertised loan interest rate, true housing costs encompass municipal property taxes, homeowners hazard insurance, and Private Mortgage Insurance (PMI). Our housing tools break down complete PITI payments, calculate maximum purchase prices using lender 28/36 debt-to-income benchmarks, evaluate the true opportunity cost of renting versus buying, and pinpoint your exact break-even timeline when considering a mortgage refinance.
-    </div>
+<section style="padding-top:40px;">
+  <div class="container">
 
     <div class="cards-grid">
       <a href="/calculators/mortgage-calculator.html" class="card">
@@ -142,13 +145,13 @@
     </div>
 
     <!-- Hub Internal Linking Bar -->
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:40px;">
-      <h3 style="font-size:1.05rem;margin-bottom:8px;">Explore Other Calculator Suites</h3>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.85rem;">
-        <a href="/calculators/income-tax/" style="color:var(--accent);text-decoration:none;">💵 Income Tax Tools →</a>
-        <a href="/calculators/debt/" style="color:var(--accent2);text-decoration:none;">💳 Debt & Credit Tools →</a>
-        <a href="/calculators/savings-investing/" style="color:var(--accent3);text-decoration:none;">📈 Savings & Investing Tools →</a>
-        <a href="/calculators/loans/" style="color:var(--accent);text-decoration:none;">📑 Loans & Borrowing Tools →</a>
+    <div class="hub-related-box">
+      <h3>Explore Other Calculator Suites</h3>
+      <div class="hub-related-links">
+        <a href="/calculators/income-tax/">💵 Income Tax Tools →</a>
+        <a href="/calculators/debt/">💳 Debt & Credit Tools →</a>
+        <a href="/calculators/savings-investing/">📈 Savings & Investing Tools →</a>
+        <a href="/calculators/loans/">📑 Loans & Borrowing Tools →</a>
       </div>
     </div>
   </div>

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Open Graph / Facebook / LinkedIn -->
 <meta property="og:type" content="website">
@@ -167,18 +167,21 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="calc-page">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Loan Calculator</span>
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>Loan Calculator</span></div>
+      <span class="page-hero-eyebrow">Loans & Borrowing · Amortization</span>
+      <h1>Loan Payment <span>Calculator</span></h1>
+      <p class="page-hero-sub">Calculate your monthly loan payment, total interest cost, and view a complete repayment schedule for personal, auto, or student loans.</p>
+    </div>
   </div>
+</header>
 
-  <div style="margin-bottom:28px;">
-    <h1 style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;">Loan Payment Calculator</h1>
-    <p style="color:var(--text-muted);font-size:0.95rem;">Calculate your monthly loan payment, total interest cost, and view a complete repayment schedule for personal, auto, or student loans.</p>
-  </div>
+<div class="calc-page">
 
   
-  <div class="direct-answer-box" style="background:rgba(0,212,170,0.06);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;margin-bottom:24px;font-size:0.95rem;line-height:1.6;color:var(--text);">
+  <div class="direct-answer-box" style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;margin-bottom:24px;font-size:0.95rem;line-height:1.6;color:var(--text);">
     <strong>Direct Summary & Rule-of-Thumb Takeaway:</strong> Personal loan payments are structured as fixed monthly installments over terms ranging from 12 to 84 months. Monthly payments cover both principal reduction and accrued interest charges based on your agreed APR.
   </div>
   <div class="calc-body">
@@ -300,7 +303,7 @@
   <div id="social-share-bar-container"></div>
 
   <!-- Smart Money Breakdown (SEO & Educational Guide) -->
-  <div style="background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.3);border-radius:var(--radius);padding:24px;margin-top:32px;">
+  <div style="background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);padding:24px;margin-top:32px;">
     <h3 style="font-size:1.1rem;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:14px;">
       💡 Smart Money Breakdown: Key Concepts Explained in Plain English
     </h3>
@@ -475,7 +478,7 @@ function calculateLoan() {
   document.getElementById('res-total-repay').textContent = fmtCurrency(totalRepay);
 
   renderDonutChart('loan-chart', [
-    { label: 'Principal Borrowed', value: amt, color: '#00d4aa' },
+    { label: 'Principal Borrowed', value: amt, color: 'var(--accent)' },
     { label: 'Total Interest', value: totalInterest, color: '#ff6b35' }
   ], 'Principal vs. Interest Cost');
 

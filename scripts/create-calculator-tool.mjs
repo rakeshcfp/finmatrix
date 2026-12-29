@@ -590,10 +590,10 @@ function renderCalculatorHtml(bp) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0b1f33">
 <script type="application/ld+json">
 ${jsonLd}
 </script>
@@ -609,23 +609,27 @@ ${jsonLd}
     <a href="/downloads/">📥 Free Downloads</a>
     <a href="/about.html">About</a>
     <a href="/contact.html">Contact</a>
-    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">☀️ Light Mode</button>
+    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
     <a href="/calculators/" class="nav-cta">Explore Tools →</a>
   </div>
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>${bp.shortName}</span>
+      </div>
+      <span class="page-hero-eyebrow">2026 Personal Finance Tool · 100% Free &amp; Private</span>
+      <h1>${bp.name}</h1>
+      <p class="page-hero-sub">${bp.description}</p>
+    </div>
+  </div>
+</header>
+
 <div class="calc-page">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>${bp.shortName}</span>
-  </div>
-
-  <div style="margin-bottom:28px;">
-    <h1 style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;">${bp.name}</h1>
-    <p class="calc-desc" style="color:var(--text-muted);font-size:0.95rem;">${bp.description}</p>
-  </div>
-
-  <div class="direct-answer-box" style="background:rgba(0,212,170,0.06);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;margin-bottom:24px;font-size:0.95rem;line-height:1.6;color:var(--text);">
+  <div class="direct-answer-box" style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;margin-bottom:24px;font-size:0.95rem;line-height:1.6;color:var(--text);">
     <strong>Direct Summary:</strong> ${bp.summary}
   </div>
 

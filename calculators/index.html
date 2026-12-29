@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Structured Data JSON-LD (@graph) -->
 <script type="application/ld+json">
@@ -106,18 +106,30 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<section>
+<header class="page-hero">
   <div class="container">
-    <div class="breadcrumb">
-      <a href="/">Home</a> <span class="sep">/</span> <span>Calculators</span>
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="/">Home</a> <span class="sep">/</span> <span>Calculators</span>
+      </div>
+      <span class="page-hero-eyebrow">2026 Federal Tax Rules · 100% Free &amp; Private</span>
+      <h1>All Personal Finance <span>Calculators</span></h1>
+      <p class="page-hero-sub">Free, client-side financial tools covering every major US personal finance goal — updated for the 2026 tax year with zero personal data collection.</p>
+      <div class="page-hero-links">
+        <a href="/calculators/income-tax/">💵 Income &amp; Tax</a>
+        <a href="/calculators/debt/">💳 Debt Elimination</a>
+        <a href="/calculators/housing/">🏠 Housing &amp; Mortgage</a>
+        <a href="/calculators/savings-investing/">📈 Savings &amp; Investing</a>
+        <a href="/calculators/loans/">📑 Loans &amp; Borrowing</a>
+      </div>
     </div>
+  </div>
+</header>
 
-    <div class="section-label">Suite</div>
-    <h1 class="section-title">All Personal Finance & Investment Calculators</h1>
-    <p class="section-sub">Free, client-side financial tools covering every major US personal finance goal — updated for the 2026 tax year with zero personal data collection.</p>
-
+<section style="padding-top:32px;">
+  <div class="container">
     <!-- Search & Filter Controls -->
-    <div class="calc-filter-panel">
+    <div class="calc-filter-panel" style="margin-top:0;">
       <div class="calc-filter-top">
         <div class="calc-search-wrap">
           <input type="text" id="calc-search-input" placeholder="Search calculators by name, keyword, or tax rule...">

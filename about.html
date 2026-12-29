@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/css/style.css?v=20261230_4">
 
 <!-- Favicon, Manifest & Mobile Icons -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -85,50 +85,57 @@
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<div class="article-detail">
-  <div class="breadcrumb">
-    <a href="/">Home</a> <span class="sep">/</span> <span>About Us</span>
+<header class="page-hero page-hero--compact page-hero--narrow">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="/">Home</a> <span class="sep">/</span> <span>About Us</span>
+      </div>
+      <span class="page-hero-eyebrow">Independent US Personal Finance Tools</span>
+      <h1>About <span>Finmatrix</span></h1>
+      <p class="page-hero-sub">Mathematical clarity for everyday American households — 100% private, client-side financial calculators with zero sign-up barriers.</p>
+    </div>
   </div>
+</header>
 
-  <h1>About Finmatrix</h1>
-  
+<div class="article-detail">
   <div class="article-content">
     <h2>Our Mission: Mathematical Clarity for Personal Finance</h2>
     <p>Finmatrix was built to solve a critical issue in modern personal finance: most online calculators are hidden behind lead-generation paywalls, demand mandatory email sign-ups, or rely on oversimplified math that ignores real-world tax rules.</p>
     <p>We built Finmatrix as a dedicated, high-precision financial calculator tools suite. Every tool runs 100% in your browser, keeping your sensitive financial figures completely private.</p>
 
-    <h2>Author & Quantitative Research Profile</h2>
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:20px 0;">
+    <h2>Author &amp; Quantitative Research Profile</h2>
+    <div class="pillar-card" style="margin:20px 0;padding:24px;">
       <h3 style="font-size:1.15rem;margin-bottom:8px;color:var(--accent);">Finmatrix Financial Research Desk</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">
+      <p style="font-size:0.92rem;color:var(--text-muted);line-height:1.65;margin-bottom:12px;">
         <!-- TODO: VERIFY - Replace with real author name, credentials, and bio when supplied by site owner -->
         Our financial calculation models, statutory tax bracket mappings, and amortization simulations are developed by quantitative engineers and reviewed against official government publications (IRS, Social Security Administration, Federal Reserve, Consumer Financial Protection Bureau).
       </p>
-      <div style="font-size:0.8rem;color:var(--accent3);background:rgba(255,107,53,0.1);padding:8px 12px;border-radius:6px;display:inline-block;">
+      <div class="info-callout info-callout--amber" style="margin:0;">
         ⚠️ <em>Author profile note: Real author credentials and biographical details are marked as pending owner verification. We do not fabricate author credentials.</em>
       </div>
     </div>
 
     <h2>Core Pillars of Finmatrix</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0;">
-      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:18px;">
-        <h3 style="color:var(--accent);font-size:1.05rem;margin-bottom:6px;">🔒 100% Client-Side Privacy</h3>
-        <p style="font-size:0.88rem;color:var(--text-muted);margin:0;line-height:1.5;">Your salary, credit card debt, mortgage balances, and savings numbers are computed directly on your device. Zero personal data is transmitted to or stored on our servers.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <h3>🔒 100% Client-Side Privacy</h3>
+        <p>Your salary, credit card debt, mortgage balances, and savings numbers are computed directly on your device. Zero personal data is transmitted to or stored on our servers.</p>
       </div>
 
-      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:18px;">
-        <h3 style="color:var(--accent2);font-size:1.05rem;margin-bottom:6px;">📐 Exact Statutory Tax Math</h3>
-        <p style="font-size:0.88rem;color:var(--text-muted);margin:0;line-height:1.5;">We maintain updated statutory tax brackets, standard deductions, and FICA wage caps for the 2026 tax year, verified directly from IRS Revenue Procedure releases.</p>
+      <div class="pillar-card">
+        <h3>📐 Exact Statutory Tax Math</h3>
+        <p>We maintain updated statutory tax brackets, standard deductions, and FICA wage caps for the 2026 tax year, verified directly from IRS Revenue Procedure releases.</p>
       </div>
 
-      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:18px;">
-        <h3 style="color:var(--accent3);font-size:1.05rem;margin-bottom:6px;">⚡ Zero Barriers to Use</h3>
-        <p style="font-size:0.88rem;color:var(--text-muted);margin:0;line-height:1.5;">No mandatory account creation, no subscriptions, and no hidden features. Every calculator is free and accessible above the fold.</p>
+      <div class="pillar-card">
+        <h3>⚡ Zero Barriers to Use</h3>
+        <p>No mandatory account creation, no subscriptions, and no hidden features. Every calculator is free and accessible above the fold.</p>
       </div>
     </div>
 
-    <h2>Publisher Information & Contact</h2>
-    <p>Finmatrix is an independent web publisher. For technical corrections, formula feedback, or partnership inquiries, reach out to our team at <a href="mailto:contact@novamatrixin.cloud" style="color:var(--accent);">contact@novamatrixin.cloud</a> or visit our <a href="/contact.html" style="color:var(--accent);">Contact Page</a>.</p>
+    <h2>Publisher Information &amp; Contact</h2>
+    <p>Finmatrix is an independent web publisher. For technical corrections, formula feedback, or partnership inquiries, reach out to our team at <a href="mailto:contact@novamatrixin.cloud">contact@novamatrixin.cloud</a> or visit our <a href="/contact.html">Contact Page</a>.</p>
   </div>
 </div>
 
