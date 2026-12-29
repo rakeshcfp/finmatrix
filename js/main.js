@@ -1,20 +1,20 @@
 /* Finmatrix — Global Javascript Utilities & Currency Engine */
 
-// 1. Theme Management (Light/Dark Mode)
+// 1. Theme Management (Light/Dark Mode — defaults to clean editorial Light Mode)
 (function initTheme() {
-  const savedTheme = localStorage.getItem('finmatrix_theme') || 'dark';
+  const savedTheme = localStorage.getItem('finmatrix_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
 })();
 
 function toggleTheme() {
-  const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
   const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', newTheme);
   localStorage.setItem('finmatrix_theme', newTheme);
   
   const themeBtns = document.querySelectorAll('.theme-toggle-btn');
   themeBtns.forEach(btn => {
-    btn.innerHTML = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    btn.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
   });
 }
 

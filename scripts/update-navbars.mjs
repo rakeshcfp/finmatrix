@@ -20,7 +20,7 @@ function getNavHtml(activeTab) {
     <a href="/downloads/" ${activeTab === 'downloads' ? 'class="active"' : ''}>📥 Free Downloads</a>
     <a href="/about.html" ${activeTab === 'about' ? 'class="active"' : ''}>About</a>
     <a href="/contact.html" ${activeTab === 'contact' ? 'class="active"' : ''}>Contact</a>
-    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">☀️ Light Mode</button>
+    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
     <a href="/calculators/" class="nav-cta">Explore Tools →</a>
   </div>`;
 }

@@ -110,33 +110,31 @@ function renderDailyTrendingTipsWidget(containerId, isSubFolder = false) {
   const tips = getDailyTrendingTips();
 
   let html = `
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--border);">
       <div>
-        <div class="section-label">Automated Feed</div>
-        <h2 style="font-family:var(--font-heading);font-size:1.6rem;font-weight:800;">🔥 Daily Trending Money Tips</h2>
+        <div class="section-label">Daily Briefing</div>
+        <h2 style="font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600;letter-spacing:-0.02em;color:var(--text);">Practical Money Insights</h2>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;background:var(--bg3);padding:6px 12px;border-radius:100px;border:1px solid var(--border);">
-        <span style="width:8px;height:8px;border-radius:50%;background:#ff4757;box-shadow:0 0 8px #ff4757;display:inline-block;"></span>
-        <span style="color:var(--text-muted);font-weight:600;">Updated Today: <strong>${todayStr}</strong></span>
-      </div>
+      <span style="font-size:0.82rem;color:var(--text-muted);font-family:var(--font-mono);">${todayStr}</span>
     </div>
     
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+    <div class="daily-tips-grid">
   `;
 
   tips.forEach(t => {
     const linkPath = isSubFolder ? '../' + t.actionLink : t.actionLink;
     html += `
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color 0.2s;" class="daily-tip-card">
+      <div class="daily-tip-card">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span class="chip" style="font-size:0.68rem;">${t.category}</span>
-            <span style="font-size:0.7rem;color:var(--accent);font-family:var(--font-mono);font-weight:700;">${t.tag}</span>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.78rem;">
+            <span style="color:var(--accent);font-weight:600;">${t.category}</span>
+            <span aria-hidden="true" style="color:var(--text-muted);">·</span>
+            <span style="color:var(--text-muted);font-family:var(--font-mono);">${t.tag}</span>
           </div>
-          <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:8px;line-height:1.4;">${t.title}</h3>
-          <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;margin-bottom:16px;">${t.tip}</p>
+          <h3 style="font-family:var(--font-heading);font-size:1.12rem;font-weight:600;margin-bottom:10px;line-height:1.35;color:var(--text);">${t.title}</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.62;margin-bottom:20px;">${t.tip}</p>
         </div>
-        <a href="${linkPath}" class="btn-ghost" style="padding:8px 14px;font-size:0.85rem;width:100%;justify-content:center;">${t.actionText}</a>
+        <a href="${linkPath}" class="btn-outline" style="font-size:0.84rem;min-height:40px;width:100%;justify-content:center;">${t.actionText}</a>
       </div>
     `;
   });

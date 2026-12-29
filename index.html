@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,14 +42,14 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/favicon.svg">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0b1f33">
 
-<!-- Preconnect & Original Finmatrix Fonts -->
+<!-- Preconnect & Authoritative Personal Finance Typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261229_5">
-<link rel="stylesheet" href="/styles.css?v=20261229_6">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261230_3">
+<link rel="stylesheet" href="/styles.css?v=20261230_3">
 
 <!-- Structured Data JSON-LD (@graph) -->
 <script type="application/ld+json">
@@ -138,7 +138,7 @@
 </head>
 <body>
 
-<!-- ══ ORIGINAL NAVBAR ══ -->
+<!-- ══ NAVBAR ══ -->
 <nav>
   <a href="/" class="nav-logo">
     Finmatrix <span class="nav-logo-badge">PRO</span>
@@ -150,40 +150,73 @@
     <a href="/downloads/" >📥 Free Downloads</a>
     <a href="/about.html" >About</a>
     <a href="/contact.html" >Contact</a>
-    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">☀️ Light Mode</button>
+    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
     <a href="/calculators/" class="nav-cta">Explore Tools →</a>
   </div>
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
 </nav>
 
-<!-- ══ ORIGINAL HERO ══ -->
-<header class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-badge">🚀 Updated for 2026 Tax Rules · 100% Free &amp; Private</div>
-  <h1>Smart Money,<br><span>Smarter Decisions</span></h1>
-  <p>Free, client-side personal finance calculators for every American milestone — paycheck take-home pay, multi-card debt elimination, mortgage amortization, and early retirement. No sign-up. No fees. 100% private.</p>
+<!-- ══ AUTHORITATIVE & APPROACHABLE SPLIT HERO ══ -->
+<header class="hero hero-editorial">
+  <div class="hero-ambient" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-editorial-grid">
+      <div>
+        <span class="hero-eyebrow">Built for Everyday US Households · 2026 IRS &amp; SSA Rules</span>
+        <h1>Clear money math for <span>real American life.</span></h1>
+        <p class="hero-lead">Practical, free calculators and quick 60-second money checks for your paycheck, credit cards, rent vs. buying, and 401(k). Runs privately in your browser—no sign-up, no jargon, no sales pitch.</p>
 
-  <form class="hero-search-form" action="/calculators/" method="get" role="search">
-    <label for="hero-search-input" class="sr-only">Search calculators</label>
-    <input type="search" id="hero-search-input" name="q" placeholder="Search 20+ calculators (e.g. paycheck, mortgage, debt)..." autocomplete="off">
-    <button type="submit" class="btn-primary">Search Tools →</button>
-  </form>
+        <form class="hero-search-form" action="/calculators/" method="get" role="search">
+          <label for="hero-search-input" class="sr-only">Search calculators</label>
+          <input type="search" id="hero-search-input" name="q" placeholder="Search calculators (e.g. paycheck, mortgage, debt)..." autocomplete="off">
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
 
-  <div class="hero-popular-links">
-    <span>Popular:</span>
-    <a href="/calculators/paycheck-calculator.html">Paycheck</a>
-    <span aria-hidden="true">·</span>
-    <a href="/calculators/debt-elimination-planner.html">Debt Avalanche</a>
-    <span aria-hidden="true">·</span>
-    <a href="/calculators/mortgage-calculator.html">Mortgage</a>
-    <span aria-hidden="true">·</span>
-    <a href="/calculators/roth-vs-traditional-ira-calculator.html">Roth IRA</a>
-    <span aria-hidden="true">·</span>
-    <a href="/calculators/refinance-break-even-calculator.html">Refinance</a>
-  </div>
+        <div class="hero-popular-links">
+          <span>Popular:</span>
+          <a href="/calculators/paycheck-calculator.html">Paycheck</a>
+          <span aria-hidden="true">·</span>
+          <a href="/calculators/debt-elimination-planner.html">Debt Avalanche</a>
+          <span aria-hidden="true">·</span>
+          <a href="/calculators/mortgage-calculator.html">Mortgage</a>
+          <span aria-hidden="true">·</span>
+          <a href="/calculators/roth-vs-traditional-ira-calculator.html">Roth IRA</a>
+          <span aria-hidden="true">·</span>
+          <a href="/calculators/refinance-break-even-calculator.html">Refinance</a>
+        </div>
 
-  <div class="hero-quick-play">
-    <a href="#quizzes" class="btn-secondary">Play 1-Min Quizzes · Earn XP →</a>
+        <div class="hero-quick-play">
+          <a href="#quizzes" class="btn-secondary">Take the 60-Second Quiz · Earn XP →</a>
+        </div>
+      </div>
+
+      <div class="hero-visual-panel">
+        <div class="hero-photo-frame">
+          <img src="/assets/images/finance_hero_desk_1798576073311.jpg" alt="Calm modern financial planning study with linen ledger and brass desk lamp" referrerpolicy="no-referrer">
+        </div>
+        <div class="hero-benchmark-ledger" aria-label="2026 US federal planning benchmarks">
+          <div class="hero-ledger-title">2026 FEDERAL REFERENCE LIMITS</div>
+          <div class="hero-ledger-grid">
+            <div class="hero-ledger-item">
+              <span class="hero-ledger-val">$24,500</span>
+              <span class="hero-ledger-lbl">401(k) deferral limit</span>
+            </div>
+            <div class="hero-ledger-item">
+              <span class="hero-ledger-val">$7,500</span>
+              <span class="hero-ledger-lbl">IRA contribution limit</span>
+            </div>
+            <div class="hero-ledger-item">
+              <span class="hero-ledger-val">$184,500</span>
+              <span class="hero-ledger-lbl">Social Security wage base</span>
+            </div>
+            <div class="hero-ledger-item">
+              <span class="hero-ledger-val">$16,100</span>
+              <span class="hero-ledger-lbl">Standard deduction (Single)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -239,11 +272,11 @@
 
     <div class="quiz-section-header">
       <div>
-        <div class="section-label">Quizzes</div>
-        <h2 class="section-title" id="quizzes-heading">Play &amp; Level Up Your Money Math</h2>
-        <p class="section-sub">Clear the 10-question US Money Archetype quiz (+250 XP) or beat any 7-question challenge (+180 XP) to unlock the right calculator for your numbers.</p>
+        <div class="section-label">Financial Checkup · Earn XP</div>
+        <h2 class="section-title" id="quizzes-heading">Check Your Money Habits in 60 Seconds</h2>
+        <p class="section-sub">Answer 10 quick, everyday money questions (+250 XP) or pick a focused 7-question challenge (+180 XP) to jump straight into the calculator built for your situation.</p>
       </div>
-      <a href="#flagship-quiz-card" class="btn-outline">Start 1-Min Quiz →</a>
+      <a href="#flagship-quiz-card" class="btn-outline">Start 60-Sec Quiz →</a>
     </div>
 
     <!-- Embedded Flagship 10-Question Quiz Card -->
@@ -272,8 +305,8 @@
     </div>
 
     <!-- 6 Mini-Quizzes Grid -->
-    <h3 class="mini-quiz-subheading">Side Quests: Pick Your Financial Challenge</h3>
-    <p class="mini-quiz-subcopy">7 quick questions (~1 minute) per topic · +180 XP each · links straight to the matching calculator.</p>
+    <h3 class="mini-quiz-subheading">Focused Topic Assessments</h3>
+    <p class="mini-quiz-subcopy">Seven concise questions (~1 minute) per financial decision · links directly to the matching calculator.</p>
 
     <div class="mini-quiz-grid" id="mini-quizzes-grid">
       <!-- Hydrated dynamically by quiz.js; static crawler fallback below -->
@@ -335,7 +368,7 @@
         <h3>Payment Calculator</h3>
         <p>Calculate exact monthly payments, total interest, and amortization schedules with extra prepayments for car, mortgage, and personal loans.</p>
         <div class="card-footer">
-          <span class="chip orange">🔥 74K Search Winner</span>
+          <span class="chip orange">Most Used</span>
           <span style="color:var(--accent);font-weight:700;">Calculate →</span>
         </div>
       </a>
@@ -345,7 +378,7 @@
         <h3>Debt Avalanche vs Snowball</h3>
         <p>Compare Debt Avalanche vs. Debt Snowball strategies side-by-side and calculate 0% APR balance transfer savings.</p>
         <div class="card-footer">
-          <span class="chip orange">🔥 Flagship Tool</span>
+          <span class="chip orange">Flagship Planner</span>
           <span style="color:var(--accent);font-weight:700;">Calculate →</span>
         </div>
       </a>
@@ -407,40 +440,46 @@
 
     <div class="article-grid">
       <a href="/articles/debt-snowball-vs-avalanche-calculator.html" class="article-card">
-        <div class="article-img" style="background:linear-gradient(135deg, rgba(0,212,170,0.14), rgba(0,152,255,0.1));">⚡</div>
+        <div class="article-img">
+          <img src="/assets/images/guide_debt_strategy_1798576073560.jpg" alt="Organized coins and index dividers illustrating debt repayment strategies" referrerpolicy="no-referrer">
+        </div>
         <div class="article-body">
           <div class="article-tag">Debt Strategy</div>
           <h3>Debt Snowball vs. Avalanche Calculator &amp; Payoff Guide (2026)</h3>
           <p>Side-by-side math comparing interest savings, payoff speed, and practical psychological wins across multiple cards.</p>
           <div class="article-meta">
             <span>11 min read</span>
-            <span style="color:var(--accent);font-weight:700;">Read Guide →</span>
+            <span>Read Guide →</span>
           </div>
         </div>
       </a>
 
       <a href="/articles/irs-2027-tax-brackets-standard-deduction-guide.html" class="article-card">
-        <div class="article-img" style="background:linear-gradient(135deg, rgba(0,152,255,0.14), rgba(0,212,170,0.1));">💵</div>
+        <div class="article-img">
+          <img src="/assets/images/guide_tax_planning_1798576073363.jpg" alt="Financial planning folders, calculator, and fountain pen on slate desk" referrerpolicy="no-referrer">
+        </div>
         <div class="article-body">
           <div class="article-tag">Tax Brief</div>
           <h3>IRS Shares New Tax Brackets for 2027: What It Means for Your Paycheck</h3>
           <p>See how upcoming inflation adjustments affect federal marginal brackets, withholding, and take-home pay.</p>
           <div class="article-meta">
             <span>2027 Brackets</span>
-            <span style="color:var(--accent);font-weight:700;">Read Brief →</span>
+            <span>Read Brief →</span>
           </div>
         </div>
       </a>
 
       <a href="/articles/mortgage-rates-remain-high-homebuying-guide.html" class="article-card">
-        <div class="article-img" style="background:linear-gradient(135deg, rgba(255,107,53,0.14), rgba(0,152,255,0.1));">🏠</div>
+        <div class="article-img">
+          <img src="/assets/images/guide_housing_mortgage_1798576074369.jpg" alt="Contemporary American home at dusk representing mortgage and homebuying planning" referrerpolicy="no-referrer">
+        </div>
         <div class="article-body">
           <div class="article-tag">Housing Brief</div>
           <h3>Why High Mortgage Rates Are Making Homebuyers Rethink Their Plans</h3>
           <p>Break down total PITI payments, break-even horizons, and when renting while investing beats stretching to buy.</p>
           <div class="article-meta">
             <span>Buying Guide</span>
-            <span style="color:var(--accent);font-weight:700;">Read Brief →</span>
+            <span>Read Brief →</span>
           </div>
         </div>
       </a>
@@ -530,7 +569,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Finmatrix. All rights reserved.</span>
-      <span>Contact: <a href="mailto:novamatrix1564@gmail.com" style="color:var(--text-muted);">novamatrix1564@gmail.com</a></span>
+      <span>Contact: <a href="mailto:contact@novamatrixin.cloud" style="color:var(--text-muted);">contact@novamatrixin.cloud</a></span>
     </div>
     <p class="disclaimer">* Finmatrix tools and quizzes provide estimations for educational purposes only and do not constitute licensed financial, tax, or investment advice. Always consult a licensed CFP® or tax advisor before making major financial commitments.</p>
   </div>
@@ -544,9 +583,9 @@
 <script src="/js/analytics.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+  const theme = document.documentElement.getAttribute('data-theme') || 'light';
   document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
-    btn.innerHTML = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    btn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
   });
   if (window.FinmatrixSearch && typeof window.FinmatrixSearch.renderPopularCalculators === 'function') {
     window.FinmatrixSearch.renderPopularCalculators('popular-calculators-grid', 6);

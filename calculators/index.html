@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,13 +42,13 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/favicon.svg">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0b1f33">
 
 <!-- Preconnect & Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261022">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261230_3">
 
 <!-- Structured Data JSON-LD (@graph) -->
 <script type="application/ld+json">
@@ -100,7 +100,7 @@
     <a href="/downloads/" >📥 Free Downloads</a>
     <a href="/about.html" >About</a>
     <a href="/contact.html" >Contact</a>
-    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">☀️ Light Mode</button>
+    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
     <a href="/calculators/" class="nav-cta">Explore Tools →</a>
   </div>
   <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
@@ -117,35 +117,35 @@
     <p class="section-sub">Free, client-side financial tools covering every major US personal finance goal — updated for the 2026 tax year with zero personal data collection.</p>
 
     <!-- Search & Filter Controls -->
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:28px;margin-bottom:32px;">
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px;">
-        <div style="flex:1;min-width:280px;position:relative;">
-          <input type="text" id="calc-search-input" placeholder="Search calculators by name, keyword, or tax rule..." style="width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:8px;font-family:var(--font-body);font-size:0.95rem;outline:none;">
+    <div class="calc-filter-panel">
+      <div class="calc-filter-top">
+        <div class="calc-search-wrap">
+          <input type="text" id="calc-search-input" placeholder="Search calculators by name, keyword, or tax rule...">
         </div>
-        <div id="search-counter" style="font-size:0.85rem;font-weight:700;color:var(--accent);min-width:120px;text-align:right;">
+        <div id="search-counter" class="calc-search-counter">
           Loading tools...
         </div>
       </div>
 
       <!-- Category Filter Pills -->
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="category-pill active" onclick="filterByCategory('all', this)" style="background:var(--accent);color:#000;border:none;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:700;cursor:pointer;">All Tools</button>
-        <button type="button" class="category-pill" onclick="filterByCategory('income-tax', this)" style="background:var(--bg2);color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;cursor:pointer;">💵 Income & Tax</button>
-        <button type="button" class="category-pill" onclick="filterByCategory('debt', this)" style="background:var(--bg2);color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;cursor:pointer;">💳 Debt & Credit</button>
-        <button type="button" class="category-pill" onclick="filterByCategory('housing', this)" style="background:var(--bg2);color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;cursor:pointer;">🏠 Housing & Mortgage</button>
-        <button type="button" class="category-pill" onclick="filterByCategory('savings-investing', this)" style="background:var(--bg2);color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;cursor:pointer;">📈 Savings & Investing</button>
-        <button type="button" class="category-pill" onclick="filterByCategory('loans', this)" style="background:var(--bg2);color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;cursor:pointer;">📑 Loans & Borrowing</button>
+      <div class="calc-pills-row">
+        <button type="button" class="category-pill active" onclick="filterByCategory('all', this)">All Tools</button>
+        <button type="button" class="category-pill" onclick="filterByCategory('income-tax', this)">💵 Income & Tax</button>
+        <button type="button" class="category-pill" onclick="filterByCategory('debt', this)">💳 Debt & Credit</button>
+        <button type="button" class="category-pill" onclick="filterByCategory('housing', this)">🏠 Housing & Mortgage</button>
+        <button type="button" class="category-pill" onclick="filterByCategory('savings-investing', this)">📈 Savings & Investing</button>
+        <button type="button" class="category-pill" onclick="filterByCategory('loans', this)">📑 Loans & Borrowing</button>
       </div>
     </div>
 
     <!-- Category Hub Links Bar -->
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--border);font-size:0.85rem;">
-      <span style="color:var(--text-muted);font-weight:600;">Category Guides:</span>
-      <a href="/calculators/income-tax/" style="color:var(--accent);text-decoration:none;">Income Tax Hub →</a>
-      <a href="/calculators/debt/" style="color:var(--accent2);text-decoration:none;">Debt Elimination Hub →</a>
-      <a href="/calculators/housing/" style="color:var(--accent3);text-decoration:none;">Housing Hub →</a>
-      <a href="/calculators/savings-investing/" style="color:var(--accent);text-decoration:none;">Savings & Investing Hub →</a>
-      <a href="/calculators/loans/" style="color:var(--accent2);text-decoration:none;">Loans Hub →</a>
+    <div class="hub-links-bar">
+      <span class="hub-links-label">Category Guides:</span>
+      <a href="/calculators/income-tax/">Income Tax Hub →</a>
+      <a href="/calculators/debt/">Debt Elimination Hub →</a>
+      <a href="/calculators/housing/">Housing Hub →</a>
+      <a href="/calculators/savings-investing/">Savings & Investing Hub →</a>
+      <a href="/calculators/loans/">Loans Hub →</a>
     </div>
 
     <!-- Active Grid for Search & Categorization -->
@@ -155,7 +155,7 @@
         <h3>Payment Calculator</h3>
         <p>Calculate exact monthly payments, total interest, and amortization schedules with extra prepayments for car, mortgage, and personal loans.</p>
         <div class="card-footer">
-          <span class="chip orange">🔥 74K Search Winner</span>
+          <span class="chip orange">Most Used</span>
           <span style="color:var(--accent);font-weight:700;">Calculate →</span>
         </div>
       </a>
@@ -165,7 +165,7 @@
         <h3>Debt Avalanche vs Snowball</h3>
         <p>Compare Debt Avalanche vs. Debt Snowball strategies side-by-side and calculate 0% APR balance transfer savings.</p>
         <div class="card-footer">
-          <span class="chip orange">🔥 Flagship Tool</span>
+          <span class="chip orange">Flagship Planner</span>
           <span style="color:var(--accent);font-weight:700;">Calculate →</span>
         </div>
       </a>
@@ -440,7 +440,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Finmatrix. All rights reserved.</span>
-      <span>Contact: <a href="mailto:novamatrix1564@gmail.com" style="color:var(--text-muted);">novamatrix1564@gmail.com</a></span>
+      <span>Contact: <a href="mailto:contact@novamatrixin.cloud" style="color:var(--text-muted);">contact@novamatrixin.cloud</a></span>
     </div>
     <p class="disclaimer">* Finmatrix tools provide estimations for educational purposes only. Always consult a licensed CFP® or tax advisor before making major financial commitments.</p>
   </div>
@@ -455,16 +455,10 @@ let currentCategory = 'all';
 function filterByCategory(category, btnEl) {
   currentCategory = category;
   document.querySelectorAll('.category-pill').forEach(btn => {
-    btn.style.background = 'var(--bg2)';
-    btn.style.color = 'var(--text)';
-    btn.style.border = '1px solid var(--border)';
     btn.classList.remove('active');
   });
 
   if (btnEl) {
-    btnEl.style.background = 'var(--accent)';
-    btnEl.style.color = '#000';
-    btnEl.style.border = 'none';
     btnEl.classList.add('active');
   }
 

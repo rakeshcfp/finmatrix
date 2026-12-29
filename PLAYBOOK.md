@@ -447,7 +447,7 @@ When a user submits the modal in `js/lead-capture.js`, it dispatches this JSON p
 If the n8n webhook is offline or empty, `js/lead-capture.js` automatically falls back to `subscribe.php`:
 * Appends lead to local CSV: `leads_database.csv`.
 * Sends transactional HTML email with download buttons via Hostinger PHP `mail()`.
-* Sends an instant admin alert notification to `novamatrix1564@gmail.com`.
+* Sends an instant admin alert notification to `contact@novamatrixin.cloud`.
 
 ---
 

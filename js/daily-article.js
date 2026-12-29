@@ -101,22 +101,17 @@ function renderDailyFeaturedTopicBanner(containerId, isSubfolder = false) {
   const articleLink = isSubfolder ? topic.link : 'articles/' + topic.link;
 
   container.innerHTML = `
-    <div style="background:linear-gradient(135deg, rgba(0,212,170,0.12), rgba(0,152,255,0.08));border:1px solid var(--accent);border-radius:var(--radius);padding:28px;margin-bottom:36px;position:relative;overflow:hidden;">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span style="width:10px;height:10px;border-radius:50%;background:#ff4757;box-shadow:0 0 10px #ff4757;display:inline-block;animation:pulse 1.5s infinite;"></span>
-          <span class="chip orange" style="font-size:0.7rem;font-weight:700;">🔥 TODAY'S TRENDING FEATURED TOPIC</span>
-          <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">(${todayDateStr})</span>
-        </div>
-        <span style="font-size:0.75rem;color:var(--accent);background:var(--bg3);padding:4px 10px;border-radius:100px;border:1px solid var(--border);">⏱ Next Topic in ${timeRemaining}</span>
+    <div class="daily-briefing-card">
+      <div class="daily-briefing-meta">
+        <span><span class="daily-briefing-kicker">Featured Research</span> · ${topic.tag} · ${todayDateStr}</span>
+        <span>${topic.readTime}</span>
       </div>
 
-      <h2 style="font-family:var(--font-heading);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:800;margin-bottom:10px;color:var(--text);">${topic.title}</h2>
-      <p style="color:var(--text-muted);font-size:0.95rem;max-width:760px;margin-bottom:20px;line-height:1.6;">${topic.summary}</p>
+      <h2 style="font-family:var(--font-heading);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;line-height:1.22;letter-spacing:-0.02em;margin-bottom:10px;color:var(--text);">${topic.title}</h2>
+      <p style="color:var(--text-muted);font-size:0.96rem;max-width:740px;margin-bottom:22px;line-height:1.65;">${topic.summary}</p>
       
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <a href="${articleLink}" class="btn-primary" style="padding:10px 20px;font-size:0.9rem;">Read Today's Trending Guide →</a>
-        <span style="font-size:0.8rem;color:var(--text-muted);">⏱ ${topic.readTime} · Category: <strong style="color:var(--accent);">${topic.tag}</strong></span>
+        <a href="${articleLink}" class="btn-primary">Read the Guide →</a>
       </div>
     </div>
   `;
