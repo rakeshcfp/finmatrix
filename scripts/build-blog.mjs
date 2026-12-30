@@ -478,7 +478,14 @@ let hubHtml = generateArticlesHubHtml(BLOG_ARTICLES);
 if (existingNewsCards.length) {
   const gridAnchor = '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px;">';
   if (hubHtml.includes(gridAnchor)) {
-    hubHtml = hubHtml.replace(gridAnchor, `${gridAnchor}\n${existingNewsCards.join('\n')}`);
+    const stickymanNewsCards = existingNewsCards.map(card =>
+      card
+        .replace(/src="\/assets\/news\/[^"]*tax[^"]*"/gi, 'src="/assets/images/stickyman-calculators-hub.svg"')
+        .replace(/src="\/assets\/news\/[^"]*social-security[^"]*"/gi, 'src="/assets/images/stickyman-retirement-wealth.svg"')
+        .replace(/src="\/assets\/news\/[^"]*mortgage[^"]*"/gi, 'src="/assets/images/stickyman-quiz-house-poor.svg"')
+        .replace(/src="\/assets\/news\/[^"]*"/gi, 'src="/assets/images/stickyman-articles-hub.svg"')
+    );
+    hubHtml = hubHtml.replace(gridAnchor, `${gridAnchor}\n${stickymanNewsCards.join('\n')}`);
   }
 }
 fs.writeFileSync(hubPath, hubHtml, 'utf8');
