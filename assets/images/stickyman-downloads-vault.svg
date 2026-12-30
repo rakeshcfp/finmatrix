@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f6f7f8"/>
+  <g stroke="#0b1f33" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <ellipse cx="400" cy="415" rx="280" ry="16" fill="#cbd5e1" opacity="0.5"/>
+  <!-- Spreadsheet & Toolkit Vault -->
+  <rect x="370" y="120" width="230" height="275" rx="18" fill="#0b1f33" stroke="#0b6b4f" stroke-width="4"/>
+  <rect x="396" y="146" width="178" height="118" rx="10" fill="#ffffff" stroke="#d4a853" stroke-width="3"/>
+  <path d="M412 180 H558 M412 206 H558 M412 232 H520 M468 158 V250" stroke="#0b6b4f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Download Arrow Badge -->
+  <circle cx="485" cy="322" r="34" fill="#0b6b4f" stroke="#34d399" stroke-width="3"/>
+  <path d="M485 304 V336 M471 324 L485 338 L499 324" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold Coins -->
+  <ellipse cx="655" cy="382" rx="26" ry="8" fill="#d4a853" stroke="#0b1f33" stroke-width="2"/>
+  <ellipse cx="655" cy="366" rx="26" ry="8" fill="#d4a853" stroke="#0b1f33" stroke-width="2"/>
+  <ellipse cx="655" cy="350" rx="26" ry="8" fill="#d4a853" stroke="#0b1f33" stroke-width="2"/>
+  <!-- Stickyman Presenting Vault -->
+  <circle cx="220" cy="175" r="28" fill="#ffffff" stroke="#0b1f33" stroke-width="5"/>
+  <circle cx="212" cy="171" r="2.8" fill="#0b1f33"/><circle cx="229" cy="171" r="2.8" fill="#0b1f33"/>
+  <path d="M212 183c5 4 12 4 17 0" stroke="#0b6b4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M220 203 V308" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="220,209 214,231 220,243 226,231" fill="#d4a853"/>
+  <path d="M220 228 L295 205 L368 205" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M220 228 L175 262 L182 296" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M220 308 L192 402 M220 308 L248 402" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M178 404h22M242 404h22" stroke="#0b6b4f" stroke-width="5" stroke-linecap="round"/>
+</svg>

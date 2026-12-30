@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f6f7f8"/>
+  <g stroke="#0b1f33" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <ellipse cx="400" cy="415" rx="280" ry="16" fill="#cbd5e1" opacity="0.5"/>
+  <!-- Strategy Guideboard -->
+  <rect x="355" y="110" width="290" height="270" rx="18" fill="#ffffff" stroke="#0b1f33" stroke-width="4"/>
+  <rect x="380" y="138" width="120" height="16" rx="8" fill="#0b6b4f"/>
+  <path d="M380 185 H610 M380 215 H580 M380 245 H540" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+  <path d="M385 335 L445 298 L505 312 L595 258" stroke="#d4a853" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="595" cy="258" r="10" fill="#0b6b4f"/>
+  <!-- Stickyman with Magnifier -->
+  <circle cx="215" cy="175" r="28" fill="#ffffff" stroke="#0b1f33" stroke-width="5"/>
+  <circle cx="207" cy="171" r="2.8" fill="#0b1f33"/><circle cx="224" cy="171" r="2.8" fill="#0b1f33"/>
+  <path d="M207 183c5 4 12 4 17 0" stroke="#0b6b4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M215 203 V308" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="215,209 209,231 215,243 221,231" fill="#d4a853"/>
+  <path d="M215 228 L295 215 L335 190" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="352" cy="178" r="20" fill="#d1fae5" fill-opacity="0.65" stroke="#0b6b4f" stroke-width="4"/>
+  <path d="M215 228 L172 268 L182 298" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M215 308 L188 402 M215 308 L244 402" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M174 404h22M238 404h22" stroke="#0b6b4f" stroke-width="5" stroke-linecap="round"/>
+</svg>

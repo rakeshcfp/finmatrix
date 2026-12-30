@@ -9,15 +9,26 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const calcsPath = path.join(ROOT_DIR, 'config', 'calculators.json');
 const calcs = JSON.parse(fs.readFileSync(calcsPath, 'utf8'));
 
+function getStickymanForCategory(cat) {
+  switch ((cat || '').toLowerCase()) {
+    case 'debt': return '/assets/images/stickyman-debt-credit.svg';
+    case 'housing': return '/assets/images/stickyman-quiz-house-poor.svg';
+    case 'income-tax': return '/assets/images/stickyman-calculators-hub.svg';
+    case 'savings-investing': return '/assets/images/stickyman-retirement-wealth.svg';
+    case 'loans':
+    default: return '/assets/images/stickyman-calculators-hub.svg';
+  }
+}
+
 function createCard(c) {
   const popularClass = c.popular ? 'card-popular' : '';
   const badgeClass = c.popular ? 'orange' : '';
-  const icon = c.icon || '🧮';
   const title = c.shortName || c.name;
   const badge = c.badge || c.category;
+  const imgSrc = getStickymanForCategory(c.category);
 
   return `      <a href="${c.url}" class="card ${popularClass}" data-category="${c.category}" data-id="${c.id}">
-        <div class="card-icon">${icon}</div>
+        <img src="${imgSrc}" alt="${title} Stickyman illustration" class="stickyman-card-banner" loading="lazy">
         <h3>${title}</h3>
         <p>${c.description}</p>
         <div class="card-footer">

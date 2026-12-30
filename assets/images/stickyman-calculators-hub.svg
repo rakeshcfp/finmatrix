@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f6f7f8"/>
+  <g stroke="#0b1f33" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <ellipse cx="400" cy="415" rx="280" ry="16" fill="#cbd5e1" opacity="0.5"/>
+  <!-- Calculator Console -->
+  <rect x="330" y="135" width="310" height="205" rx="16" fill="#0b1f33" stroke="#0b6b4f" stroke-width="4"/>
+  <rect x="352" y="158" width="130" height="84" rx="10" fill="#0f2c46" stroke="#34d399" stroke-width="2.5"/>
+  <path d="M368 220 L398 196 L426 206 L464 174" stroke="#d4a853" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="555" cy="200" r="38" fill="#0f2c46" stroke="#d4a853" stroke-width="3.5"/>
+  <path d="M555 200 L555 162 A38 38 0 0 1 591 212 Z" fill="#0b6b4f"/>
+  <rect x="352" y="262" width="266" height="54" rx="8" fill="#173a5a"/>
+  <circle cx="385" cy="289" r="11" fill="#34d399"/>
+  <circle cx="425" cy="289" r="11" fill="#d4a853"/>
+  <rect x="460" y="280" width="135" height="18" rx="6" fill="#0b6b4f"/>
+  <!-- Desk Stand -->
+  <path d="M485 340 V405 M430 405 H540" stroke="#0b1f33" stroke-width="8" stroke-linecap="round"/>
+  <!-- Stickyman Operating Calculator -->
+  <circle cx="205" cy="170" r="28" fill="#ffffff" stroke="#0b1f33" stroke-width="5"/>
+  <circle cx="197" cy="166" r="2.8" fill="#0b1f33"/><circle cx="214" cy="166" r="2.8" fill="#0b1f33"/>
+  <path d="M197 178c5 4 12 4 17 0" stroke="#0b6b4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M205 198 V305" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="205,204 199,226 205,238 211,226" fill="#d4a853"/>
+  <path d="M205 224 L268 252 L328 240" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205 224 L158 260 L166 292" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205 305 L178 402 M205 305 L234 402" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M164 404h22M228 404h22" stroke="#0b6b4f" stroke-width="5" stroke-linecap="round"/>
+</svg>

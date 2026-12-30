@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f6f7f8"/>
+  <g stroke="#0b1f33" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <ellipse cx="400" cy="415" rx="280" ry="16" fill="#cbd5e1" opacity="0.5"/>
+  <!-- Privacy & Math Shield -->
+  <path d="M510 115 L610 150 V240 C610 310 560 355 510 380 C460 355 410 310 410 240 V150 Z" fill="#0b1f33" stroke="#0b6b4f" stroke-width="5"/>
+  <path d="M472 242 L498 268 L552 212" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="590" cy="145" r="24" fill="#d4a853" stroke="#0b1f33" stroke-width="3"/>
+  <text x="590" y="153" text-anchor="middle" font-family="monospace" font-size="22" font-weight="900" fill="#0b1f33">%</text>
+  <!-- Stickyman Researcher -->
+  <circle cx="235" cy="172" r="28" fill="#ffffff" stroke="#0b1f33" stroke-width="5"/>
+  <circle cx="227" cy="168" r="2.8" fill="#0b1f33"/><circle cx="244" cy="168" r="2.8" fill="#0b1f33"/>
+  <path d="M227 180c5 4 12 4 17 0" stroke="#0b6b4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M235 200 V306" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="235,206 229,228 235,240 241,228" fill="#d4a853"/>
+  <path d="M235 224 L318 228 L402 224" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M235 224 L188 260 L196 294" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M235 306 L208 402 M235 306 L264 402" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M194 404h22M258 404h22" stroke="#0b6b4f" stroke-width="5" stroke-linecap="round"/>
+</svg>

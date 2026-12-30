@@ -346,9 +346,23 @@ document.addEventListener('DOMContentLoaded', () => {
 </html>`;
 }
 
+function getStickymanForArticleCategory(cat) {
+  const c = (cat || '').toLowerCase();
+  if (c.includes('debt') || c.includes('credit')) return '/assets/images/stickyman-debt-credit.svg';
+  if (c.includes('home') || c.includes('mortgage') || c.includes('rent')) return '/assets/images/stickyman-quiz-house-poor.svg';
+  if (c.includes('retire') || c.includes('invest') || c.includes('wealth')) return '/assets/images/stickyman-retirement-wealth.svg';
+  if (c.includes('saving') || c.includes('budget') || c.includes('emergency')) return '/assets/images/stickyman-quiz-emergency.svg';
+  return '/assets/images/stickyman-articles-hub.svg';
+}
+
 function generateArticlesHubHtml(articles) {
-  const cardsHtml = Object.values(articles).map(a => `
+  const cardsHtml = Object.values(articles).map(a => {
+    const thumb = getStickymanForArticleCategory(a.category);
+    return `
     <article class="article-hub-card">
+      <a href="/articles/${a.slug}.html" style="display:block;padding:14px 14px 0 14px;">
+        <img src="${thumb}" alt="${escapeHtml(a.title)} Stickyman illustration" class="stickyman-card-banner" style="margin-bottom:0;" loading="lazy">
+      </a>
       <div class="article-hub-body">
         <div class="article-hub-meta">
           <span class="article-hub-tag">${escapeHtml(a.category)}</span>
@@ -364,7 +378,8 @@ function generateArticlesHubHtml(articles) {
         <a href="/articles/${a.slug}.html">Read Guide &rarr;</a>
       </div>
     </article>
-  `).join('\n');
+  `;
+  }).join('\n');
 
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -401,14 +416,19 @@ function generateArticlesHubHtml(articles) {
 </nav>
 
 <div style="max-width:1200px;margin:0 auto;padding:40px 20px 80px 20px;">
-  <div style="text-align:center;margin-bottom:48px;">
-    <span class="chip green" style="margin-bottom:12px;display:inline-block;">📚 Educational Hub</span>
-    <h1 style="font-family:var(--font-heading);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--text);margin-bottom:14px;">
-      Financial Strategy Guides & Roadmaps
-    </h1>
-    <p style="font-size:1.1rem;color:var(--text-muted);max-width:680px;margin:0 auto;line-height:1.6;">
-      Actionable mathematical guides, debt elimination frameworks, and retirement strategies written by quantitative researchers.
-    </p>
+  <div class="page-hero-split" style="margin-bottom:44px;background:var(--bg2, #0f2740);border:1px solid var(--border);border-radius:18px;padding:28px 32px;">
+    <div>
+      <span class="chip green" style="margin-bottom:12px;display:inline-block;">📚 Educational Hub</span>
+      <h1 style="font-family:var(--font-heading);font-size:clamp(2rem,4vw,2.6rem);font-weight:800;color:var(--text);margin-bottom:14px;">
+        Financial Strategy Guides & Roadmaps
+      </h1>
+      <p style="font-size:1.05rem;color:var(--text-muted);max-width:620px;margin:0;line-height:1.6;">
+        Actionable mathematical guides, debt elimination frameworks, and retirement strategies illustrated with Finmatrix Stickyman.
+      </p>
+    </div>
+    <div class="stickyman-hero-visual">
+      <img src="/assets/images/stickyman-articles-hub.svg" alt="Finmatrix Stickyman reading financial strategy guides" />
+    </div>
   </div>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px;">
