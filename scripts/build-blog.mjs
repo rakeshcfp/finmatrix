@@ -480,9 +480,9 @@ if (existingNewsCards.length) {
   if (hubHtml.includes(gridAnchor)) {
     const stickymanNewsCards = existingNewsCards.map(card =>
       card
-        .replace(/src="\/assets\/news\/[^"]*tax[^"]*"/gi, 'src="/assets/images/stickyman-calculators-hub.svg"')
-        .replace(/src="\/assets\/news\/[^"]*social-security[^"]*"/gi, 'src="/assets/images/stickyman-retirement-wealth.svg"')
-        .replace(/src="\/assets\/news\/[^"]*mortgage[^"]*"/gi, 'src="/assets/images/stickyman-quiz-house-poor.svg"')
+        .replace(/src="\/assets\/(?:news|images)\/[^"]*(?:tax|guide_tax)[^"]*\.jpg"/gi, 'src="/assets/images/stickyman-calculators-hub.svg"')
+        .replace(/src="\/assets\/(?:news|images)\/[^"]*(?:social-security|finance_hero)[^"]*\.jpg"/gi, 'src="/assets/images/stickyman-retirement-wealth.svg"')
+        .replace(/src="\/assets\/(?:news|images)\/[^"]*(?:mortgage|housing)[^"]*\.jpg"/gi, 'src="/assets/images/stickyman-quiz-house-poor.svg"')
         .replace(/src="\/assets\/news\/[^"]*"/gi, 'src="/assets/images/stickyman-articles-hub.svg"')
     );
     hubHtml = hubHtml.replace(gridAnchor, `${gridAnchor}\n${stickymanNewsCards.join('\n')}`);
