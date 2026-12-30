@@ -113,7 +113,10 @@ function renderDailyTrendingTipsWidget(containerId, isSubFolder = false) {
     <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--border);">
       <div>
         <div class="section-label">Daily Briefing</div>
-        <h2 style="font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600;letter-spacing:-0.02em;color:var(--text);">Practical Money Insights</h2>
+        <h2 class="section-heading-stickyman" style="font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600;letter-spacing:-0.02em;color:var(--text);">
+          <img src="/assets/images/stickyman-articles-hub.svg" alt="Stickyman Daily Briefing" class="section-heading-stickyman-icon" loading="lazy">
+          <span>Practical Money Insights</span>
+        </h2>
       </div>
       <span style="font-size:0.82rem;color:var(--text-muted);font-family:var(--font-mono);">${todayStr}</span>
     </div>

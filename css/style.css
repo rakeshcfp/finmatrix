@@ -2533,6 +2533,23 @@ footer {
   border-radius: 12px;
 }
 
+.section-heading-stickyman {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-heading-stickyman-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border, #cbd5e1);
+  background: #f6f7f8;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+
 @media (max-width: 960px) {
   .blog-page .article-grid {
     grid-template-columns: 1fr;
