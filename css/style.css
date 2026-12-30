@@ -2401,3 +2401,17 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* Corporate SVG Icon Container for Calculator Hubs & Directory */
+.card-icon.card-icon-svg {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--accent-soft, #e8f3ef);
+  color: var(--accent, #0b6b4f);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border: 1px solid rgba(11, 107, 79, 0.14);
+}
