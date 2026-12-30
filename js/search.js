@@ -28,11 +28,23 @@
     return icons[category] || icons['loans'];
   }
 
+  function getStickymanCardBanner(category) {
+    switch ((category || '').toLowerCase()) {
+      case 'debt': return '/assets/images/stickyman-debt-credit.svg';
+      case 'housing': return '/assets/images/stickyman-quiz-house-poor.svg';
+      case 'savings-investing': return '/assets/images/stickyman-retirement-wealth.svg';
+      case 'income-tax':
+      case 'loans':
+      default: return '/assets/images/stickyman-calculators-hub.svg';
+    }
+  }
+
   function createCalculatorCard(calc) {
+    const title = calc.shortName || calc.name;
     return `
       <a href="${calc.url}" class="card ${calc.popular ? 'card-popular' : ''}" data-category="${calc.category}" data-id="${calc.id}">
-        <div class="card-icon card-icon-svg">${getCategorySvgIcon(calc.category)}</div>
-        <h3>${calc.shortName || calc.name}</h3>
+        <img src="${getStickymanCardBanner(calc.category)}" alt="${title} Stickyman illustration" class="stickyman-card-banner" loading="lazy">
+        <h3>${title}</h3>
         <p>${calc.description}</p>
         <div class="card-footer">
           <span class="chip ${calc.popular ? 'orange' : ''}">${calc.badge || calc.category}</span>

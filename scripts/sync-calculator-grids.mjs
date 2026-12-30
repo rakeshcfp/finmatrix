@@ -59,7 +59,7 @@ if (fs.existsSync(calcIndexPath)) {
               content.substring(containerDivEndIdx);
     
     // Ensure search.js has cache-buster
-    content = content.replace(/\/js\/search\.js(\?v=[^"']*)?/, '/js/search.js?v=20261106_4');
+    content = content.replace(/\/js\/search\.js(\?v=[^"']*)?/, '/js/search.js?v=20261231_1');
     fs.writeFileSync(calcIndexPath, content, 'utf8');
     console.log(`[OK] Pre-rendered ${calcs.length} cards in calculators/index.html`);
   } else {
