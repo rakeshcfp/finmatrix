@@ -11,6 +11,8 @@ print("--- Building POSIX-Compliant Linux Deployable ZIP for Hostinger ---")
 # Files to include directly in root
 FILES_TO_INCLUDE = [
     'index.html',
+    'quiz.js',
+    'styles.css',
     'about.html',
     'contact.html',
     'editorial-policy.html',
@@ -46,6 +48,7 @@ DIRS_TO_INCLUDE = [
     'assets',
     'articles',
     'downloads',
+    'quizzes',
     'src'
 ]
 

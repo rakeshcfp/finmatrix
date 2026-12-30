@@ -62,6 +62,21 @@ calculators.forEach(c => {
   });
 });
 
+// Add dedicated quiz landing pages
+const quizzesDir = path.join(ROOT_DIR, 'quizzes');
+if (fs.existsSync(quizzesDir)) {
+  const quizFiles = fs.readdirSync(quizzesDir).filter(f => f.endsWith('.html'));
+  quizFiles.forEach(f => {
+    const urlPath = f === 'index.html' ? '/quizzes/' : `/quizzes/${f}`;
+    urls.push({
+      loc: `${DOMAIN}${urlPath}`,
+      lastmod: TODAY,
+      changefreq: 'weekly',
+      priority: f === 'index.html' ? '0.92' : '0.90'
+    });
+  });
+}
+
 // Add educational articles hub & articles
 const articlesDir = path.join(ROOT_DIR, 'articles');
 if (fs.existsSync(articlesDir)) {

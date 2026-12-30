@@ -42,6 +42,10 @@
         } else {
           el.value = value;
         }
+        try {
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        } catch (_) {}
         modified = true;
       }
     });
@@ -260,4 +264,12 @@
 
   window.FinmatrixEngine = engine;
   window.FinmatrixToolEngine = engine;
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.location.search) {
+        restoreInputsFromUrl();
+      }
+    });
+  }
 })();

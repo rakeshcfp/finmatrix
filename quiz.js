@@ -1604,6 +1604,34 @@
     }
   }
 
+  const ARCHETYPE_IMPACT = {
+    firefighter: 'Potential 12-month impact: ~$1,200–$3,400/yr in avoided 20%+ APR interest.',
+    match: 'Potential 12-month impact: ~$1,500–$4,500/yr in uncaptured employer match & tax savings.',
+    cash: 'Potential 12-month impact: ~$450–$1,400/yr in risk-free HYSA yield vs. 0.01% checking.',
+    house: 'Potential 5-year impact: ~$12,000–$35,000+ in avoided closing/PMI & opportunity cost.',
+    tax: 'Potential 12-month impact: ~$800–$2,800/yr in smarter withholding & deduction timing.',
+    optimizer: 'Potential 10-year impact: ~$25,000–$85,000+ from asset location & fee optimization.'
+  };
+
+  function buildQuizCalcUrl(baseUrl, quizId, answers) {
+    if (!baseUrl) return '/';
+    const params = new URLSearchParams();
+    if (quizId === 'rent-vs-buy' && Array.isArray(answers)) {
+      const stayMap = [2, 4, 7, 10];
+      const downMap = [5, 10, 20];
+      if (answers[0] !== undefined && stayMap[answers[0]] !== undefined) params.set('horizonYears', String(stayMap[answers[0]]));
+      if (answers[2] !== undefined && downMap[answers[2]] !== undefined) params.set('downPaymentPct', String(downMap[answers[2]]));
+    } else if (quizId === '401k-cash' && Array.isArray(answers)) {
+      const pctMap = [3, 6, 10, 15];
+      if (answers[0] !== undefined && pctMap[answers[0]] !== undefined) params.set('employeePct', String(pctMap[answers[0]]));
+    } else if (quizId === 'emergency-hysa' && Array.isArray(answers)) {
+      const saveMap = [250, 500, 850];
+      if (answers[1] !== undefined && saveMap[answers[1]] !== undefined) params.set('monthly-save', String(saveMap[answers[1]]));
+    }
+    const qs = params.toString();
+    return qs ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${qs}` : baseUrl;
+  }
+
   function renderResultsSection(archetype, shouldScroll) {
     const section = document.getElementById('quiz-results');
     const mount = document.getElementById('quiz-results-mount');
@@ -1620,6 +1648,7 @@
           <div class="results-blindspot">
             <div class="results-blindspot-label">#1 Blind Spot to Fix First</div>
             <p>${escapeHtml(archetype.blindSpot)}</p>
+            ${ARCHETYPE_IMPACT[archetype.id] ? `<p style="margin-top:8px;font-weight:700;color:var(--accent-dark,#0f5a3e);">${escapeHtml(ARCHETYPE_IMPACT[archetype.id])}</p>` : ''}
           </div>
 
           <div class="results-plan">
@@ -1908,6 +1937,10 @@
 
       const primaryCta = verdict.ctas.find((c) => c.primary) || verdict.ctas[0];
       const secondaryCta = verdict.ctas.find((c) => c !== primaryCta);
+      const primaryUrl = primaryCta ? buildQuizCalcUrl(primaryCta.url, activeModalQuiz.id, modalAnswers) : '';
+      const secondaryUrl = secondaryCta ? buildQuizCalcUrl(secondaryCta.url, activeModalQuiz.id, modalAnswers) : '';
+      const shareQuizUrl = `https://finmatrix.cloud/quizzes/${activeModalQuiz.id}.html`;
+      const shareVerdictText = `I scored "${verdict.headline}" on the 60-sec ${activeModalQuiz.title} quiz on Finmatrix! Test yours:`;
 
       bodyEl.innerHTML = `
         <div class="quiz-progress-track" aria-hidden="true">
@@ -1919,12 +1952,24 @@
           <h3 class="modal-result-verdict">${escapeHtml(verdict.headline)}</h3>
           <p class="modal-result-copy">${escapeHtml(verdict.copy)}</p>
           <div class="modal-cta-stack">
-            ${primaryCta ? `<a href="${escapeHtml(primaryCta.url)}" class="btn-modal-primary">${escapeHtml(primaryCta.label)} →</a>` : ''}
-            ${secondaryCta ? `<a href="${escapeHtml(secondaryCta.url)}" class="btn-modal-secondary">${escapeHtml(secondaryCta.label)}</a>` : ''}
+            ${primaryCta ? `<a href="${escapeHtml(primaryUrl)}" class="btn-modal-primary">${escapeHtml(primaryCta.label)} →</a>` : ''}
+            ${secondaryCta ? `<a href="${escapeHtml(secondaryUrl)}" class="btn-modal-secondary">${escapeHtml(secondaryCta.label)}</a>` : ''}
+          </div>
+          <div class="modal-webhook-mini" id="mini-quiz-webhook-card" style="margin:14px auto 10px;padding:12px 14px;border:1px solid rgba(15,23,42,0.12);border-radius:12px;background:#f8fafc;max-width:420px;text-align:left;">
+            <div style="font-size:0.8rem;font-weight:700;color:#0f172a;margin-bottom:6px;">Email me this verdict &amp; calculator checklist</div>
+            <form class="webhook-form" id="mini-quiz-webhook-form" novalidate style="display:flex;gap:8px;">
+              <label for="mini-quiz-email" class="sr-only">Email address</label>
+              <input type="email" id="mini-quiz-email" name="email" class="webhook-input" placeholder="you@example.com" autocomplete="email" required style="flex:1;min-width:0;">
+              <button type="submit" class="btn-modal-primary" id="mini-quiz-webhook-submit" style="padding:8px 14px;font-size:0.82rem;white-space:nowrap;">Send</button>
+            </form>
+            <div class="webhook-status" id="mini-quiz-webhook-status" role="status" aria-live="polite"></div>
           </div>
           <div class="quiz-share-row" style="justify-content:center;" aria-label="Share this challenge">
-            <a class="btn-share-social" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://finmatrix.cloud/?quest=${activeModalQuiz.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
-            <a class="btn-share-social" href="https://wa.me/?text=${encodeURIComponent(`Try this 60-sec "${activeModalQuiz.title}" challenge on Finmatrix: https://finmatrix.cloud/?quest=${activeModalQuiz.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <button type="button" class="btn-share-social" id="modal-copy-share-btn">Copy Challenge Link</button>
+            <a class="btn-share-social" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareQuizUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="btn-share-social" href="https://pinterest.com/pin/create/button/?url=${encodeURIComponent(shareQuizUrl)}&description=${encodeURIComponent(shareVerdictText + ' ' + shareQuizUrl)}" target="_blank" rel="noopener noreferrer">Pinterest</a>
+            <a class="btn-share-social" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareVerdictText)}&url=${encodeURIComponent(shareQuizUrl)}" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn-share-social" href="https://wa.me/?text=${encodeURIComponent(shareVerdictText + ' ' + shareQuizUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
           <div class="modal-secondary-links">
             <button type="button" class="quiz-back-btn" id="modal-back-btn">← Back</button>
@@ -1935,6 +1980,49 @@
           </div>
         </div>
       `;
+
+      const copyModalBtn = document.getElementById('modal-copy-share-btn');
+      if (copyModalBtn) {
+        copyModalBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(`${shareVerdictText} ${shareQuizUrl}`);
+            copyModalBtn.textContent = '✓ Link Copied!';
+            setTimeout(() => { copyModalBtn.textContent = 'Copy Challenge Link'; }, 2000);
+          } catch (_) {}
+        });
+      }
+
+      const miniForm = document.getElementById('mini-quiz-webhook-form');
+      if (miniForm) {
+        miniForm.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const emailEl = document.getElementById('mini-quiz-email');
+          const statusEl = document.getElementById('mini-quiz-webhook-status');
+          const submitEl = document.getElementById('mini-quiz-webhook-submit');
+          const email = emailEl ? emailEl.value.trim() : '';
+          if (!isValidEmail(email)) {
+            if (statusEl) { statusEl.className = 'webhook-status is-error'; statusEl.textContent = 'Please enter a valid email address.'; }
+            if (emailEl) emailEl.focus();
+            return;
+          }
+          submitEl.disabled = true;
+          submitEl.textContent = 'Sending...';
+          const outcome = await submitToWebhook({
+            source: 'finmatrix_mini_quiz',
+            resource_id: `quiz-${activeModalQuiz.id}`,
+            resource_title: `${activeModalQuiz.title}: ${verdict.headline}`,
+            email,
+            verdict_headline: verdict.headline,
+            recommended_calculators: [primaryUrl, secondaryUrl].filter(Boolean),
+            page_source: window.location.pathname,
+            timestamp: new Date().toISOString()
+          });
+          const cardEl = document.getElementById('mini-quiz-webhook-card');
+          if (cardEl) {
+            cardEl.innerHTML = `<div style="font-size:0.82rem;font-weight:700;color:#059669;">✓ ${escapeHtml(outcome.mode === 'live' ? `Sent to ${email}!` : `Saved for ${email} (offline demo mode).`)}</div>`;
+          }
+        });
+      }
 
       document.getElementById('modal-back-btn').addEventListener('click', () => {
         modalStep = total - 1;
@@ -2139,14 +2227,34 @@
     }
 
     document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      const confirmBackdrop = document.getElementById('confirm-modal-backdrop');
-      if (confirmBackdrop && !confirmBackdrop.hidden) {
-        closeConfirmResetModal();
+      const tag = (event.target && event.target.tagName) ? event.target.tagName.toLowerCase() : '';
+      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+      if (event.key === 'Escape') {
+        const confirmBackdrop = document.getElementById('confirm-modal-backdrop');
+        if (confirmBackdrop && !confirmBackdrop.hidden) {
+          closeConfirmResetModal();
+          return;
+        }
+        if (activeModalQuiz) {
+          closeMiniQuiz();
+        }
         return;
       }
-      if (activeModalQuiz) {
-        closeMiniQuiz();
+      if (!isTyping && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+        const optIdx = keyMap[String(event.key || '').toLowerCase()];
+        if (optIdx !== undefined) {
+          if (activeModalQuiz) {
+            const btn = document.querySelector(`#mini-quiz-modal-body .quiz-option[data-modal-opt="${optIdx}"]`);
+            if (btn) btn.click();
+          } else {
+            const btn = document.querySelector(`#flagship-quiz-card .quiz-option[data-opt-index="${optIdx}"]`);
+            if (btn && flagshipStep < FLAGSHIP_QUESTIONS.length) {
+              const rect = btn.getBoundingClientRect();
+              if (rect.top >= -100 && rect.bottom <= window.innerHeight + 150) btn.click();
+            }
+          }
+        }
       }
     });
   }
@@ -2190,6 +2298,8 @@
       }
 
       if (sharedQuest && MINI_QUIZZES.some((q) => q.id === sharedQuest)) {
+        const quizSection = document.getElementById('quizzes');
+        if (quizSection) quizSection.scrollIntoView({ behavior: 'auto', block: 'start' });
         window.setTimeout(() => openMiniQuiz(sharedQuest), 150);
       }
     } catch (_) {}
