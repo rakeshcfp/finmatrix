@@ -1672,13 +1672,18 @@
             <span id="results-copy-status" class="quiz-hint" role="status" aria-live="polite"></span>
           </div>
 
-          <div class="quiz-share-row" aria-label="Share your money archetype">
-            <span class="quiz-share-label">Challenge friends:</span>
-            <a class="btn-share-social" id="share-fb-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a class="btn-share-social" id="share-x-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`My Finmatrix Money Archetype is "${archetype.name}"! Take the 60-sec quiz to find yours:`)}&url=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-            <a class="btn-share-social" id="share-pin-btn" href="https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}&description=${encodeURIComponent(`My Money Archetype: ${archetype.name} — Discover your financial blind spot in 60 seconds on Finmatrix.`)}" target="_blank" rel="noopener noreferrer">Pinterest</a>
-            <a class="btn-share-social" id="share-wa-btn" href="https://wa.me/?text=${encodeURIComponent(`My Finmatrix Money Archetype is "${archetype.name}"! Take the 60-sec quiz: https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            ${typeof navigator !== 'undefined' && typeof navigator.share === 'function' ? '<button type="button" class="btn-share-social" id="share-native-btn">Share…</button>' : ''}
+          <div class="quiz-share-box" style="margin-top:18px;padding:16px 18px;border-radius:14px;border:1.5px solid rgba(11,107,79,0.22);background:linear-gradient(135deg, rgba(11,107,79,0.06), rgba(212,168,83,0.08));">
+            <div style="font-size:0.92rem;font-weight:800;color:var(--text,#0f172a);margin-bottom:4px;">📣 Share Your Result &amp; Challenge Friends</div>
+            <p style="font-size:0.82rem;color:var(--text-muted,#475569);margin:0 0 12px 0;">See how your money style compares—post your result or send it to a friend:</p>
+            <div class="quiz-share-row" aria-label="Share your money archetype" style="margin-top:0;">
+              <a class="btn-share-social" id="share-fb-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="btn-share-social" id="share-x-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`My Finmatrix Money Archetype is "${archetype.name}"! Take the 60-sec quiz to find yours:`)}&url=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+              <a class="btn-share-social" id="share-li-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn-share-social" id="share-pin-btn" href="https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}&description=${encodeURIComponent(`My Money Archetype: ${archetype.name} — Discover your financial blind spot in 60 seconds on Finmatrix.`)}" target="_blank" rel="noopener noreferrer">Pinterest</a>
+              <a class="btn-share-social" id="share-rd-btn" href="https://www.reddit.com/submit?url=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}&title=${encodeURIComponent(`I got "${archetype.name}" on the 60-sec Finmatrix Money Quiz`)}" target="_blank" rel="noopener noreferrer">Reddit</a>
+              <a class="btn-share-social" id="share-wa-btn" href="https://wa.me/?text=${encodeURIComponent(`My Finmatrix Money Archetype is "${archetype.name}"! Take the 60-sec quiz: https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              ${typeof navigator !== 'undefined' && typeof navigator.share === 'function' ? '<button type="button" class="btn-share-social" id="share-native-btn">More…</button>' : ''}
+            </div>
           </div>
         </div>
 
@@ -1977,12 +1982,17 @@
             </form>
             <div class="webhook-status" id="mini-quiz-webhook-status" role="status" aria-live="polite"></div>
           </div>
-          <div class="quiz-share-row" style="justify-content:center;" aria-label="Share this challenge">
-            <button type="button" class="btn-share-social" id="modal-copy-share-btn">Copy Challenge Link</button>
-            <a class="btn-share-social" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareQuizUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a class="btn-share-social" href="https://pinterest.com/pin/create/button/?url=${encodeURIComponent(shareQuizUrl)}&description=${encodeURIComponent(shareVerdictText + ' ' + shareQuizUrl)}" target="_blank" rel="noopener noreferrer">Pinterest</a>
-            <a class="btn-share-social" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareVerdictText)}&url=${encodeURIComponent(shareQuizUrl)}" target="_blank" rel="noopener noreferrer">X</a>
-            <a class="btn-share-social" href="https://wa.me/?text=${encodeURIComponent(shareVerdictText + ' ' + shareQuizUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <div class="quiz-share-box" style="margin:12px auto 6px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(11,107,79,0.22);background:#f0fdf4;max-width:440px;">
+            <div style="font-size:0.84rem;font-weight:800;color:#065f46;margin-bottom:8px;">📣 Share Your Score &amp; Challenge Friends</div>
+            <div class="quiz-share-row" style="justify-content:center;margin-top:0;" aria-label="Share this quiz result">
+              <button type="button" class="btn-share-social" id="modal-copy-share-btn">Copy Result</button>
+              <a class="btn-share-social" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareQuizUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="btn-share-social" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareVerdictText)}&url=${encodeURIComponent(shareQuizUrl)}" target="_blank" rel="noopener noreferrer">X</a>
+              <a class="btn-share-social" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareQuizUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn-share-social" href="https://pinterest.com/pin/create/button/?url=${encodeURIComponent(shareQuizUrl)}&description=${encodeURIComponent(shareVerdictText + ' ' + shareQuizUrl)}" target="_blank" rel="noopener noreferrer">Pinterest</a>
+              <a class="btn-share-social" href="https://www.reddit.com/submit?url=${encodeURIComponent(shareQuizUrl)}&title=${encodeURIComponent(shareVerdictText)}" target="_blank" rel="noopener noreferrer">Reddit</a>
+              <a class="btn-share-social" href="https://wa.me/?text=${encodeURIComponent(shareVerdictText + ' ' + shareQuizUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
           </div>
           <div class="modal-secondary-links">
             <button type="button" class="quiz-back-btn" id="modal-back-btn">← Back</button>
