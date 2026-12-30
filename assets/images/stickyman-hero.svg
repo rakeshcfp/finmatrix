@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081829"/>
+      <stop offset="100%" stop-color="#0f2c46"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#0b6b4f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <ellipse cx="420" cy="405" rx="250" ry="18" fill="#040d17" opacity="0.6"/>
+  <!-- Rising Wealth Bars -->
+  <rect x="410" y="290" width="44" height="105" rx="8" fill="#173a5a" stroke="#34d399" stroke-width="2"/>
+  <rect x="472" y="240" width="44" height="155" rx="8" fill="#173a5a" stroke="#34d399" stroke-width="2"/>
+  <rect x="534" y="185" width="44" height="210" rx="8" fill="url(#barGrad)"/>
+  <rect x="596" y="125" width="44" height="270" rx="8" fill="url(#barGrad)"/>
+  <!-- Upward Trend Arrow -->
+  <path d="M395 255 L485 190 L545 145 L625 82" stroke="#d4a853" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M602 80 L628 79 L625 105" stroke="#d4a853" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold Coins -->
+  <g fill="#d4a853" stroke="#fef3c7" stroke-width="2">
+    <ellipse cx="672" cy="382" rx="24" ry="8"/>
+    <ellipse cx="672" cy="368" rx="24" ry="8"/>
+    <ellipse cx="672" cy="354" rx="24" ry="8"/>
+    <circle cx="385" cy="145" r="18" fill="none" stroke="#d4a853" stroke-width="3"/>
+    <path d="M385 135v20M379 141h12" stroke="#d4a853" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Desk & Laptop -->
+  <rect x="235" y="315" width="150" height="12" rx="6" fill="#1e3a5f" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M255 327v68M365 327v68" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M285 315 L298 265 H355 L342 315 Z" fill="#0f2740" stroke="#5fd3a7" stroke-width="2.5"/>
+  <!-- Stickyman Character -->
+  <circle cx="195" cy="168" r="30" fill="#0b1f33" stroke="#f8fafc" stroke-width="5"/>
+  <circle cx="187" cy="164" r="3" fill="#f8fafc"/>
+  <circle cx="205" cy="164" r="3" fill="#f8fafc"/>
+  <path d="M187 177c5 5 13 5 18 0" stroke="#5fd3a7" stroke-width="3" stroke-linecap="round"/>
+  <!-- Torso & Tie -->
+  <path d="M195 198 L195 298" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="195,204 189,228 195,242 201,228" fill="#d4a853"/>
+  <!-- Arms (2 arms) -->
+  <path d="M195 220 L238 258 L278 292" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M195 220 L152 252 L145 288" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Legs -->
+  <path d="M195 298 L168 392" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+  <path d="M195 298 L224 392" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+  <path d="M155 394h20M218 394h22" stroke="#5fd3a7" stroke-width="5" stroke-linecap="round"/>
+</svg>

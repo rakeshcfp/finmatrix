@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f6f7f8"/>
+  <g stroke="#0b1f33" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <ellipse cx="400" cy="410" rx="280" ry="16" fill="#cbd5e1" opacity="0.5"/>
+  <!-- Debt Bars Going Down on Left -->
+  <rect x="330" y="140" width="46" height="260" rx="8" fill="#e2e8f0" stroke="#0b1f33" stroke-width="3"/>
+  <rect x="392" y="210" width="46" height="190" rx="8" fill="#cbd5e1" stroke="#0b1f33" stroke-width="3"/>
+  <rect x="454" y="290" width="46" height="110" rx="8" fill="#94a3b8" stroke="#0b1f33" stroke-width="3"/>
+  <!-- Downward Debt Curve -->
+  <path d="M353 118 L415 186 L477 265 L540 345" stroke="#b42318" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <!-- Rising Emerald Savings Bars on Right -->
+  <rect x="530" y="260" width="46" height="140" rx="8" fill="#d1fae5" stroke="#0b6b4f" stroke-width="3"/>
+  <rect x="592" y="185" width="46" height="215" rx="8" fill="#0b6b4f"/>
+  <path d="M553 235 L615 155 L675 110" stroke="#d4a853" stroke-width="5" stroke-linecap="round"/>
+  <path d="M652 108 L678 108 L675 134" stroke="#d4a853" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stickyman Pushing Debt Bar Down -->
+  <circle cx="205" cy="175" r="28" fill="#ffffff" stroke="#0b1f33" stroke-width="5"/>
+  <path d="M197 183c5 4 12 4 17 0" stroke="#0b6b4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M205 203 L222 298" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M210 225 L278 218 L328 215" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M210 225 L268 250 L328 248" stroke="#0b1f33" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 298 L175 398" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M222 298 L262 398" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M162 400h24M254 400h24" stroke="#0b6b4f" stroke-width="5" stroke-linecap="round"/>
+</svg>
