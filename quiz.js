@@ -1868,8 +1868,8 @@
     grid.innerHTML = MINI_QUIZZES.map((mq) => {
       const cleared = Boolean(gameState.completedQuests[mq.id]);
       const metaHtml = cleared
-        ? `<span class="quest-cleared">Cleared</span> · +180 XP earned`
-        : `${escapeHtml(mq.meta)} · <span class="quest-xp">+180 XP</span>`;
+        ? `<span class="quest-cleared">Completed</span>`
+        : `${escapeHtml(mq.meta)}`;
       const imgSrc = QUIZ_STICKYMAN_IMAGES[mq.id] || '/assets/images/stickyman-quizzes-hub.jpg';
       return `
       <button type="button" class="mini-quiz-card${cleared ? ' is-cleared' : ''}" data-mini-quiz="${escapeHtml(mq.id)}">
@@ -1880,7 +1880,7 @@
         <h3>${escapeHtml(mq.title)}</h3>
         <p>${escapeHtml(mq.teaser)}</p>
         <div class="mini-quiz-action">
-          <span>${cleared ? 'Replay quest →' : 'Play quest →'}</span>
+          <span>${cleared ? 'Retake quiz →' : 'Start quiz →'}</span>
           <span class="mini-quiz-dest">${escapeHtml(mq.destLabel)}</span>
         </div>
       </button>`;
@@ -1961,7 +1961,7 @@
         </div>
         <div class="modal-celebrate">
           <div class="modal-medallion" aria-hidden="true">${POPUP_ICONS.trophy}</div>
-          <div class="modal-xp-line">Challenge Cleared · +180 XP</div>
+          <div class="modal-xp-line">Quiz Completed</div>
           <h3 class="modal-result-verdict">${escapeHtml(verdict.headline)}</h3>
           <p class="modal-result-copy">${escapeHtml(verdict.copy)}</p>
           <div class="modal-cta-stack">
