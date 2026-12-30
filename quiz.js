@@ -1,7 +1,7 @@
 /**
  * FinMatrix — Interactive Personal Finance Quiz & Calculator Directory Engine
  * Powers:
- *   1. Flagship 7-question Hero Quiz → Personalized US Money Archetype & 90-Day Plan
+ *   1. Flagship 10-question Hero Quiz → Personalized US Money Archetype & 90-Day Plan
  *   2. 6 Targeted Mini-Quizzes (modal flow) → Direct Calculator Bridges
  *   3. Optional N8N_WEBHOOK_URL submission with offline/local demo fallback
  *   4. Categorized SEO Calculator Directory search & filter
@@ -22,7 +22,7 @@
   const STORAGE_KEY_RESULT = 'finmatrix_last_archetype_v1';
 
   /* ------------------------------------------------------------------------
-     Flagship 7-Question Quiz
+     Flagship 10-Question Quiz
      ------------------------------------------------------------------------ */
   const FLAGSHIP_QUESTIONS = [
     {
@@ -1642,6 +1642,15 @@
             <button type="button" class="btn btn-secondary-light" id="results-share-btn">Copy Result Summary</button>
             <span id="results-copy-status" class="quiz-hint" role="status" aria-live="polite"></span>
           </div>
+
+          <div class="quiz-share-row" aria-label="Share your money archetype">
+            <span class="quiz-share-label">Challenge friends:</span>
+            <a class="btn-share-social" id="share-fb-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="btn-share-social" id="share-x-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`My Finmatrix Money Archetype is "${archetype.name}"! Take the 60-sec quiz to find yours:`)}&url=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+            <a class="btn-share-social" id="share-pin-btn" href="https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}&description=${encodeURIComponent(`My Money Archetype: ${archetype.name} — Discover your financial blind spot in 60 seconds on Finmatrix.`)}" target="_blank" rel="noopener noreferrer">Pinterest</a>
+            <a class="btn-share-social" id="share-wa-btn" href="https://wa.me/?text=${encodeURIComponent(`My Finmatrix Money Archetype is "${archetype.name}"! Take the 60-sec quiz: https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            ${typeof navigator !== 'undefined' && typeof navigator.share === 'function' ? '<button type="button" class="btn-share-social" id="share-native-btn">Share…</button>' : ''}
+          </div>
         </div>
 
         <div class="results-sidebar">
@@ -1686,17 +1695,31 @@
     if (retake) retake.addEventListener('click', resetFlagshipQuiz);
 
     const share = document.getElementById('results-share-btn');
+    const shareUrl = `https://finmatrix.cloud/?archetype=${archetype.id}#quizzes`;
+    const shareText = `My FinMatrix US Money Archetype: ${archetype.name} — ${archetype.diagnosis} Take the 60-sec quiz: ${shareUrl}`;
     if (share) {
       share.addEventListener('click', async () => {
         const statusEl = document.getElementById('results-copy-status');
-        const text = `My FinMatrix US Money Archetype: ${archetype.name} — ${archetype.diagnosis} Explore free calculators at https://finmatrix.cloud/`;
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(shareText);
           if (statusEl) statusEl.textContent = 'Copied to clipboard.';
           showXpToast('Summary copied!', 'Ready to paste or share.', { variant: 'xp' });
         } catch {
           if (statusEl) statusEl.textContent = 'Could not copy automatically.';
         }
+      });
+    }
+
+    const nativeShare = document.getElementById('share-native-btn');
+    if (nativeShare && typeof navigator.share === 'function') {
+      nativeShare.addEventListener('click', async () => {
+        try {
+          await navigator.share({
+            title: `My Money Archetype: ${archetype.name}`,
+            text: `I got "${archetype.name}" on the Finmatrix 60-Second Money Quiz. What's yours?`,
+            url: shareUrl
+          });
+        } catch (_) {}
       });
     }
 
@@ -1898,6 +1921,10 @@
           <div class="modal-cta-stack">
             ${primaryCta ? `<a href="${escapeHtml(primaryCta.url)}" class="btn-modal-primary">${escapeHtml(primaryCta.label)} →</a>` : ''}
             ${secondaryCta ? `<a href="${escapeHtml(secondaryCta.url)}" class="btn-modal-secondary">${escapeHtml(secondaryCta.label)}</a>` : ''}
+          </div>
+          <div class="quiz-share-row" style="justify-content:center;" aria-label="Share this challenge">
+            <a class="btn-share-social" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://finmatrix.cloud/?quest=${activeModalQuiz.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+            <a class="btn-share-social" href="https://wa.me/?text=${encodeURIComponent(`Try this 60-sec "${activeModalQuiz.title}" challenge on Finmatrix: https://finmatrix.cloud/?quest=${activeModalQuiz.id}#quizzes`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
           <div class="modal-secondary-links">
             <button type="button" class="quiz-back-btn" id="modal-back-btn">← Back</button>
@@ -2144,6 +2171,28 @@
       }
       renderResultsSection(activeArchetype, false);
     }
+
+    // Deep-link support for social traffic (?archetype=... or ?quest=...)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const sharedArch = params.get('archetype');
+      const sharedQuest = params.get('quest');
+
+      if (sharedArch && ARCHETYPES[sharedArch]) {
+        const flagshipWrap = document.querySelector('.quiz-flagship-wrap');
+        if (flagshipWrap && !document.getElementById('quiz-challenge-banner')) {
+          const banner = document.createElement('div');
+          banner.id = 'quiz-challenge-banner';
+          banner.className = 'quiz-challenge-banner';
+          banner.innerHTML = `<span>🎯 A friend shared their Money Archetype: <strong>${escapeHtml(ARCHETYPES[sharedArch].name)}</strong>. Take the 60-second quiz below to see yours!</span>`;
+          flagshipWrap.parentNode.insertBefore(banner, flagshipWrap);
+        }
+      }
+
+      if (sharedQuest && MINI_QUIZZES.some((q) => q.id === sharedQuest)) {
+        window.setTimeout(() => openMiniQuiz(sharedQuest), 150);
+      }
+    } catch (_) {}
 
     loadConfig();
   }
