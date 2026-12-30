@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f6f7f8"/>
+  <g stroke="#0b1f33" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <ellipse cx="400" cy="415" rx="260" ry="16" fill="#cbd5e1" opacity="0.5"/>
+  <!-- Raindrops -->
+  <g stroke="#64748b" stroke-width="3" stroke-linecap="round" opacity="0.5">
+    <path d="M180 80 L170 105M260 65 L250 90M530 75 L520 100M620 95 L610 120"/>
+  </g>
+  <!-- Umbrella Shield -->
+  <path d="M185 205 C185 115 385 115 385 205 Z" fill="#0b6b4f" stroke="#0b1f33" stroke-width="4"/>
+  <path d="M285 136 V325 C285 340 265 340 265 325" stroke="#0b1f33" stroke-width="5" stroke-linecap="round"/>
+  <!-- Stickyman Under Umbrella -->
+  <circle cx="245" cy="240" r="24" fill="#ffffff" stroke="#0b1f33" stroke-width="5"/>
+  <path d="M238 247c4 4 10 4 14 0" stroke="#0b6b4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M245 264 V338" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M245 282 L285 275" stroke="#0b1f33" stroke-width="5" stroke-linecap="round"/>
+  <path d="M245 282 L212 308" stroke="#0b1f33" stroke-width="5" stroke-linecap="round"/>
+  <path d="M245 338 L222 405M245 338 L270 405" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <!-- Growing Emergency Fund Jar / Coins on Right -->
+  <rect x="465" y="210" width="145" height="190" rx="22" fill="#e8f3ef" stroke="#0b6b4f" stroke-width="4"/>
+  <rect x="490" y="192" width="95" height="18" rx="6" fill="#0b1f33"/>
+  <rect x="485" y="285" width="105" height="95" rx="10" fill="#34d399" opacity="0.5"/>
+  <circle cx="537" cy="335" r="22" fill="#d4a853" stroke="#0b1f33" stroke-width="3"/>
+  <circle cx="515" cy="260" r="14" fill="#d4a853" stroke="#0b1f33" stroke-width="2.5"/>
+  <circle cx="562" cy="252" r="14" fill="#d4a853" stroke="#0b1f33" stroke-width="2.5"/>
+</svg>

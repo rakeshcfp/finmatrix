@@ -1850,3 +1850,26 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Stickyman Thumbnails on Mini-Quiz Cards */
+.mini-quiz-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #f6f7f8;
+  border: 1px solid rgba(15, 31, 46, 0.08);
+}
+
+.mini-quiz-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--ease);
+}
+
+.mini-quiz-card:hover .mini-quiz-thumb img {
+  transform: scale(1.04);
+}

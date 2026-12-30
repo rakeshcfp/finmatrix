@@ -165,6 +165,15 @@ function buildQuizPageHtml(q) {
     }))
   };
 
+  const STICKY_MAP = {
+    'rent-vs-buy': '/assets/images/stickyman-home-mortgage.jpg',
+    'house-poor': '/assets/images/stickyman-quiz-house-poor.svg',
+    'debt-vs-invest': '/assets/images/stickyman-debt-credit.svg',
+    '401k-cash': '/assets/images/stickyman-retirement-wealth.svg',
+    'tax-leak': '/assets/images/stickyman-paycheck-tax.jpg',
+    'emergency-hysa': '/assets/images/stickyman-quiz-emergency.svg'
+  };
+  const stickyImg = STICKY_MAP[q.id] || '/assets/images/stickyman-quizzes-hub.jpg';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -204,6 +213,9 @@ function buildQuizPageHtml(q) {
 
 <main class="container" style="padding:48px 20px 64px;max-width:860px;">
   <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;padding:32px;box-shadow:0 12px 32px rgba(15,23,42,0.06);">
+    <div style="border-radius:12px;overflow:hidden;aspect-ratio:16/9;max-height:260px;margin-bottom:20px;border:1px solid #e2e8f0;background:#f6f7f8;">
+      <img src="${stickyImg}" alt="${esc(q.shortTitle)} Stickyman illustration" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
     <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:0.78rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:14px;">${esc(q.kicker)}</span>
     <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;margin:0 0 14px;color:#0f172a;">${esc(q.headline)}</h1>
     <p style="font-size:1.08rem;line-height:1.6;color:#475569;margin:0 0 22px;">${esc(q.description)}</p>
@@ -275,12 +287,23 @@ function buildIndexHtml() {
     <a href="/#quizzes" class="btn-primary" style="display:inline-flex;padding:14px 24px;border-radius:12px;font-weight:800;text-decoration:none;">Take Flagship Money Archetype Quiz (+250 XP) →</a>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
-    ${QUIZZES.map(q => `<a href="/quizzes/${q.slug}" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;text-decoration:none;color:inherit;">
+    ${QUIZZES.map(q => {
+      const cardImg = ({
+        'rent-vs-buy': '/assets/images/stickyman-home-mortgage.jpg',
+        'house-poor': '/assets/images/stickyman-quiz-house-poor.svg',
+        'debt-vs-invest': '/assets/images/stickyman-debt-credit.svg',
+        '401k-cash': '/assets/images/stickyman-retirement-wealth.svg',
+        'tax-leak': '/assets/images/stickyman-paycheck-tax.jpg',
+        'emergency-hysa': '/assets/images/stickyman-quiz-emergency.svg'
+      })[q.id] || '/assets/images/stickyman-quizzes-hub.jpg';
+      return `<a href="/quizzes/${q.slug}" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;text-decoration:none;color:inherit;">
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;background:#f6f7f8;border:1px solid #e2e8f0;"><img src="${cardImg}" alt="${esc(q.shortTitle)} illustration" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" decoding="async"></div>
       <div style="font-size:0.75rem;font-weight:800;color:#b45309;text-transform:uppercase;margin-bottom:6px;">${esc(q.kicker)}</div>
       <h2 style="font-size:1.15rem;margin:0 0 8px;color:#0f172a;">${esc(q.shortTitle)}</h2>
       <p style="font-size:0.92rem;color:#475569;margin:0 0 12px;line-height:1.5;">${esc(q.description)}</p>
-      <span style="font-weight:700;color:#2563eb;font-size:0.9rem;">Take 60-Sec Quiz →</span>
-    </a>`).join('\n    ')}
+      <span style="font-weight:700;color:#2563eb;font-size:0.9rem;">Take 1-Min Quiz →</span>
+    </a>`;
+    }).join('\n    ')}
   </div>
 </main>
 </body>

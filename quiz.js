@@ -1849,6 +1849,15 @@
     }
   }
 
+  const QUIZ_STICKYMAN_IMAGES = {
+    'rent-vs-buy': '/assets/images/stickyman-home-mortgage.jpg',
+    'house-poor': '/assets/images/stickyman-quiz-house-poor.svg',
+    'debt-vs-invest': '/assets/images/stickyman-debt-credit.svg',
+    '401k-cash': '/assets/images/stickyman-retirement-wealth.svg',
+    'tax-leak': '/assets/images/stickyman-paycheck-tax.jpg',
+    'emergency-hysa': '/assets/images/stickyman-quiz-emergency.svg'
+  };
+
   /* ------------------------------------------------------------------------
      6 Mini-Quizzes Grid & Modal Controller
      ------------------------------------------------------------------------ */
@@ -1861,8 +1870,12 @@
       const metaHtml = cleared
         ? `<span class="quest-cleared">Cleared</span> · +180 XP earned`
         : `${escapeHtml(mq.meta)} · <span class="quest-xp">+180 XP</span>`;
+      const imgSrc = QUIZ_STICKYMAN_IMAGES[mq.id] || '/assets/images/stickyman-quizzes-hub.jpg';
       return `
       <button type="button" class="mini-quiz-card${cleared ? ' is-cleared' : ''}" data-mini-quiz="${escapeHtml(mq.id)}">
+        <div class="mini-quiz-thumb">
+          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(mq.title)} illustration" loading="lazy" decoding="async">
+        </div>
         <span class="mini-quiz-meta">${metaHtml}</span>
         <h3>${escapeHtml(mq.title)}</h3>
         <p>${escapeHtml(mq.teaser)}</p>
@@ -2040,10 +2053,11 @@
     const q = activeModalQuiz.questions[modalStep];
     const progress = (modalStep + 1) / total;
     const prevChoice = modalAnswers[modalStep];
+    const modalImg = QUIZ_STICKYMAN_IMAGES[activeModalQuiz.id] || '/assets/images/stickyman-quizzes-hub.jpg';
 
     bodyEl.innerHTML = `
-      <div class="quiz-top">
-        <span class="quiz-kicker">${escapeHtml(activeModalQuiz.destLabel)} Challenge</span>
+      <div class="quiz-top" style="align-items:center;">
+        <span class="quiz-kicker" style="display:inline-flex;align-items:center;gap:8px;"><img src="${escapeHtml(modalImg)}" alt="" width="28" height="20" style="border-radius:4px;object-fit:cover;"> ${escapeHtml(activeModalQuiz.destLabel)} Checkup</span>
         <span class="quiz-counter" aria-live="polite">Question ${modalStep + 1} of ${total}</span>
       </div>
       <div class="quiz-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${modalStep + 1}" aria-label="Challenge progress">

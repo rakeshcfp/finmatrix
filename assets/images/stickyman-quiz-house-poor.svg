@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f6f7f8"/>
+  <g stroke="#0b1f33" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <ellipse cx="400" cy="415" rx="260" ry="16" fill="#cbd5e1" opacity="0.5"/>
+  <!-- Balance Scale Beam -->
+  <path d="M400 130 V405" stroke="#0b1f33" stroke-width="7" stroke-linecap="round"/>
+  <path d="M340 405 H460" stroke="#0b1f33" stroke-width="8" stroke-linecap="round"/>
+  <path d="M210 175 L590 135" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <!-- Left Pan: Heavy House -->
+  <path d="M210 175 L165 265 H255 Z" stroke="#94a3b8" stroke-width="3" fill="none"/>
+  <path d="M175 265 V230 L210 205 L245 230 V265 Z" fill="#fef3f2" stroke="#b42318" stroke-width="3.5"/>
+  <rect x="202" y="243" width="16" height="22" fill="#b42318"/>
+  <!-- Right Pan: Paycheck & Savings -->
+  <path d="M590 135 L545 225 H635 Z" stroke="#94a3b8" stroke-width="3" fill="none"/>
+  <rect x="558" y="195" width="64" height="30" rx="5" fill="#d1fae5" stroke="#0b6b4f" stroke-width="3"/>
+  <circle cx="590" cy="210" r="7" fill="#d4a853"/>
+  <!-- Stickyman Inspecting Balance -->
+  <circle cx="315" cy="220" r="26" fill="#ffffff" stroke="#0b1f33" stroke-width="5"/>
+  <path d="M308 228c4 3 10 3 14 0" stroke="#0b6b4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M315 246 V330" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M315 266 L275 255 L252 245" stroke="#0b1f33" stroke-width="5" stroke-linecap="round"/>
+  <path d="M315 266 L355 280 L382 272" stroke="#0b1f33" stroke-width="5" stroke-linecap="round"/>
+  <path d="M315 330 L290 405M315 330 L342 405" stroke="#0b1f33" stroke-width="6" stroke-linecap="round"/>
+</svg>
