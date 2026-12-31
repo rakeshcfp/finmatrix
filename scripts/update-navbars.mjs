@@ -16,6 +16,7 @@ function getNavHtml(activeTab) {
   return `<div class="nav-links">
     <a href="/" ${activeTab === 'home' ? 'class="active"' : ''}>🏠 Home</a>
     <a href="/calculators/" ${activeTab === 'calculators' ? 'class="active"' : ''}>🧮 Calculators</a>
+    <a href="/quizzes/" ${activeTab === 'quizzes' ? 'class="active"' : ''}>🎯 Quizzes</a>
     <a href="/articles/" ${activeTab === 'articles' ? 'class="active"' : ''}>📖 Articles</a>
     <a href="/downloads/" ${activeTab === 'downloads' ? 'class="active"' : ''}>📥 Free Downloads</a>
     <a href="/about.html" ${activeTab === 'about' ? 'class="active"' : ''}>About</a>
@@ -36,6 +37,7 @@ function processDirectory(dirPath, activeTab) {
       // Recurse into subdirectories
       let subTab = activeTab;
       if (entry.name === 'calculators') subTab = 'calculators';
+      else if (entry.name === 'quizzes') subTab = 'quizzes';
       else if (entry.name === 'articles') subTab = 'articles';
       else if (entry.name === 'downloads') subTab = 'downloads';
       processDirectory(fullPath, subTab);

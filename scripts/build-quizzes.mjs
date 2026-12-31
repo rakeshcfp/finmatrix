@@ -195,57 +195,76 @@ function buildQuizPageHtml(q) {
 <meta name="twitter:description" content="${esc(q.description)}">
 <meta name="twitter:image" content="${ogImg}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261231_1">
 <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
 </head>
 <body>
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="brand"><span class="brand-mark">F</span> Finmatrix</a>
-    <nav class="header-nav" aria-label="Primary">
-      <a href="/calculators/">Calculators</a>
-      <a href="/#quizzes">All Quizzes</a>
-      <a href="/articles/">Guides</a>
-      <a href="/downloads/">Free Templates</a>
-    </nav>
+<nav>
+  <a href="/" class="nav-logo">Finmatrix <span class="nav-logo-badge">PRO</span></a>
+  <div class="nav-links">
+    <a href="/">🏠 Home</a>
+    <a href="/calculators/">🧮 Calculators</a>
+    <a href="/quizzes/" class="active">🎯 Quizzes</a>
+    <a href="/articles/">📖 Articles</a>
+    <a href="/downloads/">📥 Free Downloads</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <a href="/calculators/" class="nav-cta">Explore Tools →</a>
+  </div>
+  <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
+</nav>
+
+<header class="page-hero page-hero--compact">
+  <div class="container">
+    <div class="page-hero-split">
+      <div class="page-hero-inner">
+        <div class="breadcrumb">
+          <a href="/">Home</a> <span class="sep">/</span> <a href="/quizzes/">Quizzes</a> <span class="sep">/</span> <span>${esc(q.shortTitle)}</span>
+        </div>
+        <span class="page-hero-eyebrow">${esc(q.kicker)}</span>
+        <h1>${esc(q.headline)}</h1>
+        <p class="page-hero-sub">${esc(q.description)}</p>
+      </div>
+      <div class="stickyman-hero-visual">
+        <img src="${stickyImg}" alt="${esc(q.shortTitle)} Stickyman illustration">
+      </div>
+    </div>
   </div>
 </header>
 
-<main class="container" style="padding:48px 20px 64px;max-width:860px;">
-  <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;padding:32px;box-shadow:0 12px 32px rgba(15,23,42,0.06);">
-    <div style="border-radius:12px;overflow:hidden;aspect-ratio:16/9;max-height:260px;margin-bottom:20px;border:1px solid #e2e8f0;background:#f6f7f8;">
-      <img src="${stickyImg}" alt="${esc(q.shortTitle)} Stickyman illustration" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:0.78rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:14px;">${esc(q.kicker)}</span>
-    <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;margin:0 0 14px;color:#0f172a;">${esc(q.headline)}</h1>
-    <p style="font-size:1.08rem;line-height:1.6;color:#475569;margin:0 0 22px;">${esc(q.description)}</p>
-
+<main class="container" style="padding:36px 20px 64px;max-width:960px;">
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow-sm);">
     <ul style="list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;">
-      ${q.highlights.map(h => `<li style="padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-weight:600;color:#1e293b;">✓ ${esc(h)}</li>`).join('\n      ')}
+      ${q.highlights.map(h => `<li style="padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-weight:600;color:var(--text);">✓ ${esc(h)}</li>`).join('\n      ')}
     </ul>
 
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-      <a href="/?quest=${esc(q.id)}#quizzes" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:12px;font-weight:800;text-decoration:none;">Start 60-Second Quiz (+180 XP) →</a>
+      <a href="/?quest=${esc(q.id)}#quizzes" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:12px;font-weight:800;text-decoration:none;">Start 60-Second Quiz →</a>
       <a href="${esc(q.calcUrl)}" class="btn-secondary" style="display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:12px;font-weight:700;text-decoration:none;">Open ${esc(q.calcName)}</a>
     </div>
   </div>
 
   <section style="margin-top:36px;">
-    <h2 style="font-size:1.35rem;color:#0f172a;margin-bottom:14px;">Frequently Asked Questions</h2>
+    <h2 class="section-heading-stickyman" style="font-size:1.35rem;color:var(--text);margin-bottom:16px;"><img src="/assets/images/stickyman-quiz-emergency.svg" alt="Stickyman FAQ" class="section-heading-stickyman-icon" loading="lazy"><span>Frequently Asked Questions</span></h2>
     <div style="display:grid;gap:12px;">
-      ${q.faq.map(f => `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;">
-        <h3 style="font-size:1.02rem;margin:0 0 6px;color:#0f172a;">${esc(f.q)}</h3>
-        <p style="margin:0;color:#475569;line-height:1.55;">${esc(f.a)}</p>
+      ${q.faq.map(f => `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;">
+        <h3 style="font-size:1.02rem;margin:0 0 6px;color:var(--text);">${esc(f.q)}</h3>
+        <p style="margin:0;color:var(--text-muted);line-height:1.55;">${esc(f.a)}</p>
       </div>`).join('\n      ')}
     </div>
   </section>
 </main>
 
-<footer class="site-footer" style="border-top:1px solid #e2e8f0;padding:28px 20px;text-align:center;color:#64748b;font-size:0.9rem;">
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:32px 20px;text-align:center;color:var(--text-muted);font-size:0.9rem;">
   <div class="container">
     <p style="margin:0;">Finmatrix · 100% Free Client-Side Financial Calculators &amp; Quizzes · Educational estimates only.</p>
   </div>
 </footer>
+<script src="/js/main.js"></script>
 </body>
 </html>
 `;
@@ -257,36 +276,66 @@ function buildIndexHtml() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>60-Second Personal Finance Quizzes &amp; Money Archetype Test | Finmatrix</title>
-<meta name="description" content="Take the 60-second US Money Archetype quiz or 6 focused financial challenges (Rent vs. Buy, House-Poor, Debt vs. Invest, 401k Match, Tax Leak, Emergency HYSA).">
+<title>60-Second Personal Finance Quizzes &amp; Money Checkup | Finmatrix</title>
+<meta name="description" content="Take the 60-second US Money Checkup or 6 focused financial quizzes (Rent vs. Buy, House-Poor, Debt vs. Invest, 401k Match, Tax Leak, Emergency HYSA).">
 <link rel="canonical" href="https://finmatrix.cloud/quizzes/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="What Is Your Money Archetype? 60-Second Financial Quiz | Finmatrix">
+<meta property="og:title" content="60-Second Financial Quizzes | Finmatrix">
 <meta property="og:description" content="Discover your #1 financial blind spot and get a personalized 90-day action plan in 60 seconds.">
 <meta property="og:image" content="https://finmatrix.cloud/assets/og/quiz-flagship.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261231_1">
 </head>
 <body>
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="brand"><span class="brand-mark">F</span> Finmatrix</a>
-    <nav class="header-nav" aria-label="Primary">
-      <a href="/calculators/">Calculators</a>
-      <a href="/#quizzes">Start Flagship Quiz</a>
-      <a href="/articles/">Guides</a>
-      <a href="/downloads/">Free Templates</a>
-    </nav>
+<nav>
+  <a href="/" class="nav-logo">Finmatrix <span class="nav-logo-badge">PRO</span></a>
+  <div class="nav-links">
+    <a href="/">🏠 Home</a>
+    <a href="/calculators/">🧮 Calculators</a>
+    <a href="/quizzes/" class="active">🎯 Quizzes</a>
+    <a href="/articles/">📖 Articles</a>
+    <a href="/downloads/">📥 Free Downloads</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <button class="theme-toggle theme-toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <a href="/calculators/" class="nav-cta">Explore Tools →</a>
+  </div>
+  <button class="menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="page-hero-split">
+      <div class="page-hero-inner">
+        <div class="breadcrumb">
+          <a href="/">Home</a> <span class="sep">/</span> <span>Quizzes</span>
+        </div>
+        <span class="page-hero-eyebrow">🎯 60-Second Financial Checkup</span>
+        <h1>60-Second Personal Finance <span>Quizzes</span></h1>
+        <p class="page-hero-sub">Pick a focused 7-question checkup or take our 10-question Money Checkup to uncover hidden cash leaks and jump straight into the right calculator.</p>
+        <div style="margin-top:18px;">
+          <a href="/#quizzes" class="btn-primary" style="display:inline-flex;padding:13px 22px;border-radius:12px;font-weight:800;text-decoration:none;">Take 10-Question Money Checkup →</a>
+        </div>
+      </div>
+      <div class="stickyman-hero-visual">
+        <img src="/assets/images/stickyman-quizzes-hub.jpg" alt="Finmatrix Stickyman 60-second personal finance quizzes">
+      </div>
+    </div>
   </div>
 </header>
-<main class="container" style="padding:48px 20px 64px;max-width:960px;">
-  <h1 style="font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 12px;color:#0f172a;">60-Second Personal Finance Quizzes</h1>
-  <p style="font-size:1.08rem;color:#475569;margin:0 0 28px;">Pick a focused 7-question checkup or take the flagship 10-question Money Archetype quiz to uncover hidden leaks and jump straight into the right calculator.</p>
-  <div style="margin-bottom:28px;">
-    <a href="/#quizzes" class="btn-primary" style="display:inline-flex;padding:14px 24px;border-radius:12px;font-weight:800;text-decoration:none;">Take Flagship Money Archetype Quiz (+250 XP) →</a>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+
+<section>
+  <div class="container">
+    <div style="margin-bottom:28px;">
+      <div class="section-label">Focused Topic Quizzes</div>
+      <h2 class="section-title section-heading-stickyman" style="margin-bottom:8px;"><img src="/assets/images/stickyman-quiz-emergency.svg" alt="Stickyman Quizzes" class="section-heading-stickyman-icon" loading="lazy"><span>Choose a 1-Minute Topic Quiz</span></h2>
+      <p class="section-sub" style="margin-bottom:0;">7 quick questions per topic — each result links directly to the exact calculator for your numbers.</p>
+    </div>
+    <div class="cards-grid">
     ${QUIZZES.map(q => {
       const cardImg = ({
         'rent-vs-buy': '/assets/images/stickyman-home-mortgage.jpg',
@@ -296,16 +345,26 @@ function buildIndexHtml() {
         'tax-leak': '/assets/images/stickyman-paycheck-tax.jpg',
         'emergency-hysa': '/assets/images/stickyman-quiz-emergency.svg'
       })[q.id] || '/assets/images/stickyman-quizzes-hub.jpg';
-      return `<a href="/quizzes/${q.slug}" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;text-decoration:none;color:inherit;">
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;background:#f6f7f8;border:1px solid #e2e8f0;"><img src="${cardImg}" alt="${esc(q.shortTitle)} illustration" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" decoding="async"></div>
-      <div style="font-size:0.75rem;font-weight:800;color:#b45309;text-transform:uppercase;margin-bottom:6px;">${esc(q.kicker)}</div>
-      <h2 style="font-size:1.15rem;margin:0 0 8px;color:#0f172a;">${esc(q.shortTitle)}</h2>
-      <p style="font-size:0.92rem;color:#475569;margin:0 0 12px;line-height:1.5;">${esc(q.description)}</p>
-      <span style="font-weight:700;color:#2563eb;font-size:0.9rem;">Take 1-Min Quiz →</span>
-    </a>`;
+      return `<a href="/quizzes/${q.slug}" class="card">
+        <img src="${cardImg}" alt="${esc(q.shortTitle)} Stickyman illustration" class="stickyman-card-banner" loading="lazy" decoding="async">
+        <h3>${esc(q.shortTitle)}</h3>
+        <p>${esc(q.description)}</p>
+        <div class="card-footer">
+          <span class="chip">${esc(q.kicker)}</span>
+          <span style="color:var(--accent);font-weight:700;">Start Quiz →</span>
+        </div>
+      </a>`;
     }).join('\n    ')}
+    </div>
   </div>
-</main>
+</section>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:32px 20px;text-align:center;color:var(--text-muted);font-size:0.9rem;">
+  <div class="container">
+    <p style="margin:0;">Finmatrix · 100% Free Client-Side Financial Calculators &amp; Quizzes · Educational estimates only.</p>
+  </div>
+</footer>
+<script src="/js/main.js"></script>
 </body>
 </html>
 `;
