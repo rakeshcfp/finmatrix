@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Finmatrix 1-Tap Mobile Copy Kit</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --blue: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 680px; margin: 0 auto 48px; }
+  .top {
+    background: linear-gradient(135deg, #0f172a 0%, #0b2942 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .eyebrow {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #34d399;
+  }
+  .copy-btn {
+    border: none;
+    background: var(--accent);
+    color: #042f2e;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.copied { background: #38bdf8; color: #082f49; }
+  .copy-btn.secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+  .box {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .sub-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #1e293b;
+  }
+  .tag-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .tag-pill {
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #7dd3fc;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tag-pill.copied { background: #10b981; color: #042f2e; border-color: #10b981; }
+  .img-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .btn-link {
+    display: inline-block;
+    text-decoration: none;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow">📱 1-TAP MOBILE COPY KIT</span>
+    <h1 id="kit-title">Finmatrix Social Action Kit</h1>
+    <div class="meta" id="kit-meta">Tap any green button below to copy directly to your clipboard.</div>
+    <div class="img-actions" id="kit-img-actions" style="display:none;">
+      <a id="kit-img-link" href="#" target="_blank" rel="noopener" class="btn-link">🖼️ Open / Save Pin Image</a>
+    </div>
+  </div>
+
+  <!-- 1. Facebook Post Caption -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">1. Facebook Post Caption</div>
+      <button type="button" class="copy-btn" data-copy="fbCaption">📋 Copy Caption</button>
+    </div>
+    <div class="box" id="val-fbCaption">—</div>
+  </div>
+
+  <!-- 2. Facebook First Comment -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">2. Facebook First Comment</div>
+      <button type="button" class="copy-btn" data-copy="fbComment">📋 Copy Comment</button>
+    </div>
+    <div class="box" id="val-fbComment">—</div>
+  </div>
+
+  <!-- 3. Destination Calculator Link -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">3. Destination Calculator Link</div>
+      <button type="button" class="copy-btn" data-copy="destUrl">📋 Copy Link</button>
+    </div>
+    <div class="box" id="val-destUrl">—</div>
+  </div>
+
+  <!-- 4. Pinterest Cross-Post Details -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">4. Pinterest Cross-Post Details</div>
+      <button type="button" class="copy-btn" data-copy="pinTitle">📋 Copy Pin Title</button>
+    </div>
+    <div class="box" id="val-pinTitle">—</div>
+
+    <div class="sub-row">
+      <div class="card-head">
+        <div class="card-title" style="color:#93c5fd;">Pinterest Description</div>
+        <button type="button" class="copy-btn" data-copy="pinDesc">📋 Copy Description</button>
+      </div>
+      <div class="box" id="val-pinDesc">—</div>
+    </div>
+
+    <div class="sub-row" id="board-row" style="display:none;">
+      <div class="card-head" style="margin-bottom:0;">
+        <div class="card-title" style="color:#fcd34d;">Board: <span id="val-boardName" style="color:#fff;"></span></div>
+        <button type="button" class="copy-btn secondary" data-copy="boardName">📋 Copy Board</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Dedicated Topic Hashtags -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">5. Dedicated Topic Hashtags</div>
+      <button type="button" class="copy-btn" data-copy="hashtags">📋 Copy All Hashtags</button>
+    </div>
+    <div class="box" id="val-hashtags">—</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:10px;">Tap any individual hashtag below to copy it separately:</div>
+    <div class="tag-grid" id="tag-pills"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function decodePayload() {
+    try {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (!hash) return null;
+      const b64 = hash.replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function copyText(text, btn, originalLabel) {
+    if (!text) return;
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (_) {}
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+    if (ok && btn) {
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = originalLabel;
+        btn.classList.remove('copied');
+      }, 1800);
+    }
+  }
+
+  const data = decodePayload() || {};
+  const values = {
+    fbCaption: data.fbCaption || '',
+    fbComment: data.fbComment || '',
+    destUrl: data.destUrl || '',
+    pinTitle: data.pinTitle || '',
+    pinDesc: data.pinDesc || '',
+    boardName: data.boardName || '',
+    hashtags: data.hashtags || ''
+  };
+
+  if (data.keyword) {
+    document.getElementById('kit-title').textContent = data.keyword;
+  }
+  if (data.pinId) {
+    document.getElementById('kit-meta').textContent = `Pin ID: ${data.pinId} • Tap any button below for 1-tap copy.`;
+  }
+  if (data.imageUrl) {
+    document.getElementById('kit-img-actions').style.display = 'flex';
+    document.getElementById('kit-img-link').href = data.imageUrl;
+  }
+
+  for (const [k, v] of Object.entries(values)) {
+    const el = document.getElementById('val-' + k);
+    if (el) el.textContent = v || '(Empty)';
+  }
+  if (values.boardName) {
+    document.getElementById('board-row').style.display = 'block';
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
+    const key = btn.getAttribute('data-copy');
+    const orig = btn.textContent;
+    btn.addEventListener('click', () => copyText(values[key], btn, orig));
+  });
+
+  const pillsWrap = document.getElementById('tag-pills');
+  const tags = String(values.hashtags || '').split(/\s+/).filter(Boolean);
+  tags.forEach((tag) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tag-pill';
+    b.textContent = tag;
+    b.addEventListener('click', () => copyText(tag, b, tag));
+    pillsWrap.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
