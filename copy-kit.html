@@ -281,10 +281,18 @@
     document.getElementById('board-row').style.display = 'block';
   }
 
+  const params = new URLSearchParams(window.location.search);
+  const autoKey = params.get('auto');
+
   document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
     const key = btn.getAttribute('data-copy');
     const orig = btn.textContent;
     btn.addEventListener('click', () => copyText(values[key], btn, orig));
+    if (autoKey && key === autoKey && values[key]) {
+      const card = btn.closest('.card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      copyText(values[key], btn, orig);
+    }
   });
 
   const pillsWrap = document.getElementById('tag-pills');
