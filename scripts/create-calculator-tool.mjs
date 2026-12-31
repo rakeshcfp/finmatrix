@@ -617,13 +617,18 @@ ${jsonLd}
 
 <header class="page-hero page-hero--compact">
   <div class="container">
-    <div class="page-hero-inner">
-      <div class="breadcrumb">
-        <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>${bp.shortName}</span>
+    <div class="page-hero-split">
+      <div class="page-hero-inner">
+        <div class="breadcrumb">
+          <a href="/">Home</a> <span class="sep">/</span> <a href="/calculators/">Calculators</a> <span class="sep">/</span> <span>${bp.shortName}</span>
+        </div>
+        <span class="page-hero-eyebrow">2026 Personal Finance Tool · 100% Free &amp; Private</span>
+        <h1>${bp.name}</h1>
+        <p class="page-hero-sub">${bp.description}</p>
       </div>
-      <span class="page-hero-eyebrow">2026 Personal Finance Tool · 100% Free &amp; Private</span>
-      <h1>${bp.name}</h1>
-      <p class="page-hero-sub">${bp.description}</p>
+      <div class="stickyman-hero-visual">
+        <img src="${bp.category === 'debt' ? '/assets/images/stickyman-debt-credit.svg' : bp.category === 'housing' ? '/assets/images/stickyman-quiz-house-poor.svg' : bp.category === 'savings-investing' ? '/assets/images/stickyman-retirement-wealth.svg' : '/assets/images/stickyman-calculators-hub.svg'}" alt="Finmatrix Stickyman calculator illustration">
+      </div>
     </div>
   </div>
 </header>
